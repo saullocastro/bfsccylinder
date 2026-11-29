@@ -14,8 +14,8 @@ dimensions of their middle lines (:func:`z_midlines`):
   :class:`TwoLayerSkin` (a continuous bond), referred to the middle
   surface of the skin;
 - the web, a :class:`bfscplate2d.BFSCPlate2D` plate in the plane `(x, r)`
-  at `\theta_w = \phi/2`, from the middle surface of the skin to the middle
-  surface of the free flange, of height `H_w`;
+  at `\theta_w = \phi/2`, from the face of the attached flange to the
+  middle surface of the free flange, of height `H_w`;
 - the free flange, a plate in the plane tangent to the circumference at the
   tip of the web, of width `b_l` from the middle surface of the web to its
   free edge, on the side of the web opposite to the attached flange.
@@ -30,15 +30,22 @@ Notes
 -----
 **Ties.** The web has the local coordinates `X = x` and `Y = r - R`; its
 displacements `U`, `V`, `W` are along `x`, along the outward radius and
-along the circumference. Its nodes along the root are tied to the skin
-nodes of the line `\theta_w`:
+along the circumference. Its root is on the face of the attached flange,
+`Y = e`, `e = \pm (h/2 + t_z)` on the side of the stringer, and its nodes
+along the root are tied to the skin nodes of the line `\theta_w` through
+the rigid offset `e` along the normal of the Kirchhoff-Love kinematics:
 
 .. math::
 
-    U = u, \quad V = w, \quad W = v, \quad W_{,Y} = -w_{,y} + \frac{v}{R}
+    U = u - e w_{,x}, \quad V = w, \quad W = v + e \beta_y, \quad
+    W_{,Y} = \beta_y, \quad \beta_y = -w_{,y} + \frac{v}{R}
 
-with the derivatives along `x`, the rotation about `x` of the Sanders-type
-kinematics. The free flange has the local coordinates `X = x` and `Y = s`,
+with the derivatives along `x` of the last three, the rotation `\beta_y`
+about `x` of the Sanders-type kinematics. `U_{,X}` of the root nodes stays
+free and the first relation holds along the root through a penalty energy,
+:func:`blade_cylinder_sector.root_penalty`, of stiffness `\alpha E
+t_z/l_x^2` (`\alpha` = ``penalty``, `l_x` the element length along `x`),
+as in :class:`blade_cylinder_sector.BladeCylinderSector`. The free flange has the local coordinates `X = x` and `Y = s`,
 the arc coordinate along `\theta`, and the displacements `U`, `V`, `W`
 along `x`, along the circumference and along the outward radius; its nodes
 along the junction are tied to the tip of the web by a rigid corner of 90
@@ -52,9 +59,10 @@ since a rotation `\psi` about `x` gives `\partial u_r/\partial s = \psi`
 along the free flange and `\partial u_\theta/\partial r = -\psi` along the
 web.
 
-**Overlap.** The web starts at the middle surface of the skin, so that it
-overlaps the skin and the attached flange over `h/2 + t_z/2`; the
-section as modelled is given by :func:`section_properties`.
+**Section.** The three plates do not overlap each other or the skin: the
+web starts at the face of the attached flange and ends at the middle
+surface of the free flange; the section as modelled is given by
+:func:`section_properties`.
 
 **Cyclic symmetry.** The
 structure, with its Z sections, is invariant under a rotation by `\phi`
@@ -85,6 +93,8 @@ from bfsccylinder.utils import assign_constant_ABD
 import bfscplate2d
 from bfscplate2d import BFSCPlate2D
 
+from blade_cylinder_sector import root_penalty
+
 DOF = 10
 # positions of the degrees of freedom in a node
 U, U_X, U_Y, V, V_X, V_Y, W, W_X, W_Y, W_XY = range(10)
@@ -97,7 +107,7 @@ END_DOFS = {
 }
 
 
-def z_midlines(tz, flange, depth, free_flange, h=0., bend_radius=0.):
+def z_midlines(tz, flange, depth, free_flange, bend_radius=0.):
     r"""Middle-line dimensions of the three plates of a Z section
 
     Parameters
@@ -113,9 +123,6 @@ def z_midlines(tz, flange, depth, free_flange, h=0., bend_radius=0.):
     free_flange : float
         Width of the free flange, from the outer face of the web to its free
         edge.
-    h : float
-        Skin thickness; the web of the model starts at the middle surface
-        of the skin.
     bend_radius : float
         Inner radius of the two bends; each bend of centre-line radius
         `r_c` = ``bend_radius`` `+ t_z/2` shortens the adjacent flange by
@@ -126,15 +133,15 @@ def z_midlines(tz, flange, depth, free_flange, h=0., bend_radius=0.):
     -------
     dict
         ``tz``, ``bf`` (width of the attached flange, from the middle
-        surface of the web), ``Hw`` (height of the web, from the middle
-        surface of the skin to the middle surface of the free flange) and
+        surface of the web), ``Hw`` (height of the web, from the face of
+        the attached flange to the middle surface of the free flange) and
         ``bl`` (width of the free flange, from the middle surface of the
         web).
 
     """
     rc = bend_radius + tz/2 if bend_radius > 0 else 0.
     cut = (2 - pi/2)*rc
-    return dict(tz=tz, bf=flange - tz/2 - cut, Hw=h/2 + depth - tz/2,
+    return dict(tz=tz, bf=flange - tz/2 - cut, Hw=depth - 3*tz/2,
                 bl=free_flange - tz/2 - cut)
 
 
@@ -142,8 +149,9 @@ def section_properties(sec, h, E, nu):
     r"""Properties of the stringer as modelled, per stringer
 
     The rectangles of the attached flange (centred at `h/2 + t_z/2` from
-    the middle surface of the skin), of the web (from the middle surface of
-    the skin, overlapping skin and flange) and of the free flange.
+    the middle surface of the skin), of the web (from the face of the
+    attached flange, `h/2 + t_z`, to the middle surface of the free flange)
+    and of the free flange.
     Distances from the middle surface of the skin, positive away from the
     skin on the side of the stringer.
 
@@ -159,8 +167,8 @@ def section_properties(sec, h, E, nu):
     zf = h/2 + t/2
     Hw = sec['Hw']
     rects = [(sec['bf']*t, zf, sec['bf']*t**3/12),
-             (Hw*t, Hw/2, t*Hw**3/12),
-             (sec['bl']*t, Hw, sec['bl']*t**3/12)]
+             (Hw*t, h/2 + t + Hw/2, t*Hw**3/12),
+             (sec['bl']*t, h/2 + t + Hw, sec['bl']*t**3/12)]
     A = sum(r[0] for r in rects)
     zc = sum(r[0]*r[1] for r in rects)/A
     Io = sum(r[2] + r[0]*r[1]**2 for r in rects)
@@ -245,6 +253,9 @@ class ZCylinderSector:
         across the free flange.
     nint : int
         Number of Gauss-Legendre points per direction.
+    penalty : float
+        Factor `\alpha` of the penalty stiffness of the tie of the axial
+        displacement of the web root.
 
     Attributes
     ----------
@@ -262,7 +273,7 @@ class ZCylinderSector:
 
     def __init__(self, R, L, h, E, nu, nstringers, nx, sec=None,
                  side='internal', flange_side=-1, nbay=6, nflange=3, nweb=4,
-                 nlip=2, nint=4):
+                 nlip=2, nint=4, penalty=1.e4):
         assert side in ('internal', 'external')
         assert flange_side in (-1, 1)
         self.R, self.L, self.h = R, L, h
@@ -271,6 +282,7 @@ class ZCylinderSector:
         self.phi = phi = 2*pi/nstringers
         self.nx = nx
         self.sec, self.side = sec, side
+        self.penalty = penalty
         self.stiffened = sec is not None
         self.points, self.weights = get_points_weights(nint=nint)
 
@@ -305,6 +317,8 @@ class ZCylinderSector:
 
         if self.stiffened:
             sign = 1. if side == 'external' else -1.
+            #: offset of the web root, on the face of the attached flange
+            self.e = sign*(h/2 + sec['tz'])
             self.web_nodes = num_nodes + np.arange(nx*(nweb + 1)).reshape(
                 nx, nweb + 1)
             num_nodes += self.web_nodes.size
@@ -406,16 +420,16 @@ class ZCylinderSector:
                 dependent[cr + d] = [(cl + d, phase)]
         if self.stiffened:
             Rinv = 1/self.R
+            e = self.e
             for i in range(self.nx):
-                # web root to the skin
+                # web root to the skin, U_X free (root_penalty)
                 c = DOF*skin[i, self.j_web]
                 b = DOF*self.web_nodes[i, 0]
-                dependent[b + U] = [(c + U, 1.)]
-                dependent[b + U_X] = [(c + U_X, 1.)]
+                dependent[b + U] = [(c + U, 1.), (c + W_X, -e)]
                 dependent[b + V] = [(c + W, 1.)]
                 dependent[b + V_X] = [(c + W_X, 1.)]
-                dependent[b + W] = [(c + V, 1.)]
-                dependent[b + W_X] = [(c + V_X, 1.)]
+                dependent[b + W] = [(c + V, 1. + e*Rinv), (c + W_Y, -e)]
+                dependent[b + W_X] = [(c + V_X, 1. + e*Rinv), (c + W_XY, -e)]
                 dependent[b + W_Y] = [(c + W_Y, -1.), (c + V, Rinv)]
                 dependent[b + W_XY] = [(c + W_XY, -1.), (c + V_X, Rinv)]
                 # free flange to the tip of the web
@@ -520,6 +534,12 @@ class ZCylinderSector:
 
             self._KC0 = self._assemble(skin, sanders.KC0_SPARSE_SIZE,
                                        stringer, bfscplate2d.KC0_SPARSE_SIZE)
+            if self.stiffened:
+                k = (self.penalty*self.E*self.sec['tz']
+                     /(self.L/(self.nx - 1))**2)
+                self._KC0 = self._KC0 + root_penalty(
+                    self.N, self.skin_nodes[:, self.j_web],
+                    self.web_nodes[:, 0], self.xlin, self.e, k)
         return self._KC0
 
     def KG_membrane(self, eps=0., Nxy=0., Nyy=0.):
