@@ -43,7 +43,7 @@ from channel_cylinder_sector import (ChannelCylinderSector, DOF, U, U_X,
                                      U_Y, V, V_X, V_Y, W, W_X, W_Y, W_XY)
 
 # --------------------------------------------------------------------------
-# data of Moore and Wescoat (1944)
+# data of the specimens of the source named in the module docstring
 # --------------------------------------------------------------------------
 #: Young's modulus (psi) and Poisson's ratio of 24S-T, p. 7
 E = 10.5e6
