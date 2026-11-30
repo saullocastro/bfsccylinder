@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Torsional buckling of ring- and stringer-stiffened cylinders: Moore and Wescoat (1944), Table II &#8212; bfsccylinder 0.7.4 documentation</title>
+    <title>Torsional buckling of ring- and stringer-stiffened cylinders: Moore and Wescoat (1944), Table II &#8212; bfsccylinder 0.7.5 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=020ce317"></script>
+    <script src="../_static/documentation_options.js?v=a674670e"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -54,7 +54,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.7.4" />
+  <meta name="docsearch:version" content="0.7.5" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -122,7 +122,7 @@
   
   
   
-    <p class="title logo__title">bfsccylinder 0.7.4 documentation</p>
+    <p class="title logo__title">bfsccylinder 0.7.5 documentation</p>
   
 </a></div>
     
@@ -1117,8 +1117,8 @@ skin-band stringers           2603 (j=2) -0.9%        3128 (j=4) -0.5%        37
 | 21 | 4422 | 4422 | 4120 | 2240 | - | - | 2910 | +7.3 % | +97.4 % | - | - | +52.0 % | +7.3 % |
 </pre></div></div>
 </div>
-<p><strong>The same cases in panels.</strong> The notebook <code class="docutils literal notranslate"><span class="pre">moore1944_stiffened_cylinders</span></code> of the panels package models the channel with the base as a second layer of the skin strip and flat webs and lips (0.257 in, area 0.072 in²) connected with <code class="docutils literal notranslate"><span class="pre">'BFycte'</span></code> at the middle surface of the skin, the rings as annular plate webs on the inner surface of the skin, and the whole cylinder. Its converged first buckling stresses are 2579, 3050, 3940, 4060 and 4359 psi for specimens 19, 14, 20, 15 and 21, i.e. 1.5, 2.7,
-0.8, 1.4 and 1.4 % below this notebook; as for the ring-only cylinders, the rings are the main difference of the two models (rigid ring supports lower the panels values by 0.2 to 1.7 %).</p>
+<p><strong>The same cases in panels.</strong> The notebook <code class="docutils literal notranslate"><span class="pre">moore1944_stiffened_cylinders</span></code> of the panels package models the channel with the base as a second layer of the skin strip and flat webs and lips (0.299 in, area 0.072 in²) connected with <code class="docutils literal notranslate"><span class="pre">'BFycte'</span></code> at the outer face of the skin and base laminate, the rings as annular plate webs on the inner surface of the skin, and the whole cylinder. Its converged first buckling stresses are 2580, 3050, 3943, 4061 and 4361 psi for specimens 19, 14, 20, 15 and 21,
+i.e. 1.5, 2.8, 0.7, 1.4 and 1.4 % below this notebook; as for the ring-only cylinders, the rings are the main difference of the two models (rigid ring supports lower the panels values by 0.2 to 1.7 %).</p>
 <p>Torques, <span class="math notranslate nohighlight">\(T = \tau \pi D^2 t/24\)</span> ft lb:</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:

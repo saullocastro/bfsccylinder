@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Flat integral stringers, simply supported and clamped: the Caltech shells AS-2 to AS-4 (Singer, Arbocz and Babcock 1971) &#8212; bfsccylinder 0.7.4 documentation</title>
+    <title>Flat integral stringers, simply supported and clamped: the Caltech shells AS-2 to AS-4 (Singer, Arbocz and Babcock 1971) &#8212; bfsccylinder 0.7.5 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=020ce317"></script>
+    <script src="../_static/documentation_options.js?v=a674670e"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -54,7 +54,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.7.4" />
+  <meta name="docsearch:version" content="0.7.5" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -122,7 +122,7 @@
   
   
   
-    <p class="title logo__title">bfsccylinder 0.7.4 documentation</p>
+    <p class="title logo__title">bfsccylinder 0.7.5 documentation</p>
   
 </a></div>
     
@@ -865,7 +865,7 @@ A/h_s\)</span> reproduce <span class="math notranslate nohighlight">\(e = (t + h
     <span class="n">A</span><span class="p">,</span> <span class="n">I</span><span class="p">,</span> <span class="n">z</span> <span class="o">=</span> <span class="n">Ab</span><span class="o">*</span><span class="n">d</span><span class="o">*</span><span class="n">t</span><span class="p">,</span> <span class="n">Ib</span><span class="o">*</span><span class="n">d</span><span class="o">*</span><span class="n">t</span><span class="o">**</span><span class="mi">3</span><span class="p">,</span> <span class="n">e</span><span class="o">*</span><span class="n">t</span>
     <span class="n">hs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">12</span><span class="o">*</span><span class="n">I</span><span class="o">/</span><span class="n">A</span><span class="p">)</span>
     <span class="n">ts</span> <span class="o">=</span> <span class="n">A</span><span class="o">/</span><span class="n">hs</span>
-    <span class="n">Hs</span> <span class="o">=</span> <span class="n">hs</span> <span class="o">+</span> <span class="n">t</span><span class="o">/</span><span class="mi">2</span>
+    <span class="n">Hs</span> <span class="o">=</span> <span class="n">hs</span>  <span class="c1"># the plate strip of the model, from the skin surface</span>
     <span class="n">sh</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">t</span><span class="o">=</span><span class="n">t</span><span class="p">,</span> <span class="n">R</span><span class="o">=</span><span class="n">R</span><span class="p">,</span> <span class="n">d</span><span class="o">=</span><span class="n">d</span><span class="p">,</span> <span class="n">A</span><span class="o">=</span><span class="n">A</span><span class="p">,</span> <span class="n">I</span><span class="o">=</span><span class="n">I</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="n">z</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="n">hs</span><span class="p">,</span> <span class="n">ts</span><span class="o">=</span><span class="n">ts</span><span class="p">,</span> <span class="n">Hs</span><span class="o">=</span><span class="n">Hs</span><span class="p">,</span> <span class="n">Jr</span><span class="o">=</span><span class="n">rect_J</span><span class="p">(</span><span class="n">ts</span><span class="p">,</span> <span class="n">hs</span><span class="p">),</span> <span class="n">Jp</span><span class="o">=</span><span class="n">Hs</span><span class="o">*</span><span class="n">ts</span><span class="o">**</span><span class="mi">3</span><span class="o">/</span><span class="mi">3</span><span class="p">)</span>
     <span class="n">shells</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">=</span> <span class="n">sh</span>
     <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">s</span><span class="p">,</span> <span class="s1">'</span><span class="si">%.5f</span><span class="s1">'</span> <span class="o">%</span> <span class="n">t</span><span class="p">,</span> <span class="s1">'</span><span class="si">%.4f</span><span class="s1">'</span> <span class="o">%</span> <span class="n">R</span><span class="p">,</span> <span class="s1">'</span><span class="si">%.3f</span><span class="s1">'</span> <span class="o">%</span> <span class="p">(</span><span class="n">LR</span><span class="o">*</span><span class="n">R</span><span class="p">),</span> <span class="s1">'</span><span class="si">%.4f</span><span class="s1">'</span> <span class="o">%</span> <span class="n">d</span><span class="p">,</span> <span class="s1">'</span><span class="si">%.5f</span><span class="s1">'</span> <span class="o">%</span> <span class="n">ts</span><span class="p">,</span> <span class="s1">'</span><span class="si">%.5f</span><span class="s1">'</span> <span class="o">%</span> <span class="n">hs</span><span class="p">,</span>
@@ -909,8 +909,8 @@ A/h_s\)</span> reproduce <span class="math notranslate nohighlight">\(e = (t + h
 <td><p>3.51</p></td>
 <td><p>0.01323 (0.01331, -0.6 %)</p></td>
 <td><p>1.181e-07</p></td>
-<td><p>2.141e-06</p></td>
-<td><p>0.0551</p></td>
+<td><p>1.774e-06</p></td>
+<td><p>0.0666</p></td>
 </tr>
 <tr class="row-odd"><td><p>AS-3</p></td>
 <td><p>0.01105</p></td>
@@ -922,8 +922,8 @@ A/h_s\)</span> reproduce <span class="math notranslate nohighlight">\(e = (t + h
 <td><p>3.80</p></td>
 <td><p>0.01421 (0.01425, -0.3 %)</p></td>
 <td><p>9.612e-08</p></td>
-<td><p>2.191e-06</p></td>
-<td><p>0.0439</p></td>
+<td><p>1.662e-06</p></td>
+<td><p>0.0578</p></td>
 </tr>
 <tr class="row-even"><td><p>AS-4</p></td>
 <td><p>0.01021</p></td>
@@ -935,8 +935,8 @@ A/h_s\)</span> reproduce <span class="math notranslate nohighlight">\(e = (t + h
 <td><p>5.71</p></td>
 <td><p>0.01085 (0.01092, -0.7 %)</p></td>
 <td><p>2.954e-08</p></td>
-<td><p>1.565e-06</p></td>
-<td><p>0.0189</p></td>
+<td><p>1.083e-06</p></td>
+<td><p>0.0273</p></td>
 </tr>
 </tbody>
 </table>
@@ -1008,7 +1008,8 @@ A/h_s\)</span> reproduce <span class="math notranslate nohighlight">\(e = (t + h
     <span class="k">if</span> <span class="n">section</span> <span class="o">==</span> <span class="s1">'W'</span><span class="p">:</span>
         <span class="n">sec</span> <span class="o">=</span> <span class="p">(</span><span class="n">sh</span><span class="p">[</span><span class="s1">'A'</span><span class="p">],</span> <span class="n">sh</span><span class="p">[</span><span class="s1">'z'</span><span class="p">],</span> <span class="n">sh</span><span class="p">[</span><span class="s1">'I'</span><span class="p">]</span> <span class="o">+</span> <span class="n">sh</span><span class="p">[</span><span class="s1">'A'</span><span class="p">]</span><span class="o">*</span><span class="n">sh</span><span class="p">[</span><span class="s1">'z'</span><span class="p">]</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>  <span class="c1"># the plate strip of the discrete model</span>
-        <span class="n">sec</span> <span class="o">=</span> <span class="p">(</span><span class="n">sh</span><span class="p">[</span><span class="s1">'ts'</span><span class="p">]</span><span class="o">*</span><span class="n">sh</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">],</span> <span class="n">sh</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">]</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="n">sh</span><span class="p">[</span><span class="s1">'ts'</span><span class="p">]</span><span class="o">*</span><span class="n">sh</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">]</span><span class="o">**</span><span class="mi">3</span><span class="o">/</span><span class="mi">3</span><span class="p">)</span>
+        <span class="n">As</span><span class="p">,</span> <span class="n">zs</span> <span class="o">=</span> <span class="n">sh</span><span class="p">[</span><span class="s1">'ts'</span><span class="p">]</span><span class="o">*</span><span class="n">sh</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">],</span> <span class="p">(</span><span class="n">sh</span><span class="p">[</span><span class="s1">'t'</span><span class="p">]</span> <span class="o">+</span> <span class="n">sh</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">])</span><span class="o">/</span><span class="mi">2</span>
+        <span class="n">sec</span> <span class="o">=</span> <span class="p">(</span><span class="n">As</span><span class="p">,</span> <span class="n">zs</span><span class="p">,</span> <span class="n">sh</span><span class="p">[</span><span class="s1">'ts'</span><span class="p">]</span><span class="o">*</span><span class="n">sh</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">]</span><span class="o">**</span><span class="mi">3</span><span class="o">/</span><span class="mi">12</span> <span class="o">+</span> <span class="n">As</span><span class="o">*</span><span class="n">zs</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">ends</span> <span class="o">==</span> <span class="s1">'SS'</span><span class="p">:</span>
         <span class="n">N</span> <span class="o">=</span> <span class="n">buckling_ss</span><span class="p">(</span><span class="n">sh</span><span class="p">[</span><span class="s1">'R'</span><span class="p">],</span> <span class="n">L</span><span class="p">,</span> <span class="n">sh</span><span class="p">[</span><span class="s1">'t'</span><span class="p">],</span> <span class="n">E</span><span class="p">,</span> <span class="n">NU</span><span class="p">,</span> <span class="n">sh</span><span class="p">[</span><span class="s1">'d'</span><span class="p">],</span> <span class="o">*</span><span class="n">sec</span><span class="p">,</span> <span class="n">J</span><span class="p">,</span> <span class="n">mgrid</span><span class="p">,</span> <span class="n">ngrid</span><span class="p">)</span>
         <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unravel_index</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">N</span><span class="p">),</span> <span class="n">N</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
@@ -1543,9 +1544,9 @@ largest relative residual of the first two equations (13): 7.7e-19
 <p><code class="docutils literal notranslate"><span class="pre">BladeCylinderSector</span></code>: a sector of one stringer pitch with cyclic symmetry (each harmonic <span class="math notranslate nohighlight">\(n\)</span> solved separately; the harmonic <span class="math notranslate nohighlight">\(n\)</span> contains the waves <span class="math notranslate nohighlight">\(n + j n_s\)</span> coupled by the stringers, <span class="math notranslate nohighlight">\(n = n_s/2 = 40\)</span> the local buckling of the skin between the stringers), the skin meshed with <code class="docutils literal notranslate"><span class="pre">BFSCCylinderSanders</span></code> and the stringer with <code class="docutils literal notranslate"><span class="pre">BFSCPlate2D</span></code>, tied along its root, the membrane pre-buckling state of a uniform axial strain (<code class="docutils literal notranslate"><span class="pre">buckling_membrane</span></code>). SS-3: <span class="math notranslate nohighlight">\(v = w = 0\)</span> on
 the skin and the stringer, <span class="math notranslate nohighlight">\(u\)</span> free (<code class="docutils literal notranslate"><span class="pre">'SS'</span></code>); C-4: <span class="math notranslate nohighlight">\(u = v = w
 = w_{,x} = 0\)</span> and the end edges of the stringer clamped (<code class="docutils literal notranslate"><span class="pre">'CC'</span></code>). The lowest load over the harmonics scanned is the critical one; <code class="docutils literal notranslate"><span class="pre">HARMONICS</span></code> lists them (see the convergence cell).</p>
-<p>The stringer is a plate strip from the middle surface of the skin to the stringer tip, of thickness <span class="math notranslate nohighlight">\(t_s\)</span> and height <span class="math notranslate nohighlight">\(H_s = h_s + t/2\)</span>: it has the area and the lateral and radial bending stiffnesses of the rectangle (the radial one about <span class="math notranslate nohighlight">\(H_s/2\)</span> instead of <span class="math notranslate nohighlight">\(e\)</span>, and overlapping the skin by <span class="math notranslate nohighlight">\(t/2\)</span>), but its Kirchhoff twisting stiffness <span class="math notranslate nohighlight">\(4 D_{66} H_s = G H_s
-t_s^3/3\)</span> treats the wide stringer as a thin wall: 18 to 53 times <span class="math notranslate nohighlight">\(G J_r\)</span>. <span class="math notranslate nohighlight">\(D_{66}\)</span> of the stringer plate is therefore scaled (<code class="docutils literal notranslate"><span class="pre">str_D66_factor</span></code>) so that <span class="math notranslate nohighlight">\(4 D_{66} H_s = G J\)</span> with <span class="math notranslate nohighlight">\(J = f J_r\)</span>; <span class="math notranslate nohighlight">\(f = 0\)</span> removes the twisting stiffness. The axial load of the stringer also works on its sideways (circumferential) displacement (the “lateral term” of <code class="docutils literal notranslate"><span class="pre">KG_membrane</span></code>), which the smeared theory neglects; it is kept, as physical. The <strong>gap</strong> below is the discrete model against
-the smeared theory for the same plate strip and the same <span class="math notranslate nohighlight">\(J\)</span>.</p>
+<p>The stringer is a plate strip from the outer surface of the skin to the stringer tip, of thickness <span class="math notranslate nohighlight">\(t_s\)</span> and height <span class="math notranslate nohighlight">\(H_s = h_s\)</span>, its root tied to the skin through the rigid offset <span class="math notranslate nohighlight">\(t/2\)</span> of the skin normal: it has the area, the centroid <span class="math notranslate nohighlight">\((t + H_s)/2\)</span> and the lateral and radial bending stiffnesses of the rectangle, without overlapping the skin, but its Kirchhoff twisting stiffness <span class="math notranslate nohighlight">\(4 D_{66} H_s = G H_s t_s^3/3\)</span> treats the wide stringer as a thin wall: 15 to 37 times
+<span class="math notranslate nohighlight">\(G J_r\)</span>. <span class="math notranslate nohighlight">\(D_{66}\)</span> of the stringer plate is therefore scaled (<code class="docutils literal notranslate"><span class="pre">str_D66_factor</span></code>) so that <span class="math notranslate nohighlight">\(4 D_{66} H_s = G J\)</span> with <span class="math notranslate nohighlight">\(J = f J_r\)</span>; <span class="math notranslate nohighlight">\(f = 0\)</span> removes the twisting stiffness. The axial load of the stringer also works on its sideways (circumferential) displacement (the “lateral term” of <code class="docutils literal notranslate"><span class="pre">KG_membrane</span></code>), which the smeared theory neglects; it is kept, as physical. The <strong>gap</strong> below is the discrete model against the smeared theory for the same plate strip and the same
+<span class="math notranslate nohighlight">\(J\)</span>; it is within 0.3 % of the smeared theory with the section of Table 1.</p>
 </section>
 <section id="Convergence">
 <h2>Convergence<a class="headerlink" href="#Convergence" title="Link to this heading">#</a></h2>
@@ -1617,8 +1618,8 @@ the smeared theory for the same plate strip and the same <span class="math notra
 <tr class="row-even"><td><p>AS-2</p></td>
 <td><p>SS</p></td>
 <td><p>(25, 12, 4)</p></td>
-<td><p>47.1</p></td>
-<td><p>132.62</p></td>
+<td><p>44.0</p></td>
+<td><p>129.54</p></td>
 <td><p>(1, 10)</p></td>
 <td><p>10, 9, 11, 13</p></td>
 <td></td>
@@ -1626,71 +1627,71 @@ the smeared theory for the same plate strip and the same <span class="math notra
 <tr class="row-odd"><td><p>AS-2</p></td>
 <td><p>SS</p></td>
 <td><p>(37, 16, 5)</p></td>
-<td><p>183.1</p></td>
-<td><p>132.32</p></td>
+<td><p>188.9</p></td>
+<td><p>129.27</p></td>
 <td><p>(1, 10)</p></td>
 <td><p>10, 9, 11, 13</p></td>
-<td><p>-0.22 %</p></td>
+<td><p>-0.21 %</p></td>
 </tr>
 <tr class="row-even"><td><p>AS-2</p></td>
 <td><p>SS</p></td>
 <td><p>(49, 16, 5)</p></td>
-<td><p>427.0</p></td>
-<td><p>132.22</p></td>
+<td><p>112.1</p></td>
+<td><p>129.18</p></td>
 <td><p>(1, 10)</p></td>
 <td><p>10, 9, 11, 13</p></td>
-<td><p>-0.08 %</p></td>
+<td><p>-0.07 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>AS-2</p></td>
 <td><p>CC</p></td>
 <td><p>(25, 12, 4)</p></td>
-<td><p>44.2</p></td>
-<td><p>184.56</p></td>
-<td><p>(2, 15)</p></td>
-<td><p>15, 14, 16, 13</p></td>
+<td><p>40.7</p></td>
+<td><p>182.57</p></td>
+<td><p>(2, 14)</p></td>
+<td><p>14, 15, 16, 13</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p>AS-2</p></td>
 <td><p>CC</p></td>
 <td><p>(37, 16, 5)</p></td>
-<td><p>189.7</p></td>
-<td><p>182.78</p></td>
-<td><p>(2, 15)</p></td>
-<td><p>15, 14, 16, 13</p></td>
-<td><p>-0.96 %</p></td>
+<td><p>173.7</p></td>
+<td><p>181.14</p></td>
+<td><p>(2, 14)</p></td>
+<td><p>14, 15, 16, 13</p></td>
+<td><p>-0.78 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>AS-2</p></td>
 <td><p>CC</p></td>
 <td><p>(49, 16, 5)</p></td>
-<td><p>126.4</p></td>
-<td><p>182.21</p></td>
+<td><p>118.6</p></td>
+<td><p>180.65</p></td>
 <td><p>(2, 15)</p></td>
 <td><p>15, 14, 16, 13</p></td>
-<td><p>-0.31 %</p></td>
+<td><p>-0.27 %</p></td>
 </tr>
 <tr class="row-even"><td><p>AS-3</p></td>
 <td><p>SS</p></td>
 <td><p>(25, 12, 4)</p></td>
-<td><p>47.8</p></td>
-<td><p>234.59</p></td>
+<td><p>43.7</p></td>
+<td><p>227.90</p></td>
 <td><p>(1, 9)</p></td>
-<td><p>9, 8, 10, 12</p></td>
+<td><p>9, 8, 12, 10</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p>AS-3</p></td>
 <td><p>SS</p></td>
 <td><p>(37, 16, 5)</p></td>
-<td><p>199.5</p></td>
-<td><p>234.22</p></td>
+<td><p>185.7</p></td>
+<td><p>227.56</p></td>
 <td><p>(1, 9)</p></td>
 <td><p>9, 8, 12, 10</p></td>
-<td><p>-0.16 %</p></td>
+<td><p>-0.15 %</p></td>
 </tr>
 <tr class="row-even"><td><p>AS-3</p></td>
 <td><p>SS</p></td>
 <td><p>(49, 16, 5)</p></td>
-<td><p>441.5</p></td>
-<td><p>234.10</p></td>
+<td><p>105.5</p></td>
+<td><p>227.45</p></td>
 <td><p>(1, 9)</p></td>
 <td><p>9, 8, 12, 10</p></td>
 <td><p>-0.05 %</p></td>
@@ -1698,35 +1699,35 @@ the smeared theory for the same plate strip and the same <span class="math notra
 <tr class="row-odd"><td><p>AS-3</p></td>
 <td><p>CC</p></td>
 <td><p>(25, 12, 4)</p></td>
-<td><p>44.3</p></td>
-<td><p>294.82</p></td>
-<td><p>(3, 14)</p></td>
-<td><p>14, 13, 15, 12</p></td>
+<td><p>39.5</p></td>
+<td><p>290.15</p></td>
+<td><p>(2, 13)</p></td>
+<td><p>13, 14, 15, 12</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p>AS-3</p></td>
 <td><p>CC</p></td>
 <td><p>(37, 16, 5)</p></td>
-<td><p>192.5</p></td>
-<td><p>292.07</p></td>
-<td><p>(3, 14)</p></td>
-<td><p>14, 13, 15, 12</p></td>
-<td><p>-0.93 %</p></td>
+<td><p>170.5</p></td>
+<td><p>288.49</p></td>
+<td><p>(2, 13)</p></td>
+<td><p>13, 14, 15, 12</p></td>
+<td><p>-0.57 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>AS-3</p></td>
 <td><p>CC</p></td>
 <td><p>(49, 16, 5)</p></td>
-<td><p>118.8</p></td>
-<td><p>291.21</p></td>
+<td><p>117.8</p></td>
+<td><p>287.91</p></td>
 <td><p>(3, 14)</p></td>
-<td><p>14, 13, 15, 16</p></td>
-<td><p>-0.29 %</p></td>
+<td><p>14, 13, 15, 12</p></td>
+<td><p>-0.20 %</p></td>
 </tr>
 <tr class="row-even"><td><p>AS-4</p></td>
 <td><p>SS</p></td>
 <td><p>(25, 12, 4)</p></td>
-<td><p>47.9</p></td>
-<td><p>186.40</p></td>
+<td><p>44.7</p></td>
+<td><p>180.04</p></td>
 <td><p>(1, 9)</p></td>
 <td><p>9, 12, 13, 10</p></td>
 <td></td>
@@ -1734,26 +1735,26 @@ the smeared theory for the same plate strip and the same <span class="math notra
 <tr class="row-odd"><td><p>AS-4</p></td>
 <td><p>SS</p></td>
 <td><p>(37, 16, 5)</p></td>
-<td><p>210.9</p></td>
-<td><p>186.10</p></td>
+<td><p>191.6</p></td>
+<td><p>179.76</p></td>
 <td><p>(1, 9)</p></td>
 <td><p>9, 12, 13, 10</p></td>
-<td><p>-0.17 %</p></td>
+<td><p>-0.15 %</p></td>
 </tr>
 <tr class="row-even"><td><p>AS-4</p></td>
 <td><p>SS</p></td>
 <td><p>(49, 16, 5)</p></td>
-<td><p>436.4</p></td>
-<td><p>185.99</p></td>
+<td><p>111.6</p></td>
+<td><p>179.66</p></td>
 <td><p>(1, 9)</p></td>
 <td><p>9, 12, 13, 10</p></td>
-<td><p>-0.06 %</p></td>
+<td><p>-0.05 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>AS-4</p></td>
 <td><p>CC</p></td>
 <td><p>(25, 12, 4)</p></td>
-<td><p>45.2</p></td>
-<td><p>216.55</p></td>
+<td><p>40.2</p></td>
+<td><p>212.13</p></td>
 <td><p>(3, 15)</p></td>
 <td><p>15, 16, 14, 17</p></td>
 <td></td>
@@ -1761,20 +1762,20 @@ the smeared theory for the same plate strip and the same <span class="math notra
 <tr class="row-even"><td><p>AS-4</p></td>
 <td><p>CC</p></td>
 <td><p>(37, 16, 5)</p></td>
-<td><p>188.5</p></td>
-<td><p>214.25</p></td>
+<td><p>176.1</p></td>
+<td><p>210.34</p></td>
 <td><p>(3, 15)</p></td>
 <td><p>15, 16, 14, 17</p></td>
-<td><p>-1.06 %</p></td>
+<td><p>-0.84 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>AS-4</p></td>
 <td><p>CC</p></td>
 <td><p>(49, 16, 5)</p></td>
-<td><p>118.3</p></td>
-<td><p>213.52</p></td>
+<td><p>122.0</p></td>
+<td><p>209.80</p></td>
 <td><p>(3, 15)</p></td>
 <td><p>15, 16, 14, 17</p></td>
-<td><p>-0.34 %</p></td>
+<td><p>-0.25 %</p></td>
 </tr>
 </tbody>
 </table>
@@ -1786,7 +1787,7 @@ the smeared theory for the same plate strip and the same <span class="math notra
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-3109 s
+2027 s
 </pre></div></div>
 </div>
 </section>
@@ -1871,7 +1872,7 @@ the smeared theory for the same plate strip and the same <span class="math notra
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-4505 s
+1737 s
 </pre></div></div>
 </div>
 <div class="nboutput docutils container">
@@ -1896,10 +1897,10 @@ the smeared theory for the same plate strip and the same <span class="math notra
 <tr class="row-even"><td><p>AS-2</p></td>
 <td><p>SS-3</p></td>
 <td><p>0.0</p></td>
-<td><p>123.5 (1, 10)</p></td>
-<td><p>124.8</p></td>
-<td><p><strong>-1.1 %</strong></p></td>
-<td><p>-0.2 %</p></td>
+<td><p>120.5 (1, 10)</p></td>
+<td><p>121.7</p></td>
+<td><p><strong>-1.0 %</strong></p></td>
+<td><p>-2.7 %</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -1908,14 +1909,169 @@ the smeared theory for the same plate strip and the same <span class="math notra
 <li></li>
 </ul>
 </td>
-<td><p>-4.4 %</p></td>
+<td><p>-6.8 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>AS-2</p></td>
 <td><p>SS-3</p></td>
 <td><p>0.25</p></td>
-<td><p>125.7 (1, 10)</p></td>
-<td><p>127.1</p></td>
+<td><p>122.7 (1, 10)</p></td>
+<td><p>124.0</p></td>
 <td><p><strong>-1.1 %</strong></p></td>
+<td><p>-0.9 %</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>-5.1 %</p></td>
+</tr>
+<tr class="row-even"><td><p>AS-2</p></td>
+<td><p>SS-3</p></td>
+<td><p>0.5</p></td>
+<td><p>124.8 (1, 10)</p></td>
+<td><p>126.2</p></td>
+<td><p><strong>-1.1 %</strong></p></td>
+<td><p>+0.8 %</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>-3.4 %</p></td>
+</tr>
+<tr class="row-odd"><td><p>AS-2</p></td>
+<td><p>SS-3</p></td>
+<td><p>0.75</p></td>
+<td><p>127.0 (1, 10)</p></td>
+<td><p>128.5</p></td>
+<td><p><strong>-1.1 %</strong></p></td>
+<td><p>+2.6 %</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>-1.7 %</p></td>
+</tr>
+<tr class="row-even"><td><p>AS-2</p></td>
+<td><p>SS-3</p></td>
+<td><p>1.0</p></td>
+<td><p>129.2 (1, 10)</p></td>
+<td><p>130.7</p></td>
+<td><p><strong>-1.2 %</strong></p></td>
+<td><p>+4.3 %</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>-0.0 %</p></td>
+</tr>
+<tr class="row-odd"><td><p>AS-2</p></td>
+<td><p>C-4</p></td>
+<td><p>0.0</p></td>
+<td><p>162.3 (2, 15)</p></td>
+<td><p>164.0</p></td>
+<td><p><strong>-1.0 %</strong></p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>-11.7 %</p></td>
+<td><p>-12.5 %</p></td>
+<td><p>+25.7 %</p></td>
+</tr>
+<tr class="row-even"><td><p>AS-2</p></td>
+<td><p>C-4</p></td>
+<td><p>0.25</p></td>
+<td><p>167.2 (2, 15)</p></td>
+<td><p>169.1</p></td>
+<td><p><strong>-1.1 %</strong></p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>-9.0 %</p></td>
+<td><p>-9.9 %</p></td>
+<td><p>+29.4 %</p></td>
+</tr>
+<tr class="row-odd"><td><p>AS-2</p></td>
+<td><p>C-4</p></td>
+<td><p>0.5</p></td>
+<td><p>171.9 (2, 15)</p></td>
+<td><p>174.2</p></td>
+<td><p><strong>-1.3 %</strong></p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>-6.5 %</p></td>
+<td><p>-7.4 %</p></td>
+<td><p>+33.0 %</p></td>
+</tr>
+<tr class="row-even"><td><p>AS-2</p></td>
+<td><p>C-4</p></td>
+<td><p>0.75</p></td>
+<td><p>176.4 (2, 15)</p></td>
+<td><p>179.2</p></td>
+<td><p><strong>-1.6 %</strong></p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>-4.0 %</p></td>
+<td><p>-5.0 %</p></td>
+<td><p>+36.5 %</p></td>
+</tr>
+<tr class="row-odd"><td><p>AS-2</p></td>
+<td><p>C-4</p></td>
+<td><p>1.0</p></td>
+<td><p>180.7 (2, 15)</p></td>
+<td><p>183.9</p></td>
+<td><p><strong>-1.8 %</strong></p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>-1.7 %</p></td>
+<td><p>-2.7 %</p></td>
+<td><p>+39.8 %</p></td>
+</tr>
+<tr class="row-even"><td><p>AS-3</p></td>
+<td><p>SS-3</p></td>
+<td><p>0.0</p></td>
+<td><p>221.7 (1, 9)</p></td>
+<td><p>224.6</p></td>
+<td><p><strong>-1.3 %</strong></p></td>
+<td><p>+0.9 %</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>+10.7 %</p></td>
+</tr>
+<tr class="row-odd"><td><p>AS-3</p></td>
+<td><p>SS-3</p></td>
+<td><p>0.25</p></td>
+<td><p>223.1 (1, 9)</p></td>
+<td><p>226.1</p></td>
+<td><p><strong>-1.3 %</strong></p></td>
 <td><p>+1.5 %</p></td>
 <td><ul class="simple">
 <li></li>
@@ -1925,14 +2081,186 @@ the smeared theory for the same plate strip and the same <span class="math notra
 <li></li>
 </ul>
 </td>
-<td><p>-2.7 %</p></td>
+<td><p>+11.4 %</p></td>
 </tr>
-<tr class="row-even"><td><p>AS-2</p></td>
+<tr class="row-even"><td><p>AS-3</p></td>
 <td><p>SS-3</p></td>
 <td><p>0.5</p></td>
-<td><p>127.9 (1, 10)</p></td>
-<td><p>129.4</p></td>
-<td><p><strong>-1.1 %</strong></p></td>
+<td><p>224.6 (1, 9)</p></td>
+<td><p>227.6</p></td>
+<td><p><strong>-1.3 %</strong></p></td>
+<td><p>+2.2 %</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>+12.1 %</p></td>
+</tr>
+<tr class="row-odd"><td><p>AS-3</p></td>
+<td><p>SS-3</p></td>
+<td><p>0.75</p></td>
+<td><p>226.0 (1, 9)</p></td>
+<td><p>229.1</p></td>
+<td><p><strong>-1.3 %</strong></p></td>
+<td><p>+2.8 %</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>+12.8 %</p></td>
+</tr>
+<tr class="row-even"><td><p>AS-3</p></td>
+<td><p>SS-3</p></td>
+<td><p>1.0</p></td>
+<td><p>227.4 (1, 9)</p></td>
+<td><p>230.6</p></td>
+<td><p><strong>-1.4 %</strong></p></td>
+<td><p>+3.5 %</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>+13.6 %</p></td>
+</tr>
+<tr class="row-odd"><td><p>AS-3</p></td>
+<td><p>C-4</p></td>
+<td><p>0.0</p></td>
+<td><p>274.2 (3, 14)</p></td>
+<td><p>276.4</p></td>
+<td><p><strong>-0.8 %</strong></p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>-5.5 %</p></td>
+<td><p>-4.0 %</p></td>
+<td><p>+36.9 %</p></td>
+</tr>
+<tr class="row-even"><td><p>AS-3</p></td>
+<td><p>C-4</p></td>
+<td><p>0.25</p></td>
+<td><p>277.7 (3, 14)</p></td>
+<td><p>280.0</p></td>
+<td><p><strong>-0.8 %</strong></p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>-4.3 %</p></td>
+<td><p>-2.8 %</p></td>
+<td><p>+38.7 %</p></td>
+</tr>
+<tr class="row-odd"><td><p>AS-3</p></td>
+<td><p>C-4</p></td>
+<td><p>0.5</p></td>
+<td><p>281.2 (3, 14)</p></td>
+<td><p>283.6</p></td>
+<td><p><strong>-0.9 %</strong></p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>-3.1 %</p></td>
+<td><p>-1.6 %</p></td>
+<td><p>+40.4 %</p></td>
+</tr>
+<tr class="row-even"><td><p>AS-3</p></td>
+<td><p>C-4</p></td>
+<td><p>0.75</p></td>
+<td><p>284.6 (3, 14)</p></td>
+<td><p>287.2</p></td>
+<td><p><strong>-0.9 %</strong></p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>-1.9 %</p></td>
+<td><p>-0.4 %</p></td>
+<td><p>+42.1 %</p></td>
+</tr>
+<tr class="row-odd"><td><p>AS-3</p></td>
+<td><p>C-4</p></td>
+<td><p>1.0</p></td>
+<td><p>287.9 (3, 14)</p></td>
+<td><p>290.5</p></td>
+<td><p><strong>-0.9 %</strong></p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>-0.8 %</p></td>
+<td><p>+0.8 %</p></td>
+<td><p>+43.7 %</p></td>
+</tr>
+<tr class="row-even"><td><p>AS-4</p></td>
+<td><p>SS-3</p></td>
+<td><p>0.0</p></td>
+<td><p>177.9 (1, 9)</p></td>
+<td><p>180.1</p></td>
+<td><p><strong>-1.3 %</strong></p></td>
+<td><p>+2.5 %</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>+17.0 %</p></td>
+</tr>
+<tr class="row-odd"><td><p>AS-4</p></td>
+<td><p>SS-3</p></td>
+<td><p>0.25</p></td>
+<td><p>178.3 (1, 9)</p></td>
+<td><p>180.6</p></td>
+<td><p><strong>-1.3 %</strong></p></td>
+<td><p>+2.8 %</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>+17.3 %</p></td>
+</tr>
+<tr class="row-even"><td><p>AS-4</p></td>
+<td><p>SS-3</p></td>
+<td><p>0.5</p></td>
+<td><p>178.8 (1, 9)</p></td>
+<td><p>181.1</p></td>
+<td><p><strong>-1.3 %</strong></p></td>
+<td><p>+3.0 %</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>+17.6 %</p></td>
+</tr>
+<tr class="row-odd"><td><p>AS-4</p></td>
+<td><p>SS-3</p></td>
+<td><p>0.75</p></td>
+<td><p>179.2 (1, 9)</p></td>
+<td><p>181.5</p></td>
+<td><p><strong>-1.3 %</strong></p></td>
 <td><p>+3.3 %</p></td>
 <td><ul class="simple">
 <li></li>
@@ -1942,119 +2270,15 @@ the smeared theory for the same plate strip and the same <span class="math notra
 <li></li>
 </ul>
 </td>
-<td><p>-1.0 %</p></td>
+<td><p>+17.9 %</p></td>
 </tr>
-<tr class="row-odd"><td><p>AS-2</p></td>
-<td><p>SS-3</p></td>
-<td><p>0.75</p></td>
-<td><p>130.1 (1, 10)</p></td>
-<td><p>131.6</p></td>
-<td><p><strong>-1.2 %</strong></p></td>
-<td><p>+5.1 %</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p>+0.7 %</p></td>
-</tr>
-<tr class="row-even"><td><p>AS-2</p></td>
+<tr class="row-even"><td><p>AS-4</p></td>
 <td><p>SS-3</p></td>
 <td><p>1.0</p></td>
-<td><p>132.2 (1, 10)</p></td>
-<td><p>133.9</p></td>
-<td><p><strong>-1.2 %</strong></p></td>
-<td><p>+6.8 %</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p>+2.3 %</p></td>
-</tr>
-<tr class="row-odd"><td><p>AS-2</p></td>
-<td><p>C-4</p></td>
-<td><p>0.0</p></td>
-<td><p>164.0 (2, 15)</p></td>
-<td><p>165.8</p></td>
-<td><p><strong>-1.1 %</strong></p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p>-10.8 %</p></td>
-<td><p>-11.6 %</p></td>
-<td><p>+27.0 %</p></td>
-</tr>
-<tr class="row-even"><td><p>AS-2</p></td>
-<td><p>C-4</p></td>
-<td><p>0.25</p></td>
-<td><p>168.9 (2, 15)</p></td>
-<td><p>170.9</p></td>
-<td><p><strong>-1.2 %</strong></p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p>-8.1 %</p></td>
-<td><p>-9.0 %</p></td>
-<td><p>+30.7 %</p></td>
-</tr>
-<tr class="row-odd"><td><p>AS-2</p></td>
-<td><p>C-4</p></td>
-<td><p>0.5</p></td>
-<td><p>173.5 (2, 15)</p></td>
-<td><p>176.0</p></td>
-<td><p><strong>-1.4 %</strong></p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p>-5.6 %</p></td>
-<td><p>-6.5 %</p></td>
-<td><p>+34.3 %</p></td>
-</tr>
-<tr class="row-even"><td><p>AS-2</p></td>
-<td><p>C-4</p></td>
-<td><p>0.75</p></td>
-<td><p>178.0 (2, 15)</p></td>
-<td><p>181.1</p></td>
-<td><p><strong>-1.7 %</strong></p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p>-3.2 %</p></td>
-<td><p>-4.1 %</p></td>
-<td><p>+37.7 %</p></td>
-</tr>
-<tr class="row-odd"><td><p>AS-2</p></td>
-<td><p>C-4</p></td>
-<td><p>1.0</p></td>
-<td><p>182.2 (2, 15)</p></td>
-<td><p>185.9</p></td>
-<td><p><strong>-2.0 %</strong></p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p>-0.9 %</p></td>
-<td><p>-1.8 %</p></td>
-<td><p>+41.0 %</p></td>
-</tr>
-<tr class="row-even"><td><p>AS-3</p></td>
-<td><p>SS-3</p></td>
-<td><p>0.0</p></td>
-<td><p>228.3 (1, 9)</p></td>
-<td><p>231.4</p></td>
+<td><p>179.7 (1, 9)</p></td>
+<td><p>182.0</p></td>
 <td><p><strong>-1.3 %</strong></p></td>
-<td><p>+3.9 %</p></td>
+<td><p>+3.6 %</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -2063,300 +2287,77 @@ the smeared theory for the same plate strip and the same <span class="math notra
 <li></li>
 </ul>
 </td>
-<td><p>+14.0 %</p></td>
+<td><p>+18.2 %</p></td>
 </tr>
-<tr class="row-odd"><td><p>AS-3</p></td>
-<td><p>SS-3</p></td>
-<td><p>0.25</p></td>
-<td><p>229.8 (1, 9)</p></td>
-<td><p>232.9</p></td>
-<td><p><strong>-1.4 %</strong></p></td>
-<td><p>+4.5 %</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p>+14.7 %</p></td>
-</tr>
-<tr class="row-even"><td><p>AS-3</p></td>
-<td><p>SS-3</p></td>
-<td><p>0.5</p></td>
-<td><p>231.2 (1, 9)</p></td>
-<td><p>234.4</p></td>
-<td><p><strong>-1.4 %</strong></p></td>
-<td><p>+5.2 %</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p>+15.4 %</p></td>
-</tr>
-<tr class="row-odd"><td><p>AS-3</p></td>
-<td><p>SS-3</p></td>
-<td><p>0.75</p></td>
-<td><p>232.7 (1, 9)</p></td>
-<td><p>235.9</p></td>
-<td><p><strong>-1.4 %</strong></p></td>
-<td><p>+5.8 %</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p>+16.2 %</p></td>
-</tr>
-<tr class="row-even"><td><p>AS-3</p></td>
-<td><p>SS-3</p></td>
-<td><p>1.0</p></td>
-<td><p>234.1 (1, 9)</p></td>
-<td><p>237.4</p></td>
-<td><p><strong>-1.4 %</strong></p></td>
-<td><p>+6.5 %</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p>+16.9 %</p></td>
-</tr>
-<tr class="row-odd"><td><p>AS-3</p></td>
+<tr class="row-odd"><td><p>AS-4</p></td>
 <td><p>C-4</p></td>
 <td><p>0.0</p></td>
-<td><p>277.4 (3, 15)</p></td>
-<td><p>280.1</p></td>
-<td><p><strong>-1.0 %</strong></p></td>
+<td><p>204.9 (3, 15)</p></td>
+<td><p>205.9</p></td>
+<td><p><strong>-0.5 %</strong></p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
 </td>
-<td><p>-4.4 %</p></td>
-<td><p>-2.9 %</p></td>
-<td><p>+38.5 %</p></td>
+<td><p>-4.2 %</p></td>
+<td><p>-1.5 %</p></td>
+<td><p>+34.8 %</p></td>
 </tr>
-<tr class="row-even"><td><p>AS-3</p></td>
+<tr class="row-even"><td><p>AS-4</p></td>
 <td><p>C-4</p></td>
 <td><p>0.25</p></td>
-<td><p>281.1 (3, 14)</p></td>
-<td><p>283.7</p></td>
-<td><p><strong>-0.9 %</strong></p></td>
+<td><p>206.1 (3, 15)</p></td>
+<td><p>207.1</p></td>
+<td><p><strong>-0.5 %</strong></p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>-3.6 %</p></td>
+<td><p>-0.9 %</p></td>
+<td><p>+35.6 %</p></td>
+</tr>
+<tr class="row-odd"><td><p>AS-4</p></td>
+<td><p>C-4</p></td>
+<td><p>0.5</p></td>
+<td><p>207.4 (3, 15)</p></td>
+<td><p>208.4</p></td>
+<td><p><strong>-0.5 %</strong></p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
 </td>
 <td><p>-3.1 %</p></td>
-<td><p>-1.6 %</p></td>
-<td><p>+40.3 %</p></td>
-</tr>
-<tr class="row-odd"><td><p>AS-3</p></td>
-<td><p>C-4</p></td>
-<td><p>0.5</p></td>
-<td><p>284.5 (3, 14)</p></td>
-<td><p>287.3</p></td>
-<td><p><strong>-1.0 %</strong></p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p>-2.0 %</p></td>
 <td><p>-0.4 %</p></td>
-<td><p>+42.0 %</p></td>
+<td><p>+36.4 %</p></td>
 </tr>
-<tr class="row-even"><td><p>AS-3</p></td>
+<tr class="row-even"><td><p>AS-4</p></td>
 <td><p>C-4</p></td>
 <td><p>0.75</p></td>
-<td><p>287.9 (3, 14)</p></td>
-<td><p>290.9</p></td>
-<td><p><strong>-1.0 %</strong></p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p>-0.8 %</p></td>
-<td><p>+0.8 %</p></td>
-<td><p>+43.7 %</p></td>
-</tr>
-<tr class="row-odd"><td><p>AS-3</p></td>
-<td><p>C-4</p></td>
-<td><p>1.0</p></td>
-<td><p>291.2 (3, 14)</p></td>
-<td><p>294.5</p></td>
-<td><p><strong>-1.1 %</strong></p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p>+0.3 %</p></td>
-<td><p>+1.9 %</p></td>
-<td><p>+45.4 %</p></td>
-</tr>
-<tr class="row-even"><td><p>AS-4</p></td>
-<td><p>SS-3</p></td>
-<td><p>0.0</p></td>
-<td><p>184.2 (1, 9)</p></td>
-<td><p>186.6</p></td>
-<td><p><strong>-1.3 %</strong></p></td>
-<td><p>+6.2 %</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p>+21.2 %</p></td>
-</tr>
-<tr class="row-odd"><td><p>AS-4</p></td>
-<td><p>SS-3</p></td>
-<td><p>0.25</p></td>
-<td><p>184.7 (1, 9)</p></td>
-<td><p>187.1</p></td>
-<td><p><strong>-1.3 %</strong></p></td>
-<td><p>+6.4 %</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p>+21.5 %</p></td>
-</tr>
-<tr class="row-even"><td><p>AS-4</p></td>
-<td><p>SS-3</p></td>
-<td><p>0.5</p></td>
-<td><p>185.1 (1, 9)</p></td>
-<td><p>187.5</p></td>
-<td><p><strong>-1.3 %</strong></p></td>
-<td><p>+6.7 %</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p>+21.8 %</p></td>
-</tr>
-<tr class="row-odd"><td><p>AS-4</p></td>
-<td><p>SS-3</p></td>
-<td><p>0.75</p></td>
-<td><p>185.5 (1, 9)</p></td>
-<td><p>188.0</p></td>
-<td><p><strong>-1.3 %</strong></p></td>
-<td><p>+6.9 %</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p>+22.1 %</p></td>
-</tr>
-<tr class="row-even"><td><p>AS-4</p></td>
-<td><p>SS-3</p></td>
-<td><p>1.0</p></td>
-<td><p>186.0 (1, 9)</p></td>
-<td><p>188.4</p></td>
-<td><p><strong>-1.3 %</strong></p></td>
-<td><p>+7.2 %</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p>+22.4 %</p></td>
-</tr>
-<tr class="row-odd"><td><p>AS-4</p></td>
-<td><p>C-4</p></td>
-<td><p>0.0</p></td>
 <td><p>208.6 (3, 15)</p></td>
-<td><p>209.8</p></td>
+<td><p>209.7</p></td>
 <td><p><strong>-0.5 %</strong></p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
 </td>
 <td><p>-2.5 %</p></td>
-<td><p>+0.3 %</p></td>
-<td><p>+37.3 %</p></td>
+<td><p>+0.2 %</p></td>
+<td><p>+37.2 %</p></td>
 </tr>
-<tr class="row-even"><td><p>AS-4</p></td>
+<tr class="row-odd"><td><p>AS-4</p></td>
 <td><p>C-4</p></td>
-<td><p>0.25</p></td>
-<td><p>209.9 (3, 15)</p></td>
-<td><p>211.0</p></td>
-<td><p><strong>-0.6 %</strong></p></td>
+<td><p>1.0</p></td>
+<td><p>209.8 (3, 15)</p></td>
+<td><p>210.9</p></td>
+<td><p><strong>-0.5 %</strong></p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
 </td>
 <td><p>-1.9 %</p></td>
-<td><p>+0.9 %</p></td>
-<td><p>+38.1 %</p></td>
-</tr>
-<tr class="row-odd"><td><p>AS-4</p></td>
-<td><p>C-4</p></td>
-<td><p>0.5</p></td>
-<td><p>211.1 (3, 15)</p></td>
-<td><p>212.3</p></td>
-<td><p><strong>-0.6 %</strong></p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p>-1.3 %</p></td>
-<td><p>+1.4 %</p></td>
-<td><p>+38.9 %</p></td>
-</tr>
-<tr class="row-even"><td><p>AS-4</p></td>
-<td><p>C-4</p></td>
-<td><p>0.75</p></td>
-<td><p>212.3 (3, 15)</p></td>
-<td><p>213.6</p></td>
-<td><p><strong>-0.6 %</strong></p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p>-0.7 %</p></td>
-<td><p>+2.0 %</p></td>
-<td><p>+39.7 %</p></td>
-</tr>
-<tr class="row-odd"><td><p>AS-4</p></td>
-<td><p>C-4</p></td>
-<td><p>1.0</p></td>
-<td><p>213.5 (3, 15)</p></td>
-<td><p>214.9</p></td>
-<td><p><strong>-0.6 %</strong></p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p>-0.2 %</p></td>
-<td><p>+2.6 %</p></td>
-<td><p>+40.5 %</p></td>
+<td><p>+0.8 %</p></td>
+<td><p>+38.0 %</p></td>
 </tr>
 </tbody>
 </table>
@@ -2377,19 +2378,19 @@ the smeared theory for the same plate strip and the same <span class="math notra
 </thead>
 <tbody>
 <tr class="row-even"><td><p>AS-2</p></td>
-<td><p>0.03</p></td>
+<td><p>0.38</p></td>
 <td><p>&gt; 1</p></td>
 <td><p>&gt; 1</p></td>
 </tr>
 <tr class="row-odd"><td><p>AS-3</p></td>
 <td><p>&lt; 0</p></td>
-<td><p>0.92</p></td>
-<td><p>0.59</p></td>
+<td><p>&gt; 1</p></td>
+<td><p>0.83</p></td>
 </tr>
 <tr class="row-even"><td><p>AS-4</p></td>
 <td><p>&lt; 0</p></td>
 <td><p>&gt; 1</p></td>
-<td><p>&lt; 0</p></td>
+<td><p>0.65</p></td>
 </tr>
 </tbody>
 </table>
@@ -2441,7 +2442,7 @@ the smeared theory for the same plate strip and the same <span class="math notra
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-439 s
+379 s
 </pre></div></div>
 </div>
 <div class="nboutput nblast docutils container">
@@ -2462,51 +2463,51 @@ the smeared theory for the same plate strip and the same <span class="math notra
 <tbody>
 <tr class="row-even"><td><p>AS-2</p></td>
 <td><p>0.0</p></td>
-<td><p>164.6 (2, 15)</p></td>
+<td><p>163.0 (2, 15)</p></td>
 <td><p>+0.4 %</p></td>
-<td><p>-10.4 %</p></td>
 <td><p>-11.3 %</p></td>
-<td><p>+27.4 %</p></td>
+<td><p>-12.2 %</p></td>
+<td><p>+26.1 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>AS-2</p></td>
 <td><p>1.0</p></td>
-<td><p>182.8 (2, 15)</p></td>
+<td><p>181.3 (2, 15)</p></td>
 <td><p>+0.3 %</p></td>
-<td><p>-0.5 %</p></td>
-<td><p>-1.5 %</p></td>
-<td><p>+41.5 %</p></td>
+<td><p>-1.4 %</p></td>
+<td><p>-2.3 %</p></td>
+<td><p>+40.3 %</p></td>
 </tr>
 <tr class="row-even"><td><p>AS-3</p></td>
 <td><p>0.0</p></td>
-<td><p>278.4 (4, 14)</p></td>
-<td><p>+0.4 %</p></td>
-<td><p>-4.1 %</p></td>
-<td><p>-2.5 %</p></td>
-<td><p>+39.0 %</p></td>
+<td><p>274.8 (4, 14)</p></td>
+<td><p>+0.2 %</p></td>
+<td><p>-5.3 %</p></td>
+<td><p>-3.8 %</p></td>
+<td><p>+37.2 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>AS-3</p></td>
 <td><p>1.0</p></td>
-<td><p>292.1 (4, 14)</p></td>
-<td><p>+0.3 %</p></td>
-<td><p>+0.6 %</p></td>
-<td><p>+2.2 %</p></td>
-<td><p>+45.8 %</p></td>
+<td><p>288.4 (2, 13)</p></td>
+<td><p>+0.2 %</p></td>
+<td><p>-0.6 %</p></td>
+<td><p>+1.0 %</p></td>
+<td><p>+44.0 %</p></td>
 </tr>
 <tr class="row-even"><td><p>AS-4</p></td>
 <td><p>0.0</p></td>
-<td><p>209.0 (3, 15)</p></td>
+<td><p>205.2 (3, 15)</p></td>
 <td><p>+0.2 %</p></td>
-<td><p>-2.3 %</p></td>
-<td><p>+0.4 %</p></td>
-<td><p>+37.5 %</p></td>
+<td><p>-4.1 %</p></td>
+<td><p>-1.4 %</p></td>
+<td><p>+35.0 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>AS-4</p></td>
 <td><p>1.0</p></td>
-<td><p>213.9 (3, 15)</p></td>
+<td><p>210.2 (3, 15)</p></td>
 <td><p>+0.2 %</p></td>
-<td><p>-0.0 %</p></td>
-<td><p>+2.8 %</p></td>
-<td><p>+40.7 %</p></td>
+<td><p>-1.7 %</p></td>
+<td><p>+1.0 %</p></td>
+<td><p>+38.3 %</p></td>
 </tr>
 </tbody>
 </table>
@@ -2572,16 +2573,16 @@ the smeared theory for the same plate strip and the same <span class="math notra
 <td><p>123.8</p></td>
 <td><p>130.8</p></td>
 <td><p>+5.7 %</p></td>
-<td><p>132.2</p></td>
-<td><p>+6.8 %</p></td>
+<td><p>129.2</p></td>
+<td><p>+4.3 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>AS-2</p></td>
 <td><p>C-4 membrane</p></td>
 <td><p>183.8</p></td>
 <td><p>184.3</p></td>
 <td><p>+0.3 %</p></td>
-<td><p>182.2</p></td>
-<td><p>-0.9 %</p></td>
+<td><p>180.7</p></td>
+<td><p>-1.7 %</p></td>
 </tr>
 <tr class="row-even"><td><p>AS-2</p></td>
 <td><p>C-4 nonlinear</p></td>
@@ -2594,8 +2595,8 @@ the smeared theory for the same plate strip and the same <span class="math notra
 <li></li>
 </ul>
 </td>
-<td><p>182.8 (linear static)</p></td>
-<td><p>-1.5 %</p></td>
+<td><p>181.3 (linear static)</p></td>
+<td><p>-2.3 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>AS-2</p></td>
 <td><p>test</p></td>
@@ -2608,24 +2609,24 @@ the smeared theory for the same plate strip and the same <span class="math notra
 <li></li>
 </ul>
 </td>
-<td><p>182.8 (C-4, linear static)</p></td>
-<td><p>+41.5 %</p></td>
+<td><p>181.3 (C-4, linear static)</p></td>
+<td><p>+40.3 %</p></td>
 </tr>
 <tr class="row-even"><td><p>AS-3</p></td>
 <td><p>SS-3</p></td>
 <td><p>219.8</p></td>
 <td><p>230.6</p></td>
 <td><p>+4.9 %</p></td>
-<td><p>234.1</p></td>
-<td><p>+6.5 %</p></td>
+<td><p>227.4</p></td>
+<td><p>+3.5 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>AS-3</p></td>
 <td><p>C-4 membrane</p></td>
 <td><p>290.2</p></td>
 <td><p>290.7</p></td>
 <td><p>+0.2 %</p></td>
-<td><p>291.2</p></td>
-<td><p>+0.3 %</p></td>
+<td><p>287.9</p></td>
+<td><p>-0.8 %</p></td>
 </tr>
 <tr class="row-even"><td><p>AS-3</p></td>
 <td><p>C-4 nonlinear</p></td>
@@ -2638,8 +2639,8 @@ the smeared theory for the same plate strip and the same <span class="math notra
 <li></li>
 </ul>
 </td>
-<td><p>292.1 (linear static)</p></td>
-<td><p>+2.2 %</p></td>
+<td><p>288.4 (linear static)</p></td>
+<td><p>+1.0 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>AS-3</p></td>
 <td><p>test</p></td>
@@ -2652,24 +2653,24 @@ the smeared theory for the same plate strip and the same <span class="math notra
 <li></li>
 </ul>
 </td>
-<td><p>292.1 (C-4, linear static)</p></td>
-<td><p>+45.8 %</p></td>
+<td><p>288.4 (C-4, linear static)</p></td>
+<td><p>+44.0 %</p></td>
 </tr>
 <tr class="row-even"><td><p>AS-4</p></td>
 <td><p>SS-3</p></td>
 <td><p>173.5</p></td>
 <td><p>182.0</p></td>
 <td><p>+4.9 %</p></td>
-<td><p>186.0</p></td>
-<td><p>+7.2 %</p></td>
+<td><p>179.7</p></td>
+<td><p>+3.6 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>AS-4</p></td>
 <td><p>C-4 membrane</p></td>
 <td><p>213.9</p></td>
 <td><p>211.2</p></td>
 <td><p>-1.2 %</p></td>
-<td><p>213.5</p></td>
-<td><p>-0.2 %</p></td>
+<td><p>209.8</p></td>
+<td><p>-1.9 %</p></td>
 </tr>
 <tr class="row-even"><td><p>AS-4</p></td>
 <td><p>C-4 nonlinear</p></td>
@@ -2682,8 +2683,8 @@ the smeared theory for the same plate strip and the same <span class="math notra
 <li></li>
 </ul>
 </td>
-<td><p>213.9 (linear static)</p></td>
-<td><p>+2.8 %</p></td>
+<td><p>210.2 (linear static)</p></td>
+<td><p>+1.0 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>AS-4</p></td>
 <td><p>test</p></td>
@@ -2696,8 +2697,8 @@ the smeared theory for the same plate strip and the same <span class="math notra
 <li></li>
 </ul>
 </td>
-<td><p>213.9 (C-4, linear static)</p></td>
-<td><p>+40.7 %</p></td>
+<td><p>210.2 (C-4, linear static)</p></td>
+<td><p>+38.3 %</p></td>
 </tr>
 </tbody>
 </table>
@@ -2722,16 +2723,16 @@ the smeared theory for the same plate strip and the same <span class="math notra
 <li><p><strong>The SS-3 column and the theory of [4].</strong> The theory that [1] names for its smeared analysis is that of equation (15) of [2]: the same distributed stringers with their eccentricity about the middle surface of the skin (equations (1) and (2) of [4]), the torsional stiffness <span class="math notranslate nohighlight">\(G J/d\)</span> added once to the twisting term (<span class="math notranslate nohighlight">\(2 + \eta_{t1}\)</span> in equation (6)), the Donnell-type equations (13), the membrane pre-buckling state (5), the classical simple support (3), <span class="math notranslate nohighlight">\(w = M_x = N_x = v = 0\)</span>,
 which is the SS-3 of [1], and integer wave numbers. Its equation (6) reproduces equation (15) within 0.001 % for every <span class="math notranslate nohighlight">\(J\)</span> (section <em>The theory of the SS-3 column</em>), with the same modes (one axial half-wave, 9 or 10 circumferential waves, as [1] reports, p. 72). The boundary conditions, the pre-buckling state and the treatment of the eccentricity therefore do not explain the difference, and the last printed digits of Table 1 change equation (6) by at most 0.15 %. With the stringer
 properties of Table 1, the theory of [4] does not give the SS-3 column of [1]; [1] gives neither the stringer properties nor the <span class="math notranslate nohighlight">\(J\)</span> used for that column, nor the program (“a variety of analytical methods”, p. 71; the stiffener properties from the measured, not always rectangular, shapes, p. 71). What differs is not settled by [1] and [4]; the SS-3 values of [1] are compared, not used to choose <span class="math notranslate nohighlight">\(J\)</span>.</p></li>
-<li><p><strong>Sensitivity to :math:`J`.</strong> From <span class="math notranslate nohighlight">\(J = 0\)</span> to <span class="math notranslate nohighlight">\(J = J_r\)</span> the clamped load rises by 11 % (AS-2), 5 % (AS-3) and 2.4 % (AS-4), the simply supported one by 7, 2.5 and 1 %: the flat stringer of AS-2, the tallest, twists most, and the short clamped buckles (two to four axial half-waves, 14 to 15 circumferential waves) twist the stringers more than the SS-3 mode of one half-wave. With <span class="math notranslate nohighlight">\(J = 0\)</span> the discrete model is 2.5 to 11 % below the C-4 loads of [1]; with <span class="math notranslate nohighlight">\(J_r\)</span> within -0.9
-to +0.3 %. The plate strip as it is, with 18 to 53 times the twisting stiffness <span class="math notranslate nohighlight">\(G J_r\)</span>, would be far outside this range: a flat stringer is modelled by a blade normal to the skin only with the scaled <span class="math notranslate nohighlight">\(D_{66}\)</span>.</p></li>
-<li><p><strong>Discreteness gap.</strong> The discrete model buckles in the general modes of the smeared theory, (1, 9 to 10) simply supported and (2 to 4, 14 to 15) clamped, 0.5 to 2.0 % below equation (15) or the clamped Ritz solution for the same plate strip and the same <span class="math notranslate nohighlight">\(J\)</span>: the gap of the Weller and Singer shells AS-34 and AS-35 (<code class="docutils literal notranslate"><span class="pre">weller1977_stiffened_cylinder_buckling.ipynb</span></code>, -1.2 % at <span class="math notranslate nohighlight">\(b/\sqrt{Rh} = 1.6\)</span>; 1.5 to 1.8 here). It grows with <span class="math notranslate nohighlight">\(J\)</span> for the clamped AS-2 (-1.1 to -2.0 %), where
+<li><p><strong>Sensitivity to :math:`J`.</strong> From <span class="math notranslate nohighlight">\(J = 0\)</span> to <span class="math notranslate nohighlight">\(J = J_r\)</span> the clamped load rises by 11 % (AS-2), 5 % (AS-3) and 2.4 % (AS-4), the simply supported one by 7, 2.6 and 1 %: the flat stringer of AS-2, the tallest, twists most, and the short clamped buckles (two to four axial half-waves, 13 to 15 circumferential waves) twist the stringers more than the SS-3 mode of one half-wave. With <span class="math notranslate nohighlight">\(J = 0\)</span> the discrete model is 4.2 to 12 % below the C-4 membrane loads of [1]; with <span class="math notranslate nohighlight">\(J_r\)</span> 0.8
+to 1.9 % below. The plate strip as it is, with 15 to 37 times the twisting stiffness <span class="math notranslate nohighlight">\(G J_r\)</span>, would be far outside this range: a flat stringer is modelled by a blade normal to the skin only with the scaled <span class="math notranslate nohighlight">\(D_{66}\)</span>.</p></li>
+<li><p><strong>Discreteness gap.</strong> The discrete model buckles in the general modes of the smeared theory, (1, 9 to 10) simply supported and (2 to 4, 13 to 15) clamped, 0.5 to 1.8 % below equation (15) or the clamped Ritz solution for the same plate strip and the same <span class="math notranslate nohighlight">\(J\)</span>: the gap of the Weller and Singer shells AS-34 and AS-35 (<code class="docutils literal notranslate"><span class="pre">weller1977_stiffened_cylinder_buckling.ipynb</span></code>, -1.2 % at <span class="math notranslate nohighlight">\(b/\sqrt{Rh} = 1.6\)</span>; 1.5 to 1.8 here). It grows with <span class="math notranslate nohighlight">\(J\)</span> for the clamped AS-2 (-1.0 to -1.8 %), where
 the stringers twist most.</p></li>
-<li><p><strong>Pre-buckling state.</strong> The linear static pre-buckling state of the clamped shell (end rings holding the radial expansion) raises the discrete load by 0.2 to 0.4 %; [1] finds with the nonlinear one +1.0 % (AS-2) and -1.5 and -2.7 % (AS-3, AS-4). The discrete model with the linear static state is -1.5, +2.2 and +2.8 % from the nonlinear C-4 loads of [1]: as [1] concludes (p. 72), the pre-buckling deformation is a small effect for these shells.</p></li>
-<li><p><strong>Tests.</strong> The tests are at 0.70 to 0.73 of the nonlinear C-4 loads of [1] (Table 2) and 29 to 31 % below the clamped discrete model (<span class="math notranslate nohighlight">\(J = J_r\)</span>, linear static state); they are close to the SS-3 loads (AS-2 +4.4 %, AS-3 and AS-4 -8.9 and -12.4 %), whereas the authors judged the end rings rigid (p. 72) and measured initial imperfections of about one wall thickness, with a strong pre-buckling growth of one axial half-wave and nine circumferential waves (p. 74), the shape of the simply
+<li><p><strong>Pre-buckling state.</strong> The linear static pre-buckling state of the clamped shell (end rings holding the radial expansion) raises the discrete load by 0.2 to 0.4 %; [1] finds with the nonlinear one +1.0 % (AS-2) and -1.5 and -2.7 % (AS-3, AS-4). The discrete model with the linear static state is -2.3, +1.0 and +1.0 % from the nonlinear C-4 loads of [1]: as [1] concludes (p. 72), the pre-buckling deformation is a small effect for these shells.</p></li>
+<li><p><strong>Tests.</strong> The tests are at 0.70 to 0.73 of the nonlinear C-4 loads of [1] (Table 2) and 28 to 31 % below the clamped discrete model (<span class="math notranslate nohighlight">\(J = J_r\)</span>, linear static state); they are close to the SS-3 loads (AS-2 +4.4 %, AS-3 and AS-4 -8.9 and -12.4 %), whereas the authors judged the end rings rigid (p. 72) and measured initial imperfections of about one wall thickness, with a strong pre-buckling growth of one axial half-wave and nine circumferential waves (p. 74), the shape of the simply
 supported mode (1, 9 to 10), not of the clamped modes (2 to 4, 14 to 15). Their “linearity” (test over clamped theory) is lower than that of the ring-stiffened shells of the same paper (0.70 to 1.12, Table 2).</p></li>
-<li><p><strong>The panels implementation of this case</strong> (<code class="docutils literal notranslate"><span class="pre">panels/notebooks/singer1971_blade_cylinder_buckling.ipynb</span></code>: half of the cylinder as a <code class="docutils literal notranslate"><span class="pre">MultiDomain</span></code> assembly, curved <code class="docutils literal notranslate"><span class="pre">cylshell_clpt_sanders</span></code> skin panels and one <code class="docutils literal notranslate"><span class="pre">plate_clpt_gl</span></code> blade per stringer, the same <span class="math notranslate nohighlight">\(J\)</span>) starts the blade at the outer surface of the skin, <span class="math notranslate nohighlight">\(H_s = h_s\)</span> (the rectangle on the skin of Fig. 2(b) of [1]), where the stringer plate here starts at the middle surface of the skin, <span class="math notranslate nohighlight">\(H_s = h_s + t/2\)</span>, overlapping
-half the skin thickness, with the larger area and radial bending stiffness. Its loads are 2.5 to 3.6 % lower simply supported and 1.3 to 2.2 % lower clamped: with <span class="math notranslate nohighlight">\(J = J_r\)</span>, SS-3 129.0, 227.2, 179.5 lb/in (here 132.2, 234.1, 186.0), C-4 membrane 179.9, 286.9, 209.1 (here 182.2, 291.2, 213.5), linear static state 180.5, 287.7, 209.3 (here 182.8, 292.1, 213.9); with <span class="math notranslate nohighlight">\(J = 0\)</span>, C-4 161.6, 273.2, 204.2 (here 164.0, 277.4, 208.6). The modes are the same except AS-3 with the linear static
-state and <span class="math notranslate nohighlight">\(J = J_r\)</span>, (2, 13) there and (4, 14) here. Its gaps, against the smeared theory for its own strip, are -1.2 to -1.4 % (SS-3) and -0.8 to -2.2 % (C-4). Its terms converge faster than the meshes here (at most 0.02 % from the second to the third level clamped, against 0.3 % here).</p></li>
+<li><p><strong>The panels implementation of this case</strong> (<code class="docutils literal notranslate"><span class="pre">panels/notebooks/singer1971_blade_cylinder_buckling.ipynb</span></code>: half of the cylinder as a <code class="docutils literal notranslate"><span class="pre">MultiDomain</span></code> assembly, curved <code class="docutils literal notranslate"><span class="pre">cylshell_clpt_sanders</span></code> skin panels and one <code class="docutils literal notranslate"><span class="pre">plate_clpt_gl</span></code> blade per stringer, the same <span class="math notranslate nohighlight">\(J\)</span>) starts the blade at the outer surface of the skin, <span class="math notranslate nohighlight">\(H_s = h_s\)</span> (the rectangle on the skin of Fig. 2(b) of [1]), as the stringer plate here, so that both model the same strip and its smeared theory is the same. Its loads
+are 0.1 to 0.2 % lower simply supported and 0.2 to 0.4 % lower clamped: with <span class="math notranslate nohighlight">\(J = J_r\)</span>, SS-3 129.0, 227.2, 179.5 lb/in (here 129.2, 227.4, 179.7), C-4 membrane 179.9, 286.9, 209.1 (here 180.7, 287.9, 209.8), linear static state 180.5, 287.7, 209.3 (here 181.3, 288.4, 210.2); with <span class="math notranslate nohighlight">\(J = 0\)</span>, C-4 161.6, 273.2, 204.2 (here 162.3, 274.2, 204.9). The modes are the same except AS-3 clamped (membrane) with <span class="math notranslate nohighlight">\(J = 0\)</span>, (3, 15) there and (3, 14) here. Its gaps, against the smeared theory
+for the same strip, are -1.2 to -1.4 % (SS-3) and -0.8 to -2.2 % (C-4), here -1.0 to -1.4 % and -0.5 to -1.8 %. Its terms converge faster than the meshes here (at most 0.02 % from the second to the third level clamped, against 0.3 % here); the remaining differences, Ritz functions against BFSC elements and the models of the blade ends, are of the order of this last mesh refinement here (0.05 to 0.07 % simply supported, 0.2 to 0.3 % clamped).</p></li>
 <li><p><strong>Harmonics.</strong> The convergence runs scan every harmonic <span class="math notranslate nohighlight">\(n = 1 \ldots 40\)</span>; their four lowest harmonics lie between 8 and 17, and the other runs scan <span class="math notranslate nohighlight">\(n = 5 \ldots 25\)</span> and <span class="math notranslate nohighlight">\(n = 40\)</span> (local buckling of the skin between the stringers, never critical here).</p></li>
 </ul>
 </section>

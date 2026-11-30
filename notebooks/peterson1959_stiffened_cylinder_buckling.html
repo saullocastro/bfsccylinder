@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Discrete and smeared stringers: cylinders with riveted Z stringers (Peterson and Dow 1959; Card and Jones 1966) &#8212; bfsccylinder 0.7.4 documentation</title>
+    <title>Discrete and smeared stringers: cylinders with riveted Z stringers (Peterson and Dow 1959; Card and Jones 1966) &#8212; bfsccylinder 0.7.5 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=020ce317"></script>
+    <script src="../_static/documentation_options.js?v=a674670e"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -54,7 +54,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.7.4" />
+  <meta name="docsearch:version" content="0.7.5" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -122,7 +122,7 @@
   
   
   
-    <p class="title logo__title">bfsccylinder 0.7.4 documentation</p>
+    <p class="title logo__title">bfsccylinder 0.7.5 documentation</p>
   
 </a></div>
     
@@ -1193,8 +1193,8 @@ bends: A = 0.04014 in^2, centroid 0.2314 in above the skin, I_c = 1.6088e-03 in^
 A/h_b\)</span>);</p></li>
 <li><p><strong>blade A-Io</strong>: same area and same moment of inertia <span class="math notranslate nohighlight">\(I_o\)</span> about the middle surface of the skin (the bending stiffness of the stringer with its eccentricity).</p></li>
 </ul>
-<p>In the discrete model the blade is the plate strip from the middle surface of the skin to its tip, of width <span class="math notranslate nohighlight">\(H_s = h_b + t/2\)</span>, with <span class="math notranslate nohighlight">\(D_{66}\)</span> scaled so that its twisting stiffness <span class="math notranslate nohighlight">\(4 D_{66} H_s\)</span> equals <span class="math notranslate nohighlight">\(G J\)</span> of the Z. The smeared theory of the strip as modelled (<span class="math notranslate nohighlight">\(A = t_b H_s\)</span>, <span class="math notranslate nohighlight">\(\bar{z} = \pm H_s/2\)</span>, <span class="math notranslate nohighlight">\(I_o
-= t_b H_s^3/3\)</span>, <span class="math notranslate nohighlight">\(J\)</span> of the Z) is the reference of the discreteness gap.</p>
+<p>In the discrete model the blade is the plate strip from the skin surface on the side of the stringer to its tip, of width <span class="math notranslate nohighlight">\(H_s = h_b\)</span>, its root tied to the skin through the rigid offset <span class="math notranslate nohighlight">\(t/2\)</span> of the normal, with <span class="math notranslate nohighlight">\(D_{66}\)</span> scaled so that its twisting stiffness <span class="math notranslate nohighlight">\(4 D_{66} H_s\)</span> equals <span class="math notranslate nohighlight">\(G J\)</span> of the Z. The smeared theory of the strip as modelled, which is the equivalent blade itself (<span class="math notranslate nohighlight">\(A = t_b H_s\)</span>, <span class="math notranslate nohighlight">\(\bar{z} = \pm (t + H_s)/2\)</span>, <span class="math notranslate nohighlight">\(I_o = t_b H_s^3/12 + A
+\bar{z}^2\)</span>, <span class="math notranslate nohighlight">\(J\)</span> of the Z), is the reference of the discreteness gap.</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
 </pre></div>
@@ -1210,8 +1210,9 @@ A/h_b\)</span>);</p></li>
     <span class="n">out</span><span class="p">[</span><span class="s1">'A-Io'</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">z</span><span class="p">[</span><span class="s1">'A'</span><span class="p">]</span><span class="o">/</span><span class="n">hb</span><span class="p">,</span> <span class="n">hb</span><span class="p">)</span>
     <span class="n">strips</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="p">(</span><span class="n">tb</span><span class="p">,</span> <span class="n">hb</span><span class="p">)</span> <span class="ow">in</span> <span class="n">out</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-        <span class="n">Hs</span> <span class="o">=</span> <span class="n">hb</span> <span class="o">+</span> <span class="n">t</span><span class="o">/</span><span class="mi">2</span>
-        <span class="n">strips</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">tb</span><span class="o">=</span><span class="n">tb</span><span class="p">,</span> <span class="n">hb</span><span class="o">=</span><span class="n">hb</span><span class="p">,</span> <span class="n">Hs</span><span class="o">=</span><span class="n">Hs</span><span class="p">,</span> <span class="n">A</span><span class="o">=</span><span class="n">tb</span><span class="o">*</span><span class="n">Hs</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="n">sign</span><span class="o">*</span><span class="n">Hs</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="n">Io</span><span class="o">=</span><span class="n">tb</span><span class="o">*</span><span class="n">Hs</span><span class="o">**</span><span class="mi">3</span><span class="o">/</span><span class="mi">3</span><span class="p">,</span>
+        <span class="n">Hs</span> <span class="o">=</span> <span class="n">hb</span>  <span class="c1"># the plate strip of the model, from the skin surface</span>
+        <span class="n">zs</span> <span class="o">=</span> <span class="n">sign</span><span class="o">*</span><span class="p">(</span><span class="n">t</span> <span class="o">+</span> <span class="n">Hs</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span>
+        <span class="n">strips</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">tb</span><span class="o">=</span><span class="n">tb</span><span class="p">,</span> <span class="n">hb</span><span class="o">=</span><span class="n">hb</span><span class="p">,</span> <span class="n">Hs</span><span class="o">=</span><span class="n">Hs</span><span class="p">,</span> <span class="n">A</span><span class="o">=</span><span class="n">tb</span><span class="o">*</span><span class="n">Hs</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="n">zs</span><span class="p">,</span> <span class="n">Io</span><span class="o">=</span><span class="n">tb</span><span class="o">*</span><span class="n">Hs</span><span class="o">**</span><span class="mi">3</span><span class="o">/</span><span class="mi">12</span> <span class="o">+</span> <span class="n">tb</span><span class="o">*</span><span class="n">Hs</span><span class="o">*</span><span class="n">zs</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span>
                          <span class="n">J</span><span class="o">=</span><span class="n">z</span><span class="p">[</span><span class="s1">'J'</span><span class="p">],</span> <span class="n">Jplate</span><span class="o">=</span><span class="n">Hs</span><span class="o">*</span><span class="n">tb</span><span class="o">**</span><span class="mi">3</span><span class="o">/</span><span class="mi">3</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">strips</span>
 
@@ -1253,129 +1254,129 @@ A/h_b\)</span>);</p></li>
 <td><p>external</p></td>
 <td><p>A-z</p></td>
 <td><p>0.0867 x 0.4628</p></td>
-<td><p>0.20</p></td>
-<td><p>2202 (n = 7), -3.5 %</p></td>
-<td><p>1178 (1, 6), -1.2 %</p></td>
+<td><p>0.21</p></td>
+<td><p>2192 (n = 7), -3.9 %</p></td>
+<td><p>1171 (1, 6), -1.8 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>5</p></td>
 <td><p>external</p></td>
 <td><p>A-Io</p></td>
 <td><p>0.0763 x 0.5263</p></td>
-<td><p>0.26</p></td>
-<td><p>2345 (n = 7), +2.8 %</p></td>
-<td><p>1223 (1, 6), +2.5 %</p></td>
+<td><p>0.28</p></td>
+<td><p>2337 (n = 7), +2.4 %</p></td>
+<td><p>1217 (1, 6), +2.0 %</p></td>
 </tr>
 <tr class="row-even"><td><p>6</p></td>
 <td><p>internal</p></td>
 <td><p>A-z</p></td>
 <td><p>0.0867 x 0.4628</p></td>
-<td><p>0.20</p></td>
-<td><p>1006 (n = 8), -13.9 %</p></td>
-<td><p>750 (1, 6), -1.9 %</p></td>
+<td><p>0.21</p></td>
+<td><p>993 (n = 8), -15.0 %</p></td>
+<td><p>743 (1, 6), -2.8 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>6</p></td>
 <td><p>internal</p></td>
 <td><p>A-Io</p></td>
 <td><p>0.0763 x 0.5263</p></td>
-<td><p>0.27</p></td>
-<td><p>1076 (n = 8), -7.9 %</p></td>
-<td><p>745 (1, 6), -2.5 %</p></td>
+<td><p>0.28</p></td>
+<td><p>1064 (n = 8), -9.0 %</p></td>
+<td><p>739 (1, 6), -3.3 %</p></td>
 </tr>
 <tr class="row-even"><td><p>7</p></td>
 <td><p>external</p></td>
 <td><p>A-z</p></td>
 <td><p>0.0867 x 0.4628</p></td>
-<td><p>0.20</p></td>
-<td><p>2435 (n = 9), -6.6 %</p></td>
-<td><p>1245 (1, 7), -2.8 %</p></td>
+<td><p>0.21</p></td>
+<td><p>2430 (n = 9), -6.8 %</p></td>
+<td><p>1239 (1, 7), -3.3 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>7</p></td>
 <td><p>external</p></td>
 <td><p>A-Io</p></td>
 <td><p>0.0762 x 0.5264</p></td>
-<td><p>0.27</p></td>
-<td><p>2667 (n = 9), +2.3 %</p></td>
-<td><p>1320 (1, 7), +3.0 %</p></td>
+<td><p>0.28</p></td>
+<td><p>2662 (n = 9), +2.1 %</p></td>
+<td><p>1314 (1, 7), +2.6 %</p></td>
 </tr>
 <tr class="row-even"><td><p>8</p></td>
 <td><p>internal</p></td>
 <td><p>A-z</p></td>
 <td><p>0.0867 x 0.4628</p></td>
-<td><p>0.20</p></td>
-<td><p>1213 (n = 8), -12.0 %</p></td>
-<td><p>737 (1, 7), -4.6 %</p></td>
+<td><p>0.21</p></td>
+<td><p>1200 (n = 8), -13.0 %</p></td>
+<td><p>730 (1, 7), -5.5 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>8</p></td>
 <td><p>internal</p></td>
 <td><p>A-Io</p></td>
 <td><p>0.0763 x 0.5263</p></td>
-<td><p>0.27</p></td>
-<td><p>1285 (n = 8), -6.8 %</p></td>
-<td><p>742 (1, 7), -3.9 %</p></td>
+<td><p>0.28</p></td>
+<td><p>1273 (n = 8), -7.7 %</p></td>
+<td><p>736 (1, 7), -4.7 %</p></td>
 </tr>
 <tr class="row-even"><td><p>9</p></td>
 <td><p>external</p></td>
 <td><p>A-z</p></td>
 <td><p>0.0867 x 0.4628</p></td>
-<td><p>0.20</p></td>
-<td><p>3079 (n = 10), -9.9 %</p></td>
-<td><p>1492 (1, 9), -5.1 %</p></td>
+<td><p>0.21</p></td>
+<td><p>3076 (n = 10), -10.0 %</p></td>
+<td><p>1488 (1, 9), -5.3 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>9</p></td>
 <td><p>external</p></td>
 <td><p>A-Io</p></td>
 <td><p>0.0763 x 0.5264</p></td>
-<td><p>0.27</p></td>
-<td><p>3473 (n = 10), +1.6 %</p></td>
-<td><p>1612 (1, 9), +2.5 %</p></td>
+<td><p>0.28</p></td>
+<td><p>3470 (n = 10), +1.6 %</p></td>
+<td><p>1608 (1, 9), +2.3 %</p></td>
 </tr>
 <tr class="row-even"><td><p>10</p></td>
 <td><p>internal</p></td>
 <td><p>A-z</p></td>
 <td><p>0.0867 x 0.4628</p></td>
-<td><p>0.20</p></td>
-<td><p>1484 (n = 9), -17.9 %</p></td>
-<td><p>760 (1, 8), -9.1 %</p></td>
+<td><p>0.21</p></td>
+<td><p>1468 (n = 9), -18.8 %</p></td>
+<td><p>752 (1, 8), -10.0 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>10</p></td>
 <td><p>internal</p></td>
 <td><p>A-Io</p></td>
 <td><p>0.0763 x 0.5263</p></td>
-<td><p>0.26</p></td>
-<td><p>1661 (n = 9), -8.1 %</p></td>
-<td><p>788 (1, 8), -5.7 %</p></td>
+<td><p>0.28</p></td>
+<td><p>1646 (n = 9), -8.9 %</p></td>
+<td><p>781 (1, 8), -6.6 %</p></td>
 </tr>
 <tr class="row-even"><td><p>11</p></td>
 <td><p>external</p></td>
 <td><p>A-z</p></td>
 <td><p>0.0867 x 0.4628</p></td>
-<td><p>0.20</p></td>
+<td><p>0.21</p></td>
 <td><p>4252 (n = 11), -13.9 %</p></td>
-<td><p>1898 (1, 10), -8.1 %</p></td>
+<td><p>1894 (1, 10), -8.3 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>11</p></td>
 <td><p>external</p></td>
 <td><p>A-Io</p></td>
 <td><p>0.0763 x 0.5264</p></td>
-<td><p>0.27</p></td>
+<td><p>0.28</p></td>
 <td><p>4948 (n = 11), +0.2 %</p></td>
-<td><p>2117 (1, 10), +2.5 %</p></td>
+<td><p>2114 (1, 10), +2.3 %</p></td>
 </tr>
 <tr class="row-even"><td><p>12</p></td>
 <td><p>internal</p></td>
 <td><p>A-z</p></td>
 <td><p>0.0867 x 0.4628</p></td>
-<td><p>0.20</p></td>
-<td><p>2168 (n = 10), -23.5 %</p></td>
-<td><p>863 (1, 9), -15.8 %</p></td>
+<td><p>0.21</p></td>
+<td><p>2147 (n = 10), -24.2 %</p></td>
+<td><p>854 (1, 9), -16.7 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>12</p></td>
 <td><p>internal</p></td>
 <td><p>A-Io</p></td>
 <td><p>0.0763 x 0.5263</p></td>
-<td><p>0.27</p></td>
-<td><p>2580 (n = 10), -9.0 %</p></td>
-<td><p>946 (1, 9), -7.7 %</p></td>
+<td><p>0.28</p></td>
+<td><p>2559 (n = 10), -9.7 %</p></td>
+<td><p>938 (1, 9), -8.6 %</p></td>
 </tr>
 </tbody>
 </table>
@@ -1385,7 +1386,7 @@ A/h_b\)</span>);</p></li>
 </section>
 <section id="Model-with-discrete-stringers">
 <h2>Model with discrete stringers<a class="headerlink" href="#Model-with-discrete-stringers" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">BladeCylinderSector</span></code> (one stringer pitch with cyclic symmetry, skin <code class="docutils literal notranslate"><span class="pre">BFSCCylinderSanders</span></code>, stringer <code class="docutils literal notranslate"><span class="pre">BFSCPlate2D</span></code> tied along its root), the membrane pre-buckling state of the smeared theory, both ends clamped (<code class="docutils literal notranslate"><span class="pre">'CC'</span></code>: <span class="math notranslate nohighlight">\(u = v = w = w_{,x} = 0\)</span>, skin and stringer) or simply supported (<code class="docutils literal notranslate"><span class="pre">'SS'</span></code>: <span class="math notranslate nohighlight">\(v
+<p><code class="docutils literal notranslate"><span class="pre">BladeCylinderSector</span></code> (one stringer pitch with cyclic symmetry, skin <code class="docutils literal notranslate"><span class="pre">BFSCCylinderSanders</span></code>, stringer <code class="docutils literal notranslate"><span class="pre">BFSCPlate2D</span></code> tied along its root to the skin surface), the membrane pre-buckling state of the smeared theory, both ends clamped (<code class="docutils literal notranslate"><span class="pre">'CC'</span></code>: <span class="math notranslate nohighlight">\(u = v = w = w_{,x} = 0\)</span>, skin and stringer) or simply supported (<code class="docutils literal notranslate"><span class="pre">'SS'</span></code>: <span class="math notranslate nohighlight">\(v
 = w = 0\)</span>, <span class="math notranslate nohighlight">\(u\)</span> free), each harmonic <span class="math notranslate nohighlight">\(n = 1 \ldots 20\)</span> solved separately (the general modes of the test cylinders have <span class="math notranslate nohighlight">\(n_e = 5\)</span> to 8). The rivets, the attached flange (which stiffens the skin locally) and the lap joints are not represented.</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
@@ -1460,96 +1461,96 @@ A/h_b\)</span>);</p></li>
 <tr class="row-even"><td><p>6</p></td>
 <td><p>CC</p></td>
 <td><p>(0.6, 4, 2)</p></td>
-<td><p>2232</p></td>
-<td><p>979.4</p></td>
+<td><p>2268</p></td>
+<td><p>966.0</p></td>
 <td><p>(2, 8)</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p>6</p></td>
 <td><p>CC</p></td>
 <td><p>(1.0, 6, 3)</p></td>
-<td><p>5520</p></td>
-<td><p>970.5</p></td>
+<td><p>5580</p></td>
+<td><p>957.3</p></td>
 <td><p>(2, 8)</p></td>
-<td><p>-0.91 %</p></td>
+<td><p>-0.90 %</p></td>
 </tr>
 <tr class="row-even"><td><p>6</p></td>
 <td><p>CC</p></td>
 <td><p>(1.6, 8, 4)</p></td>
-<td><p>11590</p></td>
-<td><p>967.6</p></td>
+<td><p>11685</p></td>
+<td><p>954.5</p></td>
 <td><p>(2, 8)</p></td>
 <td><p>-0.30 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>6</p></td>
 <td><p>SS</p></td>
 <td><p>(0.6, 4, 2)</p></td>
-<td><p>2232</p></td>
-<td><p>708.2</p></td>
+<td><p>2268</p></td>
+<td><p>701.6</p></td>
 <td><p>(1, 6)</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p>6</p></td>
 <td><p>SS</p></td>
 <td><p>(1.0, 6, 3)</p></td>
-<td><p>5520</p></td>
-<td><p>704.4</p></td>
+<td><p>5580</p></td>
+<td><p>697.8</p></td>
 <td><p>(1, 6)</p></td>
 <td><p>-0.54 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>6</p></td>
 <td><p>SS</p></td>
 <td><p>(1.6, 8, 4)</p></td>
-<td><p>11590</p></td>
-<td><p>703.1</p></td>
+<td><p>11685</p></td>
+<td><p>696.5</p></td>
 <td><p>(1, 6)</p></td>
 <td><p>-0.18 %</p></td>
 </tr>
 <tr class="row-even"><td><p>11</p></td>
 <td><p>CC</p></td>
 <td><p>(0.6, 4, 2)</p></td>
-<td><p>806</p></td>
-<td><p>4154.9</p></td>
+<td><p>819</p></td>
+<td><p>4156.7</p></td>
 <td><p>(1, 12)</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p>11</p></td>
 <td><p>CC</p></td>
 <td><p>(1.0, 6, 3)</p></td>
-<td><p>2024</p></td>
-<td><p>4116.6</p></td>
+<td><p>2046</p></td>
+<td><p>4119.1</p></td>
 <td><p>(1, 12)</p></td>
-<td><p>-0.92 %</p></td>
+<td><p>-0.91 %</p></td>
 </tr>
 <tr class="row-even"><td><p>11</p></td>
 <td><p>CC</p></td>
 <td><p>(1.6, 8, 4)</p></td>
-<td><p>4148</p></td>
-<td><p>4105.4</p></td>
+<td><p>4182</p></td>
+<td><p>4108.3</p></td>
 <td><p>(1, 12)</p></td>
-<td><p>-0.27 %</p></td>
+<td><p>-0.26 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>11</p></td>
 <td><p>SS</p></td>
 <td><p>(0.6, 4, 2)</p></td>
-<td><p>806</p></td>
-<td><p>1883.3</p></td>
+<td><p>819</p></td>
+<td><p>1879.8</p></td>
 <td><p>(1, 10)</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p>11</p></td>
 <td><p>SS</p></td>
 <td><p>(1.0, 6, 3)</p></td>
-<td><p>2024</p></td>
-<td><p>1873.6</p></td>
+<td><p>2046</p></td>
+<td><p>1870.3</p></td>
 <td><p>(1, 10)</p></td>
-<td><p>-0.52 %</p></td>
+<td><p>-0.50 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>11</p></td>
 <td><p>SS</p></td>
 <td><p>(1.6, 8, 4)</p></td>
-<td><p>4148</p></td>
-<td><p>1870.7</p></td>
+<td><p>4182</p></td>
+<td><p>1867.6</p></td>
 <td><p>(1, 10)</p></td>
 <td><p>-0.15 %</p></td>
 </tr>
@@ -1563,7 +1564,7 @@ A/h_b\)</span>);</p></li>
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-573 s
+510 s
 </pre></div></div>
 </div>
 <p><strong>Local buckling of the skin.</strong> The harmonic <span class="math notranslate nohighlight">\(n = 40\)</span> contains the modes with one half-wave of the skin per bay; with 4 nodes per inch, for the cylinders with the highest stresses at buckling (9, 11) and the longest (5):</p>
@@ -1597,17 +1598,17 @@ A/h_b\)</span>);</p></li>
 <tbody>
 <tr class="row-even"><td><p>5</p></td>
 <td><p>CC</p></td>
-<td><p>3615 (m = 32)</p></td>
+<td><p>3548 (m = 32)</p></td>
 <td><p>2289</p></td>
 </tr>
 <tr class="row-odd"><td><p>9</p></td>
 <td><p>CC</p></td>
-<td><p>3373 (m = 16)</p></td>
+<td><p>3312 (m = 16)</p></td>
 <td><p>3426</p></td>
 </tr>
 <tr class="row-even"><td><p>11</p></td>
 <td><p>CC</p></td>
-<td><p>3424 (m = 11)</p></td>
+<td><p>3362 (m = 11)</p></td>
 <td><p>4947</p></td>
 </tr>
 </tbody>
@@ -1620,7 +1621,7 @@ A/h_b\)</span>);</p></li>
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-33 s
+21 s
 </pre></div></div>
 </div>
 </section>
@@ -1662,7 +1663,7 @@ A/h_b\)</span>);</p></li>
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-3374 s
+2606 s
 </pre></div></div>
 </div>
 <div class="nboutput nblast docutils container">
@@ -1687,178 +1688,178 @@ A/h_b\)</span>);</p></li>
 <tr class="row-even"><td><p>5</p></td>
 <td><p>external</p></td>
 <td><p>A-z</p></td>
-<td><p>2166 (1, 7)</p></td>
+<td><p>2157 (1, 7)</p></td>
 <td><p><strong>-1.6 %</strong></p></td>
-<td><p>-5.4 %</p></td>
-<td><p>+27.7 %</p></td>
-<td><p>1146 (1, 6)</p></td>
+<td><p>-5.7 %</p></td>
+<td><p>+27.2 %</p></td>
+<td><p>1140 (1, 6)</p></td>
 <td><p><strong>-2.7 %</strong></p></td>
-<td><p>-3.9 %</p></td>
+<td><p>-4.4 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>5</p></td>
 <td><p>external</p></td>
 <td><p>A-Io</p></td>
-<td><p>2307 (1, 7)</p></td>
+<td><p>2300 (1, 7)</p></td>
 <td><p><strong>-1.6 %</strong></p></td>
-<td><p>+0.8 %</p></td>
-<td><p>+36.0 %</p></td>
-<td><p>1191 (1, 6)</p></td>
+<td><p>+0.5 %</p></td>
+<td><p>+35.6 %</p></td>
+<td><p>1185 (1, 6)</p></td>
 <td><p><strong>-2.6 %</strong></p></td>
-<td><p>-0.2 %</p></td>
+<td><p>-0.6 %</p></td>
 </tr>
 <tr class="row-even"><td><p>6</p></td>
 <td><p>internal</p></td>
 <td><p>A-z</p></td>
-<td><p>968 (2, 8)</p></td>
+<td><p>954 (2, 8)</p></td>
 <td><p><strong>-3.9 %</strong></p></td>
-<td><p>-17.6 %</p></td>
-<td><p>-2.8 %</p></td>
-<td><p>703 (1, 6)</p></td>
+<td><p>-18.7 %</p></td>
+<td><p>-4.1 %</p></td>
+<td><p>697 (1, 6)</p></td>
 <td><p><strong>-6.3 %</strong></p></td>
-<td><p>-8.2 %</p></td>
+<td><p>-9.1 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>6</p></td>
 <td><p>internal</p></td>
 <td><p>A-Io</p></td>
-<td><p>1030 (2, 8)</p></td>
+<td><p>1018 (2, 8)</p></td>
 <td><p><strong>-4.3 %</strong></p></td>
-<td><p>-12.2 %</p></td>
-<td><p>+3.5 %</p></td>
-<td><p>696 (1, 6)</p></td>
+<td><p>-13.3 %</p></td>
+<td><p>+2.3 %</p></td>
+<td><p>691 (1, 6)</p></td>
 <td><p><strong>-6.6 %</strong></p></td>
-<td><p>-9.1 %</p></td>
+<td><p>-9.9 %</p></td>
 </tr>
 <tr class="row-even"><td><p>7</p></td>
 <td><p>external</p></td>
 <td><p>A-z</p></td>
-<td><p>2396 (1, 9)</p></td>
+<td><p>2392 (1, 9)</p></td>
 <td><p><strong>-1.6 %</strong></p></td>
-<td><p>-8.4 %</p></td>
-<td><p>+28.6 %</p></td>
-<td><p>1225 (1, 7)</p></td>
+<td><p>-8.6 %</p></td>
+<td><p>+28.4 %</p></td>
+<td><p>1219 (1, 7)</p></td>
 <td><p><strong>-1.6 %</strong></p></td>
-<td><p>-4.5 %</p></td>
+<td><p>-5.0 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>7</p></td>
 <td><p>external</p></td>
 <td><p>A-Io</p></td>
-<td><p>2619 (1, 9)</p></td>
-<td><p><strong>-1.8 %</strong></p></td>
-<td><p>+0.1 %</p></td>
-<td><p>+40.6 %</p></td>
-<td><p>1299 (1, 7)</p></td>
+<td><p>2616 (1, 9)</p></td>
+<td><p><strong>-1.7 %</strong></p></td>
+<td><p>-0.0 %</p></td>
+<td><p>+40.4 %</p></td>
+<td><p>1293 (1, 7)</p></td>
 <td><p><strong>-1.6 %</strong></p></td>
-<td><p>+1.2 %</p></td>
+<td><p>+0.8 %</p></td>
 </tr>
 <tr class="row-even"><td><p>8</p></td>
 <td><p>internal</p></td>
 <td><p>A-z</p></td>
-<td><p>1164 (1, 8)</p></td>
+<td><p>1150 (1, 8)</p></td>
 <td><p><strong>-4.1 %</strong></p></td>
-<td><p>-15.9 %</p></td>
-<td><p>-7.7 %</p></td>
-<td><p>699 (1, 7)</p></td>
+<td><p>-16.8 %</p></td>
+<td><p>-8.7 %</p></td>
+<td><p>692 (1, 7)</p></td>
 <td><p><strong>-5.2 %</strong></p></td>
-<td><p>-9.6 %</p></td>
+<td><p>-10.5 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>8</p></td>
 <td><p>internal</p></td>
 <td><p>A-Io</p></td>
-<td><p>1227 (1, 8)</p></td>
-<td><p><strong>-4.5 %</strong></p></td>
-<td><p>-11.3 %</p></td>
-<td><p>-2.6 %</p></td>
-<td><p>701 (1, 7)</p></td>
+<td><p>1215 (1, 8)</p></td>
+<td><p><strong>-4.6 %</strong></p></td>
+<td><p>-12.2 %</p></td>
+<td><p>-3.6 %</p></td>
+<td><p>695 (1, 7)</p></td>
 <td><p><strong>-5.5 %</strong></p></td>
-<td><p>-9.3 %</p></td>
+<td><p>-10.1 %</p></td>
 </tr>
 <tr class="row-even"><td><p>9</p></td>
 <td><p>external</p></td>
 <td><p>A-z</p></td>
-<td><p>3019 (1, 10)</p></td>
-<td><p><strong>-2.0 %</strong></p></td>
+<td><p>3018 (1, 10)</p></td>
+<td><p><strong>-1.9 %</strong></p></td>
 <td><p>-11.9 %</p></td>
-<td><p>+10.6 %</p></td>
-<td><p>1471 (1, 9)</p></td>
+<td><p>+10.5 %</p></td>
+<td><p>1467 (1, 9)</p></td>
 <td><p><strong>-1.4 %</strong></p></td>
-<td><p>-6.6 %</p></td>
+<td><p>-6.8 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>9</p></td>
 <td><p>external</p></td>
 <td><p>A-Io</p></td>
 <td><p>3391 (1, 10)</p></td>
-<td><p><strong>-2.4 %</strong></p></td>
+<td><p><strong>-2.3 %</strong></p></td>
 <td><p>-1.0 %</p></td>
 <td><p>+24.2 %</p></td>
-<td><p>1587 (1, 9)</p></td>
+<td><p>1584 (1, 9)</p></td>
 <td><p><strong>-1.5 %</strong></p></td>
-<td><p>+0.8 %</p></td>
+<td><p>+0.6 %</p></td>
 </tr>
 <tr class="row-even"><td><p>10</p></td>
 <td><p>internal</p></td>
 <td><p>A-z</p></td>
-<td><p>1427 (1, 9)</p></td>
-<td><p><strong>-3.8 %</strong></p></td>
-<td><p>-21.3 %</p></td>
-<td><p>-16.6 %</p></td>
-<td><p>727 (1, 8)</p></td>
-<td><p><strong>-4.3 %</strong></p></td>
-<td><p>-13.3 %</p></td>
+<td><p>1411 (1, 9)</p></td>
+<td><p><strong>-3.9 %</strong></p></td>
+<td><p>-22.2 %</p></td>
+<td><p>-17.5 %</p></td>
+<td><p>719 (1, 8)</p></td>
+<td><p><strong>-4.4 %</strong></p></td>
+<td><p>-14.2 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>10</p></td>
 <td><p>internal</p></td>
 <td><p>A-Io</p></td>
-<td><p>1587 (1, 9)</p></td>
-<td><p><strong>-4.4 %</strong></p></td>
-<td><p>-12.5 %</p></td>
-<td><p>-7.2 %</p></td>
-<td><p>751 (1, 8)</p></td>
+<td><p>1572 (1, 9)</p></td>
+<td><p><strong>-4.5 %</strong></p></td>
+<td><p>-13.3 %</p></td>
+<td><p>-8.1 %</p></td>
+<td><p>744 (1, 8)</p></td>
 <td><p><strong>-4.7 %</strong></p></td>
-<td><p>-10.3 %</p></td>
+<td><p>-11.2 %</p></td>
 </tr>
 <tr class="row-even"><td><p>11</p></td>
 <td><p>external</p></td>
 <td><p>A-z</p></td>
-<td><p>4105 (1, 12)</p></td>
-<td><p><strong>-3.5 %</strong></p></td>
+<td><p>4108 (1, 12)</p></td>
+<td><p><strong>-3.4 %</strong></p></td>
 <td><p>-17.0 %</p></td>
-<td><p>+8.6 %</p></td>
-<td><p>1871 (1, 10)</p></td>
-<td><p><strong>-1.5 %</strong></p></td>
-<td><p>-9.5 %</p></td>
+<td><p>+8.7 %</p></td>
+<td><p>1868 (1, 10)</p></td>
+<td><p><strong>-1.4 %</strong></p></td>
+<td><p>-9.7 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>11</p></td>
 <td><p>external</p></td>
 <td><p>A-Io</p></td>
-<td><p>3963 (13, 20)</p></td>
-<td><p><strong>-19.9 %</strong></p></td>
-<td><p>-19.9 %</p></td>
-<td><p>+4.8 %</p></td>
-<td><p>2081 (1, 10)</p></td>
+<td><p>3907 (13, 20)</p></td>
+<td><p><strong>-21.0 %</strong></p></td>
+<td><p>-21.0 %</p></td>
+<td><p>+3.3 %</p></td>
+<td><p>2078 (1, 10)</p></td>
 <td><p><strong>-1.7 %</strong></p></td>
-<td><p>+0.6 %</p></td>
+<td><p>+0.5 %</p></td>
 </tr>
 <tr class="row-even"><td><p>12</p></td>
 <td><p>internal</p></td>
 <td><p>A-z</p></td>
-<td><p>2072 (1, 10)</p></td>
-<td><p><strong>-4.4 %</strong></p></td>
-<td><p>-27.2 %</p></td>
-<td><p>-24.1 %</p></td>
-<td><p>831 (1, 9)</p></td>
+<td><p>2051 (1, 10)</p></td>
+<td><p><strong>-4.5 %</strong></p></td>
+<td><p>-27.9 %</p></td>
+<td><p>-24.9 %</p></td>
+<td><p>821 (1, 9)</p></td>
 <td><p><strong>-3.8 %</strong></p></td>
-<td><p>-19.1 %</p></td>
+<td><p>-20.0 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>12</p></td>
 <td><p>internal</p></td>
 <td><p>A-Io</p></td>
-<td><p>2438 (1, 10)</p></td>
-<td><p><strong>-5.5 %</strong></p></td>
-<td><p>-14.3 %</p></td>
-<td><p>-10.7 %</p></td>
-<td><p>906 (1, 9)</p></td>
-<td><p><strong>-4.2 %</strong></p></td>
-<td><p>-11.8 %</p></td>
+<td><p>2417 (1, 10)</p></td>
+<td><p><strong>-5.6 %</strong></p></td>
+<td><p>-15.1 %</p></td>
+<td><p>-11.5 %</p></td>
+<td><p>897 (1, 9)</p></td>
+<td><p><strong>-4.3 %</strong></p></td>
+<td><p>-12.6 %</p></td>
 </tr>
 </tbody>
 </table>
@@ -1920,13 +1921,12 @@ A/h_b\)</span>);</p></li>
 <p>The Z is now assembled from three plates of the sheet thickness instead of an equivalent blade, with the module <code class="docutils literal notranslate"><span class="pre">z_cylinder_sector.py</span></code> next to this notebook (<code class="docutils literal notranslate"><span class="pre">ZCylinderSector</span></code>, also used for the cylinders 1 and 2 below):</p>
 <ul class="simple">
 <li><p>the <strong>attached flange</strong> is bonded continuously to the skin: the skin elements under it have the stiffnesses of the two-layer laminate skin + flange, referred to the middle surface of the skin (the rivets are not represented);</p></li>
-<li><p>the <strong>web</strong> is a <code class="docutils literal notranslate"><span class="pre">BFSCPlate2D</span></code> strip normal to the skin, tied to it along its root like the blade, from the middle surface of the skin to the middle surface of the free flange (it overlaps skin and flange over <span class="math notranslate nohighlight">\(t/2 +
-t_z/2\)</span>);</p></li>
+<li><p>the <strong>web</strong> is a <code class="docutils literal notranslate"><span class="pre">BFSCPlate2D</span></code> strip normal to the skin, tied along its root like the blade, from the face of the attached flange, <span class="math notranslate nohighlight">\(t/2 + t_z\)</span> from the middle surface of the skin, to the middle surface of the free flange, <span class="math notranslate nohighlight">\(H_w = 0.54 - 3 t_z/2 = 0.48\)</span> in; it does not overlap the skin or the attached flange;</p></li>
 <li><p>the <strong>free flange</strong> is a <code class="docutils literal notranslate"><span class="pre">BFSCPlate2D</span></code> strip normal to the web, tied to its tip by a rigid corner, on the side opposite to the attached flange.</p></li>
 </ul>
 <p>The Z has no plane of symmetry through the axis, which the cyclic symmetry of one pitch does not need. Only the dimensions of Peterson and Dow [1] (Fig. 2(b), p. 12) are used: sheet 0.040 in, attached flange 0.38 in and free flange 0.22 in overall from the outer face of the web, depth 0.54 in from the skin to the outer face of the free flange, inner bend radius 0.04 in (dimensioned at the bend of the free flange; the bend of the attached flange is drawn rounded without a dimension). The plates
 are the middle lines of the sheet with square corners; the variant <em>bends</em> shortens each flange by <span class="math notranslate nohighlight">\((2 - \pi/2) r_c\)</span>, <span class="math notranslate nohighlight">\(r_c = 0.04 + t_z/2\)</span> in, the length saved by a bend of 90 degrees (both bends, a sensitivity study for the undimensioned one). The Z of the cells above follows Card and Jones [2] (attached flange 0.375 in, centre line with the bends).</p>
-<p>The smeared reference of the gap is equation (15) of [3] (simply supported) and the Galerkin solution of [2] (clamped) for the section <strong>as modelled</strong> (<code class="docutils literal notranslate"><span class="pre">section_properties</span></code>: area, centroid and <span class="math notranslate nohighlight">\(I_o\)</span> of the three plates with the overlap of the web, <span class="math notranslate nohighlight">\(J = \sum b t_z^3/3\)</span>). Peterson and Dow weighed the cylinders (Table I, p. 11): <span class="math notranslate nohighlight">\((A - 2\pi R t_s)/80\)</span> gives the area of one stringer, splices included.</p>
+<p>The smeared reference of the gap is equation (15) of [3] (simply supported) and the Galerkin solution of [2] (clamped) for the section <strong>as modelled</strong> (<code class="docutils literal notranslate"><span class="pre">section_properties</span></code>: area, centroid and <span class="math notranslate nohighlight">\(I_o\)</span> of the three plates, <span class="math notranslate nohighlight">\(J = \sum b t_z^3/3\)</span>). Peterson and Dow weighed the cylinders (Table I, p. 11): <span class="math notranslate nohighlight">\((A - 2\pi R t_s)/80\)</span> gives the area of one stringer, splices included.</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
 </pre></div>
@@ -1946,7 +1946,7 @@ are the middle lines of the sheet with square corners; the variant <em>bends</em
 <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="p">(</span><span class="n">side</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">L</span><span class="p">,</span> <span class="n">At</span><span class="p">,</span> <span class="n">Pe</span><span class="p">,</span> <span class="n">ne</span><span class="p">,</span> <span class="n">Ne</span><span class="p">,</span> <span class="n">Nc</span><span class="p">,</span> <span class="n">Ns</span><span class="p">)</span> <span class="ow">in</span> <span class="n">CYL</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
     <span class="k">for</span> <span class="n">variant</span><span class="p">,</span> <span class="n">rb</span> <span class="ow">in</span> <span class="p">((</span><span class="s1">'square'</span><span class="p">,</span> <span class="mf">0.</span><span class="p">),</span> <span class="p">(</span><span class="s1">'bends'</span><span class="p">,</span> <span class="n">RB_P</span><span class="p">)):</span>
-        <span class="n">sec</span> <span class="o">=</span> <span class="n">z_midlines</span><span class="p">(</span><span class="n">TZ_P</span><span class="p">,</span> <span class="n">BF_P</span><span class="p">,</span> <span class="n">DEPTH_P</span><span class="p">,</span> <span class="n">BT_P</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="n">t</span><span class="p">,</span> <span class="n">bend_radius</span><span class="o">=</span><span class="n">rb</span><span class="p">)</span>
+        <span class="n">sec</span> <span class="o">=</span> <span class="n">z_midlines</span><span class="p">(</span><span class="n">TZ_P</span><span class="p">,</span> <span class="n">BF_P</span><span class="p">,</span> <span class="n">DEPTH_P</span><span class="p">,</span> <span class="n">BT_P</span><span class="p">,</span> <span class="n">bend_radius</span><span class="o">=</span><span class="n">rb</span><span class="p">)</span>
         <span class="n">p</span> <span class="o">=</span> <span class="n">section_properties</span><span class="p">(</span><span class="n">sec</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">E</span><span class="p">,</span> <span class="n">mu</span><span class="p">)</span>
         <span class="n">sign</span> <span class="o">=</span> <span class="mf">1.</span> <span class="k">if</span> <span class="n">side</span> <span class="o">==</span> <span class="s1">'external'</span> <span class="k">else</span> <span class="o">-</span><span class="mf">1.</span>
         <span class="n">s</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">A</span><span class="o">=</span><span class="n">p</span><span class="p">[</span><span class="s1">'A'</span><span class="p">],</span> <span class="n">z</span><span class="o">=</span><span class="n">sign</span><span class="o">*</span><span class="n">p</span><span class="p">[</span><span class="s1">'zc'</span><span class="p">],</span> <span class="n">Io</span><span class="o">=</span><span class="n">p</span><span class="p">[</span><span class="s1">'Io'</span><span class="p">],</span> <span class="n">J</span><span class="o">=</span><span class="n">p</span><span class="p">[</span><span class="s1">'J'</span><span class="p">])</span>
@@ -1972,10 +1972,10 @@ specimen 3 of [1]: stringer area from the weighed A, (A - 2 pi R t_s)/80 = 0.040
 specimen 4 of [1]: stringer area from the weighed A, (A - 2 pi R t_s)/80 = 0.0400 in^2
 specimen 5 of [1]: stringer area from the weighed A, (A - 2 pi R t_s)/80 = 0.0416 in^2
 specimen 6 of [1]: stringer area from the weighed A, (A - 2 pi R t_s)/80 = 0.0409 in^2
-square, t = 0.0410 in: b_f = 0.3600, H_w = 0.5405, b_l = 0.2000 in; A = 0.04402 in^2, centroid 0.2442 in from the middle surface of the skin, I_o = 4.4691e-03 in^4, J = 2.348e-05 in^4
-bends, t = 0.0410 in: b_f = 0.3342, H_w = 0.5405, b_l = 0.1742 in; A = 0.04196 in^2, centroid 0.2419 in from the middle surface of the skin, I_o = 4.1662e-03 in^4, J = 2.238e-05 in^4
-square, t = 0.0401 in: b_f = 0.3600, H_w = 0.5401, b_l = 0.2000 in; A = 0.04400 in^2, centroid 0.2439 in from the middle surface of the skin, I_o = 4.4594e-03 in^4, J = 2.347e-05 in^4
-bends, t = 0.0401 in: b_f = 0.3342, H_w = 0.5401, b_l = 0.1742 in; A = 0.04194 in^2, centroid 0.2416 in from the middle surface of the skin, I_o = 4.1571e-03 in^4, J = 2.237e-05 in^4
+square, t = 0.0410 in: b_f = 0.3600, H_w = 0.4800, b_l = 0.2000 in; A = 0.04160 in^2, centroid 0.2567 in from the middle surface of the skin, I_o = 4.4661e-03 in^4, J = 2.219e-05 in^4
+bends, t = 0.0410 in: b_f = 0.3342, H_w = 0.4800, b_l = 0.1742 in; A = 0.03954 in^2, centroid 0.2549 in from the middle surface of the skin, I_o = 4.1632e-03 in^4, J = 2.109e-05 in^4
+square, t = 0.0401 in: b_f = 0.3600, H_w = 0.4800, b_l = 0.2000 in; A = 0.04160 in^2, centroid 0.2562 in from the middle surface of the skin, I_o = 4.4565e-03 in^4, J = 2.219e-05 in^4
+bends, t = 0.0401 in: b_f = 0.3342, H_w = 0.4800, b_l = 0.1742 in; A = 0.03954 in^2, centroid 0.2544 in from the middle surface of the skin, I_o = 4.1542e-03 in^4, J = 2.109e-05 in^4
 </pre></div></div>
 </div>
 <div class="nboutput nblast docutils container">
@@ -1995,98 +1995,98 @@ bends, t = 0.0401 in: b_f = 0.3342, H_w = 0.5401, b_l = 0.1742 in; A = 0.04194 i
 <tr class="row-even"><td><p>5</p></td>
 <td><p>external</p></td>
 <td><p>square</p></td>
-<td><p>2361 (n = 7), +3.1 %</p></td>
-<td><p>1227 (1, 6), +2.9 %</p></td>
+<td><p>2345 (n = 7), +2.4 %</p></td>
+<td><p>1216 (1, 6), +2.0 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>5</p></td>
 <td><p>external</p></td>
 <td><p>bends</p></td>
-<td><p>2294 (n = 7), +0.2 %</p></td>
-<td><p>1201 (1, 6), +0.7 %</p></td>
+<td><p>2277 (n = 7), -0.5 %</p></td>
+<td><p>1190 (1, 6), -0.3 %</p></td>
 </tr>
 <tr class="row-even"><td><p>6</p></td>
 <td><p>internal</p></td>
 <td><p>square</p></td>
-<td><p>1213 (n = 8), +3.3 %</p></td>
-<td><p>776 (1, 6), +1.3 %</p></td>
+<td><p>1197 (n = 8), +1.9 %</p></td>
+<td><p>767 (1, 6), +0.1 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>6</p></td>
 <td><p>internal</p></td>
 <td><p>bends</p></td>
-<td><p>1184 (n = 8), +0.8 %</p></td>
-<td><p>772 (1, 6), +0.8 %</p></td>
+<td><p>1168 (n = 8), -0.5 %</p></td>
+<td><p>763 (1, 6), -0.4 %</p></td>
 </tr>
 <tr class="row-even"><td><p>7</p></td>
 <td><p>external</p></td>
 <td><p>square</p></td>
-<td><p>2708 (n = 9), +3.5 %</p></td>
-<td><p>1327 (1, 7), +3.4 %</p></td>
+<td><p>2697 (n = 9), +3.1 %</p></td>
+<td><p>1316 (1, 7), +2.6 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>7</p></td>
 <td><p>external</p></td>
 <td><p>bends</p></td>
-<td><p>2617 (n = 9), -0.0 %</p></td>
-<td><p>1289 (1, 7), +0.5 %</p></td>
+<td><p>2606 (n = 9), -0.4 %</p></td>
+<td><p>1278 (1, 7), -0.4 %</p></td>
 </tr>
 <tr class="row-even"><td><p>8</p></td>
 <td><p>internal</p></td>
 <td><p>square</p></td>
-<td><p>1423 (n = 8), +2.9 %</p></td>
-<td><p>787 (1, 7), +1.8 %</p></td>
+<td><p>1406 (n = 8), +1.7 %</p></td>
+<td><p>777 (1, 7), +0.6 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>8</p></td>
 <td><p>internal</p></td>
 <td><p>bends</p></td>
-<td><p>1394 (n = 8), +0.8 %</p></td>
-<td><p>780 (1, 7), +0.9 %</p></td>
+<td><p>1377 (n = 8), -0.4 %</p></td>
+<td><p>771 (1, 7), -0.3 %</p></td>
 </tr>
 <tr class="row-even"><td><p>9</p></td>
 <td><p>external</p></td>
 <td><p>square</p></td>
-<td><p>3570 (n = 10), +4.2 %</p></td>
-<td><p>1630 (1, 9), +3.5 %</p></td>
+<td><p>3561 (n = 10), +4.0 %</p></td>
+<td><p>1621 (1, 9), +3.0 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>9</p></td>
 <td><p>external</p></td>
 <td><p>bends</p></td>
-<td><p>3426 (n = 10), -0.0 %</p></td>
-<td><p>1579 (1, 9), +0.3 %</p></td>
+<td><p>3417 (n = 10), -0.3 %</p></td>
+<td><p>1570 (1, 9), -0.3 %</p></td>
 </tr>
 <tr class="row-even"><td><p>10</p></td>
 <td><p>internal</p></td>
 <td><p>square</p></td>
-<td><p>1889 (n = 9), +4.2 %</p></td>
-<td><p>859 (1, 8), +2.5 %</p></td>
+<td><p>1870 (n = 9), +3.2 %</p></td>
+<td><p>849 (1, 8), +1.3 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>10</p></td>
 <td><p>internal</p></td>
 <td><p>bends</p></td>
-<td><p>1826 (n = 9), +0.7 %</p></td>
-<td><p>845 (1, 8), +0.8 %</p></td>
+<td><p>1808 (n = 9), -0.3 %</p></td>
+<td><p>835 (1, 8), -0.4 %</p></td>
 </tr>
 <tr class="row-even"><td><p>11</p></td>
 <td><p>external</p></td>
 <td><p>square</p></td>
-<td><p>5190 (n = 11), +4.9 %</p></td>
-<td><p>2160 (1, 10), +4.4 %</p></td>
+<td><p>5186 (n = 11), +4.8 %</p></td>
+<td><p>2151 (1, 10), +4.0 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>11</p></td>
 <td><p>external</p></td>
 <td><p>bends</p></td>
-<td><p>4951 (n = 11), +0.1 %</p></td>
-<td><p>2074 (1, 10), +0.3 %</p></td>
+<td><p>4945 (n = 11), -0.0 %</p></td>
+<td><p>2065 (1, 10), -0.2 %</p></td>
 </tr>
 <tr class="row-even"><td><p>12</p></td>
 <td><p>internal</p></td>
 <td><p>square</p></td>
-<td><p>2999 (n = 10), +5.4 %</p></td>
-<td><p>1067 (1, 9), +3.9 %</p></td>
+<td><p>2975 (n = 10), +4.6 %</p></td>
+<td><p>1056 (1, 9), +2.8 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>12</p></td>
 <td><p>internal</p></td>
 <td><p>bends</p></td>
-<td><p>2860 (n = 10), +0.5 %</p></td>
-<td><p>1036 (1, 9), +0.9 %</p></td>
+<td><p>2838 (n = 10), -0.3 %</p></td>
+<td><p>1025 (1, 9), -0.2 %</p></td>
 </tr>
 </tbody>
 </table>
@@ -2109,7 +2109,7 @@ bends, t = 0.0401 in: b_f = 0.3342, H_w = 0.5401, b_l = 0.1742 in; A = 0.04194 i
         <span class="n">side</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">L</span> <span class="o">=</span> <span class="n">CYL</span><span class="p">[</span><span class="n">c</span><span class="p">][:</span><span class="mi">3</span><span class="p">]</span>
         <span class="n">sec</span> <span class="o">=</span> <span class="n">ZSEC</span><span class="p">[(</span><span class="n">c</span><span class="p">,</span> <span class="n">variant</span><span class="p">)][</span><span class="s1">'sec'</span><span class="p">]</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">sec</span> <span class="o">=</span> <span class="n">z_midlines</span><span class="p">(</span><span class="n">TZ_P</span><span class="p">,</span> <span class="n">BF_P</span><span class="p">,</span> <span class="n">DEPTH_P</span><span class="p">,</span> <span class="n">BT_P</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="n">t</span><span class="p">,</span> <span class="n">bend_radius</span><span class="o">=</span><span class="n">RB_P</span> <span class="k">if</span> <span class="n">variant</span> <span class="o">==</span> <span class="s1">'bends'</span> <span class="k">else</span> <span class="mf">0.</span><span class="p">)</span>
+        <span class="n">sec</span> <span class="o">=</span> <span class="n">z_midlines</span><span class="p">(</span><span class="n">TZ_P</span><span class="p">,</span> <span class="n">BF_P</span><span class="p">,</span> <span class="n">DEPTH_P</span><span class="p">,</span> <span class="n">BT_P</span><span class="p">,</span> <span class="n">bend_radius</span><span class="o">=</span><span class="n">RB_P</span> <span class="k">if</span> <span class="n">variant</span> <span class="o">==</span> <span class="s1">'bends'</span> <span class="k">else</span> <span class="mf">0.</span><span class="p">)</span>
     <span class="n">per_inch</span><span class="p">,</span> <span class="n">nbay</span><span class="p">,</span> <span class="n">nfl</span><span class="p">,</span> <span class="n">nweb</span><span class="p">,</span> <span class="n">nlip</span> <span class="o">=</span> <span class="n">mesh</span>
     <span class="k">return</span> <span class="n">ZCylinderSector</span><span class="p">(</span><span class="n">R_</span><span class="p">,</span> <span class="n">L</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">E_</span><span class="p">,</span> <span class="n">mu</span><span class="p">,</span> <span class="n">ns</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">per_inch</span><span class="o">*</span><span class="n">L</span><span class="p">))</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">sec</span><span class="o">=</span><span class="n">sec</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="n">side</span><span class="p">,</span>
                            <span class="n">nbay</span><span class="o">=</span><span class="n">nbay</span><span class="p">,</span> <span class="n">nflange</span><span class="o">=</span><span class="n">nfl</span><span class="p">,</span> <span class="n">nweb</span><span class="o">=</span><span class="n">nweb</span><span class="p">,</span> <span class="n">nlip</span><span class="o">=</span><span class="n">nlip</span><span class="p">)</span>
@@ -2154,110 +2154,110 @@ bends, t = 0.0401 in: b_f = 0.3342, H_w = 0.5401, b_l = 0.1742 in; A = 0.04194 i
 <tr class="row-even"><td><p>6</p></td>
 <td><p>CC</p></td>
 <td><p>(1.0, 6, 3, 4, 2)</p></td>
-<td><p>9240</p></td>
-<td><p>1349.9</p></td>
+<td><p>9300</p></td>
+<td><p>1332.0</p></td>
 <td><p>(2, 8)</p></td>
-<td><p>6494 (m = 17)</p></td>
+<td><p>6532 (m = 18)</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p>6</p></td>
 <td><p>CC</p></td>
 <td><p>(1.6, 8, 4, 5, 3)</p></td>
-<td><p>19380</p></td>
-<td><p>1346.9</p></td>
+<td><p>19475</p></td>
+<td><p>1329.1</p></td>
 <td><p>(2, 8)</p></td>
-<td><p>6391 (m = 17)</p></td>
-<td><p>-0.23 %</p></td>
+<td><p>6427 (m = 18)</p></td>
+<td><p>-0.22 %</p></td>
 </tr>
 <tr class="row-even"><td><p>6</p></td>
 <td><p>CC</p></td>
 <td><p>(2.4, 10, 5, 6, 3)</p></td>
-<td><p>34892</p></td>
-<td><p>1345.4</p></td>
+<td><p>35035</p></td>
+<td><p>1327.7</p></td>
 <td><p>(2, 8)</p></td>
-<td><p>6359 (m = 17)</p></td>
+<td><p>6394 (m = 18)</p></td>
 <td><p>-0.11 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>6</p></td>
 <td><p>SS</p></td>
 <td><p>(1.0, 6, 3, 4, 2)</p></td>
-<td><p>9240</p></td>
-<td><p>911.5</p></td>
+<td><p>9300</p></td>
+<td><p>902.1</p></td>
 <td><p>(1, 6)</p></td>
-<td><p>6471 (m = 17)</p></td>
+<td><p>6509 (m = 18)</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p>6</p></td>
 <td><p>SS</p></td>
 <td><p>(1.6, 8, 4, 5, 3)</p></td>
-<td><p>19380</p></td>
-<td><p>909.7</p></td>
+<td><p>19475</p></td>
+<td><p>900.3</p></td>
 <td><p>(1, 6)</p></td>
-<td><p>6370 (m = 18)</p></td>
+<td><p>6409 (m = 18)</p></td>
 <td><p>-0.20 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>6</p></td>
 <td><p>SS</p></td>
 <td><p>(2.4, 10, 5, 6, 3)</p></td>
-<td><p>34892</p></td>
-<td><p>908.9</p></td>
+<td><p>35035</p></td>
+<td><p>899.5</p></td>
 <td><p>(1, 6)</p></td>
-<td><p>6337 (m = 18)</p></td>
+<td><p>6378 (m = 18)</p></td>
 <td><p>-0.09 %</p></td>
 </tr>
 <tr class="row-even"><td><p>11</p></td>
 <td><p>CC</p></td>
 <td><p>(1.0, 6, 3, 4, 2)</p></td>
-<td><p>3388</p></td>
-<td><p>5029.1</p></td>
+<td><p>3410</p></td>
+<td><p>5053.2</p></td>
 <td><p>(1, 11)</p></td>
-<td><p>6261 (m = 18)</p></td>
+<td><p>6180 (m = 20)</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p>11</p></td>
 <td><p>CC</p></td>
 <td><p>(1.6, 8, 4, 5, 3)</p></td>
-<td><p>6936</p></td>
-<td><p>5020.5</p></td>
+<td><p>6970</p></td>
+<td><p>5045.2</p></td>
 <td><p>(1, 11)</p></td>
-<td><p>6207 (m = 19)</p></td>
-<td><p>-0.17 %</p></td>
+<td><p>6131 (m = 19)</p></td>
+<td><p>-0.16 %</p></td>
 </tr>
 <tr class="row-even"><td><p>11</p></td>
 <td><p>CC</p></td>
 <td><p>(2.4, 10, 5, 6, 3)</p></td>
-<td><p>12444</p></td>
-<td><p>5016.7</p></td>
+<td><p>12495</p></td>
+<td><p>5041.4</p></td>
 <td><p>(1, 11)</p></td>
-<td><p>6171 (m = 19)</p></td>
+<td><p>6092 (m = 19)</p></td>
 <td><p>-0.08 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>11</p></td>
 <td><p>SS</p></td>
 <td><p>(1.0, 6, 3, 4, 2)</p></td>
-<td><p>3388</p></td>
-<td><p>2260.5</p></td>
+<td><p>3410</p></td>
+<td><p>2253.9</p></td>
 <td><p>(1, 10)</p></td>
-<td><p>6259 (m = 20)</p></td>
+<td><p>6178 (m = 20)</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p>11</p></td>
 <td><p>SS</p></td>
 <td><p>(1.6, 8, 4, 5, 3)</p></td>
-<td><p>6936</p></td>
-<td><p>2258.0</p></td>
+<td><p>6970</p></td>
+<td><p>2251.5</p></td>
 <td><p>(1, 10)</p></td>
-<td><p>6198 (m = 19)</p></td>
+<td><p>6122 (m = 20)</p></td>
 <td><p>-0.11 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>11</p></td>
 <td><p>SS</p></td>
 <td><p>(2.4, 10, 5, 6, 3)</p></td>
-<td><p>12444</p></td>
-<td><p>2257.0</p></td>
+<td><p>12495</p></td>
+<td><p>2250.6</p></td>
 <td><p>(1, 10)</p></td>
-<td><p>6164 (m = 20)</p></td>
-<td><p>-0.05 %</p></td>
+<td><p>6083 (m = 20)</p></td>
+<td><p>-0.04 %</p></td>
 </tr>
 </tbody>
 </table>
@@ -2269,7 +2269,7 @@ bends, t = 0.0401 in: b_f = 0.3342, H_w = 0.5401, b_l = 0.1742 in; A = 0.04194 i
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-2634 s
+1787 s
 </pre></div></div>
 </div>
 </section>
@@ -2317,7 +2317,7 @@ bends, t = 0.0401 in: b_f = 0.3342, H_w = 0.5401, b_l = 0.1742 in; A = 0.04194 i
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-2678 s
+1670 s
 </pre></div></div>
 </div>
 <div class="nboutput nblast docutils container">
@@ -2343,107 +2343,107 @@ bends, t = 0.0401 in: b_f = 0.3342, H_w = 0.5401, b_l = 0.1742 in; A = 0.04194 i
 <tbody>
 <tr class="row-even"><td><p>5</p></td>
 <td><p>external</p></td>
-<td><p>2525 (1, 7)</p></td>
-<td><p><strong>+7.0 %</strong></p></td>
-<td><p>+10.3 %</p></td>
-<td><p>-32.8 % (n_e = 5)</p></td>
-<td><p>6626</p></td>
-<td><p>1357 (1, 6)</p></td>
-<td><p><strong>+10.6 %</strong></p></td>
-<td><p>+13.8 %</p></td>
-<td><p>2166 (1, 7), -14.2 %</p></td>
-<td><p>2307 (1, 7), -8.6 %</p></td>
+<td><p>2511 (1, 7)</p></td>
+<td><p><strong>+7.1 %</strong></p></td>
+<td><p>+9.7 %</p></td>
+<td><p>-32.5 % (n_e = 5)</p></td>
+<td><p>6544</p></td>
+<td><p>1347 (1, 6)</p></td>
+<td><p><strong>+10.7 %</strong></p></td>
+<td><p>+12.9 %</p></td>
+<td><p>2157 (1, 7), -14.1 %</p></td>
+<td><p>2300 (1, 7), -8.4 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>6</p></td>
 <td><p>internal</p></td>
-<td><p>1347 (2, 8)</p></td>
+<td><p>1329 (2, 8)</p></td>
 <td><p><strong>+11.1 %</strong></p></td>
-<td><p>+14.7 %</p></td>
-<td><p>-26.1 % (n_e = 6)</p></td>
-<td><p>6391</p></td>
-<td><p>910 (1, 6)</p></td>
-<td><p><strong>+17.2 %</strong></p></td>
-<td><p>+18.8 %</p></td>
-<td><p>968 (2, 8), -28.2 %</p></td>
-<td><p>1030 (2, 8), -23.5 %</p></td>
+<td><p>+13.2 %</p></td>
+<td><p>-25.1 % (n_e = 6)</p></td>
+<td><p>6427</p></td>
+<td><p>900 (1, 6)</p></td>
+<td><p><strong>+17.4 %</strong></p></td>
+<td><p>+17.5 %</p></td>
+<td><p>954 (2, 8), -28.2 %</p></td>
+<td><p>1018 (2, 8), -23.4 %</p></td>
 </tr>
 <tr class="row-even"><td><p>7</p></td>
 <td><p>external</p></td>
-<td><p>2891 (1, 9)</p></td>
-<td><p><strong>+6.8 %</strong></p></td>
-<td><p>+10.5 %</p></td>
-<td><p>-35.6 % (n_e = 7)</p></td>
-<td><p>6087</p></td>
-<td><p>1440 (1, 7)</p></td>
-<td><p><strong>+8.5 %</strong></p></td>
-<td><p>+12.2 %</p></td>
-<td><p>2396 (1, 9), -17.1 %</p></td>
-<td><p>2619 (1, 9), -9.4 %</p></td>
+<td><p>2883 (1, 8)</p></td>
+<td><p><strong>+6.9 %</strong></p></td>
+<td><p>+10.2 %</p></td>
+<td><p>-35.4 % (n_e = 7)</p></td>
+<td><p>6012</p></td>
+<td><p>1430 (1, 7)</p></td>
+<td><p><strong>+8.7 %</strong></p></td>
+<td><p>+11.5 %</p></td>
+<td><p>2392 (1, 9), -17.0 %</p></td>
+<td><p>2616 (1, 9), -9.2 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>8</p></td>
 <td><p>internal</p></td>
-<td><p>1609 (1, 8)</p></td>
+<td><p>1591 (1, 8)</p></td>
 <td><p><strong>+13.1 %</strong></p></td>
-<td><p>+16.4 %</p></td>
-<td><p>-21.7 % (n_e = 6)</p></td>
-<td><p>6413</p></td>
-<td><p>915 (1, 6)</p></td>
-<td><p><strong>+16.3 %</strong></p></td>
-<td><p>+18.3 %</p></td>
-<td><p>1164 (1, 8), -27.7 %</p></td>
-<td><p>1227 (1, 8), -23.8 %</p></td>
+<td><p>+15.1 %</p></td>
+<td><p>-20.8 % (n_e = 6)</p></td>
+<td><p>6447</p></td>
+<td><p>898 (1, 6)</p></td>
+<td><p><strong>+15.5 %</strong></p></td>
+<td><p>+16.2 %</p></td>
+<td><p>1150 (1, 8), -27.7 %</p></td>
+<td><p>1215 (1, 8), -23.7 %</p></td>
 </tr>
 <tr class="row-even"><td><p>9</p></td>
 <td><p>external</p></td>
-<td><p>3653 (1, 10)</p></td>
-<td><p><strong>+2.3 %</strong></p></td>
-<td><p>+6.6 %</p></td>
+<td><p>3654 (1, 10)</p></td>
+<td><p><strong>+2.6 %</strong></p></td>
+<td><p>+6.7 %</p></td>
 <td><p>-25.3 % (n_e = 7)</p></td>
-<td><p>6119</p></td>
-<td><p>1740 (1, 8)</p></td>
-<td><p><strong>+6.8 %</strong></p></td>
-<td><p>+10.6 %</p></td>
-<td><p>3019 (1, 10), -17.4 %</p></td>
+<td><p>6043</p></td>
+<td><p>1730 (1, 8)</p></td>
+<td><p><strong>+6.7 %</strong></p></td>
+<td><p>+9.9 %</p></td>
+<td><p>3018 (1, 10), -17.4 %</p></td>
 <td><p>3391 (1, 10), -7.2 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>10</p></td>
 <td><p>internal</p></td>
-<td><p>2043 (1, 9)</p></td>
+<td><p>2024 (1, 9)</p></td>
 <td><p><strong>+8.2 %</strong></p></td>
-<td><p>+12.7 %</p></td>
-<td><p>-16.3 % (n_e = 7)</p></td>
-<td><p>6506</p></td>
-<td><p>989 (1, 7)</p></td>
-<td><p><strong>+15.2 %</strong></p></td>
-<td><p>+18.1 %</p></td>
-<td><p>1427 (1, 9), -30.2 %</p></td>
-<td><p>1587 (1, 9), -22.3 %</p></td>
+<td><p>+11.6 %</p></td>
+<td><p>-15.5 % (n_e = 7)</p></td>
+<td><p>6533</p></td>
+<td><p>973 (1, 7)</p></td>
+<td><p><strong>+14.6 %</strong></p></td>
+<td><p>+16.1 %</p></td>
+<td><p>1411 (1, 9), -30.3 %</p></td>
+<td><p>1572 (1, 9), -22.3 %</p></td>
 </tr>
 <tr class="row-even"><td><p>11</p></td>
 <td><p>external</p></td>
-<td><p>5021 (1, 11)</p></td>
-<td><p><strong>-3.3 %</strong></p></td>
-<td><p>+1.5 %</p></td>
-<td><p>-24.7 % (n_e = 8)</p></td>
-<td><p>6207</p></td>
-<td><p>2258 (1, 10)</p></td>
-<td><p><strong>+4.5 %</strong></p></td>
-<td><p>+9.2 %</p></td>
-<td><p>4105 (1, 12), -18.2 %</p></td>
-<td><p>3963 (13, 20), -21.1 %</p></td>
+<td><p>5045 (1, 11)</p></td>
+<td><p><strong>-2.7 %</strong></p></td>
+<td><p>+2.0 %</p></td>
+<td><p>-25.1 % (n_e = 8)</p></td>
+<td><p>6131</p></td>
+<td><p>2252 (1, 10)</p></td>
+<td><p><strong>+4.7 %</strong></p></td>
+<td><p>+8.9 %</p></td>
+<td><p>4108 (1, 12), -18.6 %</p></td>
+<td><p>3907 (13, 20), -22.6 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>12</p></td>
 <td><p>internal</p></td>
-<td><p>3013 (1, 10)</p></td>
-<td><p><strong>+0.5 %</strong></p></td>
-<td><p>+5.9 %</p></td>
-<td><p>-9.4 % (n_e = 8)</p></td>
-<td><p>6548</p></td>
-<td><p>1196 (1, 9)</p></td>
+<td><p>2996 (1, 10)</p></td>
+<td><p><strong>+0.7 %</strong></p></td>
+<td><p>+5.3 %</p></td>
+<td><p>-8.9 % (n_e = 8)</p></td>
+<td><p>6560</p></td>
+<td><p>1183 (1, 9)</p></td>
 <td><p><strong>+12.0 %</strong></p></td>
-<td><p>+16.5 %</p></td>
-<td><p>2072 (1, 10), -31.2 %</p></td>
-<td><p>2438 (1, 10), -19.1 %</p></td>
+<td><p>+15.2 %</p></td>
+<td><p>2051 (1, 10), -31.5 %</p></td>
+<td><p>2417 (1, 10), -19.3 %</p></td>
 </tr>
 </tbody>
 </table>
@@ -2515,43 +2515,43 @@ bends, t = 0.0401 in: b_f = 0.3342, H_w = 0.5401, b_l = 0.1742 in; A = 0.04194 i
 <tbody>
 <tr class="row-even"><td><p>5</p></td>
 <td><p>external</p></td>
-<td><p>2441 (1, 7), -3.4 %</p></td>
-<td><p>1316 (1, 6), -3.0 %</p></td>
+<td><p>2426 (1, 7), -3.4 %</p></td>
+<td><p>1306 (1, 6), -3.0 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>6</p></td>
 <td><p>internal</p></td>
-<td><p>1306 (2, 8), -3.1 %</p></td>
-<td><p>890 (1, 6), -2.1 %</p></td>
+<td><p>1288 (2, 8), -3.1 %</p></td>
+<td><p>881 (1, 6), -2.2 %</p></td>
 </tr>
 <tr class="row-even"><td><p>7</p></td>
 <td><p>external</p></td>
-<td><p>2782 (1, 9), -3.8 %</p></td>
-<td><p>1391 (1, 7), -3.4 %</p></td>
+<td><p>2773 (1, 8), -3.8 %</p></td>
+<td><p>1381 (1, 7), -3.4 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>8</p></td>
 <td><p>internal</p></td>
-<td><p>1562 (1, 8), -2.9 %</p></td>
-<td><p>897 (1, 6), -2.0 %</p></td>
+<td><p>1544 (1, 8), -3.0 %</p></td>
+<td><p>880 (1, 6), -2.0 %</p></td>
 </tr>
 <tr class="row-even"><td><p>9</p></td>
 <td><p>external</p></td>
-<td><p>3504 (1, 10), -4.1 %</p></td>
-<td><p>1675 (1, 8), -3.8 %</p></td>
+<td><p>3503 (1, 10), -4.1 %</p></td>
+<td><p>1665 (1, 8), -3.8 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>10</p></td>
 <td><p>internal</p></td>
-<td><p>1968 (1, 9), -3.7 %</p></td>
-<td><p>966 (1, 7), -2.4 %</p></td>
+<td><p>1949 (1, 9), -3.7 %</p></td>
+<td><p>949 (1, 7), -2.4 %</p></td>
 </tr>
 <tr class="row-even"><td><p>11</p></td>
 <td><p>external</p></td>
-<td><p>4809 (1, 11), -4.2 %</p></td>
-<td><p>2165 (1, 10), -4.1 %</p></td>
+<td><p>4829 (1, 11), -4.3 %</p></td>
+<td><p>2158 (1, 10), -4.2 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>12</p></td>
 <td><p>internal</p></td>
-<td><p>2882 (1, 10), -4.4 %</p></td>
-<td><p>1154 (1, 9), -3.5 %</p></td>
+<td><p>2864 (1, 10), -4.4 %</p></td>
+<td><p>1141 (1, 9), -3.5 %</p></td>
 </tr>
 </tbody>
 </table>
@@ -2563,7 +2563,7 @@ bends, t = 0.0401 in: b_f = 0.3342, H_w = 0.5401, b_l = 0.1742 in; A = 0.04194 i
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-2813 s
+1765 s
 </pre></div></div>
 </div>
 </section>
@@ -2624,81 +2624,81 @@ P_{cr}/(2\pi R)\)</span>. Two meshes, the first two of the convergence study abo
 <tr class="row-even"><td><p>1</p></td>
 <td><p>120</p></td>
 <td><p>(1.0, 6, 3, 4, 2)</p></td>
-<td><p>2128 (1, 12)</p></td>
-<td><p>317.5</p></td>
-<td><p>6778</p></td>
+<td><p>2113 (1, 12)</p></td>
+<td><p>315.1</p></td>
+<td><p>6795</p></td>
 <td><p>1810</p></td>
-<td><p>-15.0 %</p></td>
+<td><p>-14.3 %</p></td>
 <td><p>9 -&gt; 10</p></td>
 </tr>
 <tr class="row-odd"><td><p>1</p></td>
 <td><p>120</p></td>
 <td><p>(1.6, 8, 4, 5, 3)</p></td>
-<td><p>2123 (1, 12)</p></td>
-<td><p>316.7</p></td>
-<td><p>6657</p></td>
+<td><p>2108 (1, 12)</p></td>
+<td><p>314.5</p></td>
+<td><p>6675</p></td>
 <td><p>1810</p></td>
-<td><p>-14.8 %</p></td>
+<td><p>-14.1 %</p></td>
 <td><p>9 -&gt; 10</p></td>
 </tr>
 <tr class="row-even"><td><p>1</p></td>
 <td><p>118</p></td>
 <td><p>(1.0, 6, 3, 4, 2)</p></td>
-<td><p>2106 (1, 12)</p></td>
-<td><p>314.1</p></td>
-<td><p>6608</p></td>
+<td><p>2091 (1, 12)</p></td>
+<td><p>311.9</p></td>
+<td><p>6603</p></td>
 <td><p>1810</p></td>
-<td><p>-14.1 %</p></td>
+<td><p>-13.4 %</p></td>
 <td><p>9 -&gt; 10</p></td>
 </tr>
 <tr class="row-odd"><td><p>1</p></td>
 <td><p>118</p></td>
 <td><p>(1.6, 8, 4, 5, 3)</p></td>
-<td><p>2101 (1, 12)</p></td>
-<td><p>313.4</p></td>
-<td><p>6491</p></td>
+<td><p>2086 (1, 12)</p></td>
+<td><p>311.2</p></td>
+<td><p>6488</p></td>
 <td><p>1810</p></td>
-<td><p>-13.9 %</p></td>
+<td><p>-13.2 %</p></td>
 <td><p>9 -&gt; 10</p></td>
 </tr>
 <tr class="row-even"><td><p>2</p></td>
 <td><p>120</p></td>
 <td><p>(1.0, 6, 3, 4, 2)</p></td>
-<td><p>3196 (1, 13)</p></td>
-<td><p>476.7</p></td>
-<td><p>6875</p></td>
+<td><p>3185 (1, 13)</p></td>
+<td><p>475.1</p></td>
+<td><p>6888</p></td>
 <td><p>2769</p></td>
-<td><p>-13.4 %</p></td>
+<td><p>-13.1 %</p></td>
 <td><p>11</p></td>
 </tr>
 <tr class="row-odd"><td><p>2</p></td>
 <td><p>120</p></td>
 <td><p>(1.6, 8, 4, 5, 3)</p></td>
-<td><p>3188 (1, 13)</p></td>
-<td><p>475.5</p></td>
+<td><p>3177 (1, 13)</p></td>
+<td><p>473.9</p></td>
 <td><p>6751</p></td>
 <td><p>2769</p></td>
-<td><p>-13.1 %</p></td>
+<td><p>-12.9 %</p></td>
 <td><p>11</p></td>
 </tr>
 <tr class="row-even"><td><p>2</p></td>
 <td><p>118</p></td>
 <td><p>(1.0, 6, 3, 4, 2)</p></td>
-<td><p>3158 (1, 13)</p></td>
-<td><p>471.1</p></td>
-<td><p>6700</p></td>
+<td><p>3148 (1, 13)</p></td>
+<td><p>469.6</p></td>
+<td><p>6691</p></td>
 <td><p>2769</p></td>
-<td><p>-12.3 %</p></td>
+<td><p>-12.0 %</p></td>
 <td><p>11</p></td>
 </tr>
 <tr class="row-odd"><td><p>2</p></td>
 <td><p>118</p></td>
 <td><p>(1.6, 8, 4, 5, 3)</p></td>
-<td><p>3150 (1, 13)</p></td>
-<td><p>469.8</p></td>
-<td><p>6580</p></td>
+<td><p>3140 (1, 13)</p></td>
+<td><p>468.4</p></td>
+<td><p>6560</p></td>
 <td><p>2769</p></td>
-<td><p>-12.1 %</p></td>
+<td><p>-11.8 %</p></td>
 <td><p>11</p></td>
 </tr>
 </tbody>
@@ -2711,7 +2711,7 @@ P_{cr}/(2\pi R)\)</span>. Two meshes, the first two of the convergence study abo
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-210 s
+136 s
 </pre></div></div>
 </div>
 <section id="Cylinders-1-and-2:-the-tests-against-the-model-and-against-the-range-of-Card-and-Jones">
@@ -2779,41 +2779,41 @@ Table I of [2], cylinders 5 to 12, N_e/N_c: 5: 0.741, 6: 0.848, 7: 0.712, 8: 0.9
 <tbody>
 <tr class="row-even"><td><p>1</p></td>
 <td><p>(1.0, 6, 3, 4, 2)</p></td>
-<td><p>2128.4 (1, 12)</p></td>
-<td><p>317.5</p></td>
+<td><p>2112.8 (1, 12)</p></td>
+<td><p>315.1</p></td>
 <td><p>1810</p></td>
-<td><p>-15.0 %</p></td>
-<td><p>0.850</p></td>
+<td><p>-14.3 %</p></td>
+<td><p>0.857</p></td>
 <td><p>0.712 to 0.960</p></td>
 <td><p>inside</p></td>
 </tr>
 <tr class="row-odd"><td><p>1</p></td>
 <td><p>(1.6, 8, 4, 5, 3)</p></td>
-<td><p>2123.4 (1, 12)</p></td>
-<td><p>316.7</p></td>
+<td><p>2108.1 (1, 12)</p></td>
+<td><p>314.5</p></td>
 <td><p>1810</p></td>
-<td><p>-14.8 %</p></td>
-<td><p>0.852</p></td>
+<td><p>-14.1 %</p></td>
+<td><p>0.859</p></td>
 <td><p>0.712 to 0.960</p></td>
 <td><p>inside</p></td>
 </tr>
 <tr class="row-even"><td><p>2</p></td>
 <td><p>(1.0, 6, 3, 4, 2)</p></td>
-<td><p>3196.1 (1, 13)</p></td>
-<td><p>476.7</p></td>
+<td><p>3185.3 (1, 13)</p></td>
+<td><p>475.1</p></td>
 <td><p>2769</p></td>
-<td><p>-13.4 %</p></td>
-<td><p>0.866</p></td>
+<td><p>-13.1 %</p></td>
+<td><p>0.869</p></td>
 <td><p>0.712 to 0.960</p></td>
 <td><p>inside</p></td>
 </tr>
 <tr class="row-odd"><td><p>2</p></td>
 <td><p>(1.6, 8, 4, 5, 3)</p></td>
-<td><p>3187.6 (1, 13)</p></td>
-<td><p>475.5</p></td>
+<td><p>3177.3 (1, 13)</p></td>
+<td><p>473.9</p></td>
 <td><p>2769</p></td>
-<td><p>-13.1 %</p></td>
-<td><p>0.869</p></td>
+<td><p>-12.9 %</p></td>
+<td><p>0.871</p></td>
 <td><p>0.712 to 0.960</p></td>
 <td><p>inside</p></td>
 </tr>
@@ -2838,56 +2838,56 @@ Table I of [2], cylinders 5 to 12, N_e/N_c: 5: 0.741, 6: 0.848, 7: 0.712, 8: 0.9
 <tbody>
 <tr class="row-even"><td><p>1</p></td>
 <td><p>9</p></td>
-<td><p>2520.6 (m = 1)</p></td>
-<td><p>+18.7 %</p></td>
+<td><p>2495.2 (m = 1)</p></td>
+<td><p>+18.4 %</p></td>
 <td><p>measured</p></td>
 </tr>
 <tr class="row-odd"><td><p>1</p></td>
 <td><p>10</p></td>
-<td><p>2278.7 (m = 1)</p></td>
-<td><p>+7.3 %</p></td>
+<td><p>2256.8 (m = 1)</p></td>
+<td><p>+7.1 %</p></td>
 <td><p>measured</p></td>
 </tr>
 <tr class="row-even"><td><p>1</p></td>
 <td><p>11</p></td>
-<td><p>2156.8 (m = 1)</p></td>
-<td><p>+1.6 %</p></td>
+<td><p>2138.3 (m = 1)</p></td>
+<td><p>+1.4 %</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p>1</p></td>
 <td><p>12</p></td>
-<td><p>2123.4 (m = 1)</p></td>
+<td><p>2108.1 (m = 1)</p></td>
 <td><p>+0.0 %</p></td>
 <td><p>critical</p></td>
 </tr>
 <tr class="row-even"><td><p>1</p></td>
 <td><p>13</p></td>
-<td><p>2158.3 (m = 1)</p></td>
-<td><p>+1.6 %</p></td>
+<td><p>2146.0 (m = 1)</p></td>
+<td><p>+1.8 %</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p>2</p></td>
 <td><p>11</p></td>
-<td><p>3319.7 (m = 1)</p></td>
-<td><p>+4.1 %</p></td>
+<td><p>3303.5 (m = 1)</p></td>
+<td><p>+4.0 %</p></td>
 <td><p>measured</p></td>
 </tr>
 <tr class="row-even"><td><p>2</p></td>
 <td><p>12</p></td>
-<td><p>3221.2 (m = 1)</p></td>
-<td><p>+1.1 %</p></td>
+<td><p>3208.0 (m = 1)</p></td>
+<td><p>+1.0 %</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p>2</p></td>
 <td><p>13</p></td>
-<td><p>3187.6 (m = 1)</p></td>
+<td><p>3177.3 (m = 1)</p></td>
 <td><p>+0.0 %</p></td>
 <td><p>critical</p></td>
 </tr>
 <tr class="row-even"><td><p>2</p></td>
 <td><p>14</p></td>
-<td><p>3205.9 (m = 1)</p></td>
-<td><p>+0.6 %</p></td>
+<td><p>3198.6 (m = 1)</p></td>
+<td><p>+0.7 %</p></td>
 <td></td>
 </tr>
 </tbody>
@@ -2901,24 +2901,24 @@ Table I of [2], cylinders 5 to 12, N_e/N_c: 5: 0.741, 6: 0.848, 7: 0.712, 8: 0.9
 <h2>Discussion<a class="headerlink" href="#Discussion" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><strong>The Z section.</strong> Read on the centre line of the sheet with the two bends, the nominal Z of [1] and [2] reproduces the smeared loads of Card and Jones within 0.4 % (<span class="math notranslate nohighlight">\(\bar{N}_c\)</span>) and 0.2 % (<span class="math notranslate nohighlight">\(\bar{N}_s\)</span>) for the eight cylinders, and <span class="math notranslate nohighlight">\(A_t\)</span> within -1.2 to +2.3 %; with square corners the area is 5 % larger and the smeared loads 0.4 to 5.0 % higher. Card and Jones’ section is therefore taken as this one.</p></li>
-<li><p><strong>Equivalent blades.</strong> Replacing the Z by a blade changes the smeared load by -15.8 to +3.0 % (simply supported; up to -23.5 % clamped): the blade A-z (same area and centroid) has a much smaller moment of inertia, the blade A-Io (same bending stiffness about the skin) a centroid farther out. This section effect is larger than the discreteness effect, and it is why the gap is measured against the smeared theory of the same blade.</p></li>
-<li><p><strong>Discreteness gap.</strong> Discrete model against the smeared theory of the same strip, general modes: simply supported -1.4 to -2.7 % (external) and -3.8 to -6.6 % (internal), clamped -1.6 to -3.5 % (external) and -3.8 to -5.5 % (internal), and the two equivalent blades give the same gap within 0.4 % (1.1 % clamped). The gap does not depend on how the Z is approximated; it is larger for internal stringers. At 1.0 in spacing, the panels card1966 notebook gives -7.5 % for the internal cylinder 4
+<li><p><strong>Equivalent blades.</strong> Replacing the Z by a blade changes the smeared load by -16.7 to +2.6 % (simply supported; up to -24.2 % clamped): the blade A-z (same area and centroid) has a much smaller moment of inertia, the blade A-Io (same bending stiffness about the skin) a centroid farther out. This section effect is larger than the discreteness effect, and it is why the gap is measured against the smeared theory of the same blade.</p></li>
+<li><p><strong>Discreteness gap.</strong> Discrete model against the smeared theory of the same strip, general modes: simply supported -1.4 to -2.7 % (external) and -3.8 to -6.6 % (internal), clamped -1.6 to -3.4 % (external) and -3.9 to -5.6 % (internal), and the two equivalent blades give the same gap within 0.5 % (1.1 % clamped). The gap does not depend on how the Z is approximated; it is larger for internal stringers. At 1.0 in spacing, the panels card1966 notebook gives -7.5 % for the internal cylinder 4
 against its strip as modelled (a blade from the skin surface).</p></li>
-<li><p><strong>Tests.</strong> Card and Jones’ tests are at 71 to 80 % (external) and 85 to 96 % (internal) of <span class="math notranslate nohighlight">\(\bar{N}_c\)</span>. Against the clamped discrete model with the blade A-Io, which reproduces <span class="math notranslate nohighlight">\(\bar{N}_c\)</span> best for the external cylinders 5, 7, 9 (-1.0 to +0.8 %), the model is 24 to 41 % above the external tests; for the internal cylinders (both blades 11 to 27 % below <span class="math notranslate nohighlight">\(\bar{N}_c\)</span>) it is -10.7 to +3.5 % from the tests.</p></li>
-<li><p><strong>Local buckling.</strong> The model leaves the whole pitch of 1.25 in of skin free between the blade roots; in the cylinders the riveted attached flange, 0.375 in wide, covers 30 % of it. For the shortest external cylinder 11 the harmonic <span class="math notranslate nohighlight">\(n = 40\)</span> (one half-wave per bay) gives 3424 lb/in, below the general mode of the blade A-z (4105 lb/in) and 9 % below the test (3780 lb/in), which buckled in a general mode (<span class="math notranslate nohighlight">\(n_e = 8\)</span>): the local modes of the blade model are an artifact of the missing
-flange, and the clamped values of cylinder 11 (with the blade A-Io a mixed mode <span class="math notranslate nohighlight">\((13, 20)\)</span>, 3963 lb/in) and of cylinder 9 (local 3373 lb/in, below the general mode of the blade A-Io) are lower bounds of the model, not of the cylinders.</p></li>
-<li><p><strong>The panels implementation of this case</strong> (<code class="docutils literal notranslate"><span class="pre">panels/notebooks/peterson1959_blade_cylinder_buckling.ipynb</span></code>: half cylinder of Sanders skin panels and <code class="docutils literal notranslate"><span class="pre">plate_clpt_gl</span></code> blades, the same Z, blades and twisting stiffness, 18 x 8 x 5 terms) ties each blade to the skin surface, <span class="math notranslate nohighlight">\(H_s = h_b\)</span>, the geometry of the equivalent blade, whereas the plate strips here start at the middle surface of the skin and overlap half its thickness; its general modes are 0.3 to 1.6 % below these, e.g. cylinder 6,
-blade A-z, clamped 953 and simply supported 696 lb/in (here 968 and 703), cylinder 11, simply supported 1862 (here 1871). Against the smeared theory of its own strip its simply supported gaps are -1.6 to -2.8 % (external) and -4.1 to -6.7 % (internal). For cylinder 11 clamped it finds the local mode <span class="math notranslate nohighlight">\((10, 40)\)</span> at 3419 lb/in (blade A-z; here <span class="math notranslate nohighlight">\(n =
-40\)</span>: 3424), not converged with the number of terms, and for cylinder 9 with the blade A-Io a local mode at 3184 lb/in.</p></li>
-<li><p><strong>Z as three plates.</strong> With the attached flange, web and free flange of Peterson and Dow’s dimensions, the clamped loads are 1.5 to 10.5 % (external) and 5.9 to 16.4 % (internal) above <span class="math notranslate nohighlight">\(\bar{N}_c\)</span>, and the tests are 9 to 36 % below them (internal 9 to 26 %, external 25 to 36 %). On the general modes the equivalent blades are 7 to 31 % below the Z model (blade A-z 14 to 31 %, A-Io 7 to 24 %): the blade sensitivity above is the error of the blade. The local modes are gone: the harmonic
-<span class="math notranslate nohighlight">\(n = 40\)</span> of the Z model gives 6087 to 6626 lb/in, above every general mode (blade A-z of cylinder 11: 3424 lb/in), and the lowest clamped modes of cylinders 9 and 11 are general, <span class="math notranslate nohighlight">\((1, 10)\)</span> at 3653 and <span class="math notranslate nohighlight">\((1, 11)\)</span> at 5021 lb/in. Mesh convergence below 0.25 %.</p></li>
-<li><p><strong>Z against the smeared theory.</strong> Unlike the blades, the discrete Z is above the smeared theory of its own section: simply supported by 4.5 to 10.6 % (external) and 12.0 to 17.2 % (internal), clamped by -3.3 to +13.1 %. In the panels implementation of this case the Z without its attached flange (its web from the skin surface) is 6.0 to 11.2 % below equation (15) of that section, below it like the blades: the excess comes from the flange doubling the skin thickness under it, 29 % of the pitch,
+<li><p><strong>Tests.</strong> Card and Jones’ tests are at 71 to 80 % (external) and 85 to 96 % (internal) of <span class="math notranslate nohighlight">\(\bar{N}_c\)</span>. Against the clamped discrete model with the blade A-Io, which reproduces <span class="math notranslate nohighlight">\(\bar{N}_c\)</span> best for the external cylinders 5, 7, 9 (-1.0 to +0.5 %), the model is 24 to 40 % above the external tests; for the internal cylinders (both blades 12 to 28 % below <span class="math notranslate nohighlight">\(\bar{N}_c\)</span>) it is -11.5 to +2.3 % from the tests.</p></li>
+<li><p><strong>Local buckling.</strong> The model leaves the whole pitch of 1.25 in of skin free between the blade roots; in the cylinders the riveted attached flange, 0.375 in wide, covers 30 % of it. For the shortest external cylinder 11 the harmonic <span class="math notranslate nohighlight">\(n = 40\)</span> (one half-wave per bay) gives 3362 lb/in, below the general mode of the blade A-z (4108 lb/in) and 11 % below the test (3780 lb/in), which buckled in a general mode (<span class="math notranslate nohighlight">\(n_e = 8\)</span>): the local modes of the blade model are an artifact of the missing
+flange, and the clamped values of cylinder 11 (with the blade A-Io a mixed mode <span class="math notranslate nohighlight">\((13, 20)\)</span>, 3907 lb/in) and of cylinder 9 (local 3312 lb/in, below the general mode of the blade A-Io) are lower bounds of the model, not of the cylinders.</p></li>
+<li><p><strong>The panels implementation of this case</strong> (<code class="docutils literal notranslate"><span class="pre">panels/notebooks/peterson1959_blade_cylinder_buckling.ipynb</span></code>: half cylinder of Sanders skin panels and <code class="docutils literal notranslate"><span class="pre">plate_clpt_gl</span></code> blades, the same Z, blades and twisting stiffness, 18 x 8 x 5 terms) also ties each blade to the skin surface, <span class="math notranslate nohighlight">\(H_s = h_b\)</span>; its general modes are 0.05 to 0.3 % below these, of the order of the last mesh refinement here, e.g. cylinder 6, blade A-z, clamped 953 and simply supported 696 lb/in (here 954 and 697), cylinder 11,
+simply supported 1862 (here 1868). Against the smeared theory of its own strip its simply supported gaps are -1.6 to -2.8 % (external) and -4.1 to -6.7 % (internal). For cylinder 11 clamped it finds the local mode <span class="math notranslate nohighlight">\((10, 40)\)</span> at 3419 lb/in (blade A-z; here <span class="math notranslate nohighlight">\(n = 40\)</span>: 3362), not converged with the number of terms, and for cylinder 9 with the blade A-Io a local mode at 3184 lb/in (here <span class="math notranslate nohighlight">\(n = 40\)</span>: 3312).</p></li>
+<li><p><strong>Z as three plates.</strong> With the attached flange, web and free flange of Peterson and Dow’s dimensions, the clamped loads are 2.0 to 10.2 % (external) and 5.3 to 15.1 % (internal) above <span class="math notranslate nohighlight">\(\bar{N}_c\)</span>, and the tests are 9 to 35 % below them (internal 9 to 25 %, external 25 to 35 %). On the general modes the equivalent blades are 7 to 32 % below the Z model (blade A-z 14 to 32 %, A-Io 7 to 24 %): the blade sensitivity above is the error of the blade. The local modes are gone: the harmonic
+<span class="math notranslate nohighlight">\(n = 40\)</span> of the Z model gives 6012 to 6560 lb/in, above every general mode (blade A-z of cylinder 11: 3362 lb/in), and the lowest clamped modes of cylinders 9 and 11 are general, <span class="math notranslate nohighlight">\((1, 10)\)</span> at 3654 and <span class="math notranslate nohighlight">\((1, 11)\)</span> at 5045 lb/in. Mesh convergence below 0.25 %.</p></li>
+<li><p><strong>Z against the smeared theory.</strong> Unlike the blades, the discrete Z is above the smeared theory of its own section: simply supported by 4.7 to 10.7 % (external) and 12.0 to 17.4 % (internal), clamped by -2.7 to +13.1 %. In the panels implementation of this case the Z without its attached flange (its web from the skin surface) is 6.0 to 11.2 % below equation (15) of that section, below it like the blades: the excess comes from the flange doubling the skin thickness under it, 29 % of the pitch,
 a circumferential stiffening of the skin that the smeared theory, which treats the stringer as a beam, does not contain.</p></li>
-<li><p><strong>Sensitivity.</strong> The section as modelled has 0.0440 in<span class="math notranslate nohighlight">\(^2\)</span>, 9.6 % more than the centre line with the bends of the cells above (the stringer areas from the weighed specimens 3 to 6 are 0.0400 to 0.0416 in<span class="math notranslate nohighlight">\(^2\)</span>), through the square corners and the overlap of the web with skin and flange; shortening the flanges by the two bends lowers the loads by 2.0 to 4.4 %. For cylinders 1 and 2, 118 stringers instead of 120 lower them by 1.0 to 1.2 %.</p></li>
-<li><p><strong>Cylinders 1 and 2</strong> (no value of Card and Jones): the clamped Z model gives 2123 and 3188 lb/in with 12 and 13 waves; the tests, 1810 and 2769 lb/in with 9-10 and 11 waves, are 14.8 and 13.1 % below, the “approximately 15 percent” of Peterson and Dow (p. 10). The ratios test/model, 0.85 and 0.87 (both meshes), lie inside the range of the eight cylinders of Card and Jones with the same stringers against their clamped smeared theory (Table I, 0.71 to 0.96). The measured wave numbers are
+<li><p><strong>Sensitivity.</strong> The section as modelled has 0.0416 in<span class="math notranslate nohighlight">\(^2\)</span>, 3.6 % more than the centre line with the bends of the cells above (the stringer areas from the weighed specimens 3 to 6 are 0.0400 to 0.0416 in<span class="math notranslate nohighlight">\(^2\)</span>), through the square corners and the attached flange of 0.38 in of [1] (0.375 in in [2]), less the two corner squares of half the web thickness that the plates leave out; shortening the flanges by the two bends lowers the loads by 2.0 to 4.4 %. For cylinders 1 and 2, 118
+stringers instead of 120 lower them by 1.0 to 1.2 %.</p></li>
+<li><p><strong>Cylinders 1 and 2</strong> (no value of Card and Jones): the clamped Z model gives 2108 and 3177 lb/in with 12 and 13 waves; the tests, 1810 and 2769 lb/in with 9-10 and 11 waves, are 14.1 and 12.9 % below, the “approximately 15 percent” of Peterson and Dow (p. 10). The ratios test/model, 0.86 and 0.87 (both meshes), lie inside the range of the eight cylinders of Card and Jones with the same stringers against their clamped smeared theory (Table I, 0.71 to 0.96). The measured wave numbers are
 neighbouring modes of the model, above its critical one by the percentages of the second table; the model has two to three more waves than the tests.</p></li>
-<li><p><strong>The panels implementation of the Z</strong> (whole cylinder, the same plates, the attached flange in the laminate of the skin strip under it) starts the web at the face of the attached flange, <span class="math notranslate nohighlight">\(H_w = 0.54 - 3 t_z/2 = 0.48\)</span> in to the middle surface of the free flange, without overlap, whereas the web here starts at the middle surface of the skin and overlaps skin and flange over <span class="math notranslate nohighlight">\(t/2 + t_z/2\)</span>; its loads are from 2.1 % below to 0.2 % above these, e.g., cylinder 6 clamped 1326 and simply
-supported 898 lb/in (here 1347 and 910), cylinder 11 5030 and 2246 (here 5021 and 2258), and for cylinders 1 and 2 with the terms of its test 2112.5 and 3183.9 lb/in (here, coarse mesh, 2128.4 and 3196.1).</p></li>
+<li><p><strong>The panels implementation of the Z</strong> (whole cylinder, the same plates, the attached flange in the laminate of the skin strip under it) also starts the web at the face of the attached flange, <span class="math notranslate nohighlight">\(H_w = 0.48\)</span> in; its loads are 0.1 to 0.3 % below these, e.g., cylinder 6 clamped 1326 and simply supported 898 lb/in (here 1329 and 900), cylinder 11 5030 and 2246 (here 5045 and 2252), and for cylinders 1 and 2 with the terms of its test 2112.5 and 3183.9 lb/in (here, coarse mesh, 2112.8 and
+3185.3).</p></li>
 <li><p><strong>Not modelled</strong>: rivets (5/16 in pitch; the attached flange is bonded continuously), the lap joints of the skin, the bends of the Z as plates (sensitivity above), plasticity.</p></li>
 </ul>
 </section>

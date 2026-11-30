@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Cantilever cylinder under a follower pressure &#8212; bfsccylinder 0.7.4 documentation</title>
+    <title>Cantilever cylinder under a follower pressure &#8212; bfsccylinder 0.7.5 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=020ce317"></script>
+    <script src="../_static/documentation_options.js?v=a674670e"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -54,7 +54,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.7.4" />
+  <meta name="docsearch:version" content="0.7.5" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -122,7 +122,7 @@
   
   
   
-    <p class="title logo__title">bfsccylinder 0.7.4 documentation</p>
+    <p class="title logo__title">bfsccylinder 0.7.5 documentation</p>
   
 </a></div>
     
@@ -1091,8 +1091,8 @@ B2 64 x 8: k_f (linear) 8.1080,  32 increments, 196.2 s, max. residual 1e-09; ma
 <p>The residual of every converged increment, that of the whole follower pressure on the imperfect shell, is below <span class="math notranslate nohighlight">\(10^{-8}\)</span> of the load. The iterations converge quadratically, with 3 to 5 corrections per increment, because <code class="docutils literal notranslate"><span class="pre">calc_fext</span></code> declares the configuration <code class="docutils literal notranslate"><span class="pre">c</span></code> and returns the load vector of the current configuration <span class="math notranslate nohighlight">\(\boldsymbol{F}_p(\boldsymbol{u} +
 \boldsymbol{u}_0) = -\partial \boldsymbol{R}/\partial k\)</span>: with the constant reference vector instead, the bordered system of the Riks method misses the term <span class="math notranslate nohighlight">\(\partial \boldsymbol{F}_p/\partial \boldsymbol{u} \, \boldsymbol{u}\)</span> of the derivative, the iterations converge linearly, by a factor of about 0.1 per correction, and the analyses take ten times longer.</p>
 <p>Shell 1, B1: the load rises monotonically to a very flat maximum, <span class="math notranslate nohighlight">\(k =
-9.669\)</span> at <span class="math notranslate nohighlight">\(w/t = 4.03\)</span> (64 x 8), 0.4 % below the linear <span class="math notranslate nohighlight">\(k_f\)</span> of the same mesh, and then decreases slowly; the maximum converges with the mesh like <span class="math notranslate nohighlight">\(k_f\)</span>, 9.715 with 32 x 8 elements, 9.657 with 128 x 8 (run separately, 74 s). It is a limit point, not a bifurcation: the count of negative eigenvalues of the tangent stiffness matrix is 0 up to the maximum and 1 from the first increment after it, together with the sign of the determinant, and stays 1 up to <span class="math notranslate nohighlight">\(w/t = 6\)</span> (8 in a
-separate run). Since the count never exceeds 1, the sign of the determinant alone sees the same critical point here. The coarse meshes have their maximum at smaller deflections, 1.8 (8 x 3) and 2.7 (16 x 4), with the same pattern. With B2 the load still rises at <span class="math notranslate nohighlight">\(w/t = 6\)</span> (8.12 at 6.2, and 8.163 at <span class="math notranslate nohighlight">\(w/t = 8\)</span> with 32 x 8 elements in a separate run), and the count stays 0: there is no critical point on the computed path.</p>
+9.669\)</span> at <span class="math notranslate nohighlight">\(w/t = 4.03\)</span> (64 x 8), 0.4 % below the linear <span class="math notranslate nohighlight">\(k_f\)</span> of the same mesh, and then decreases slowly; the maximum converges with the mesh like <span class="math notranslate nohighlight">\(k_f\)</span>, 9.715 with 32 x 8 elements. It is a limit point, not a bifurcation: the count of negative eigenvalues of the tangent stiffness matrix is 0 up to the maximum and 1 from the first increment after it, together with the sign of the determinant, and stays 1 up to <span class="math notranslate nohighlight">\(w/t = 6\)</span>. Since the count never exceeds 1, the sign of the
+determinant alone sees the same critical point here. The coarse meshes have their maximum at smaller deflections, 1.8 (8 x 3) and 2.7 (16 x 4), with the same pattern. With B2 the load still rises at <span class="math notranslate nohighlight">\(w/t = 6\)</span> (8.12 at 6.2), and the count stays 0: there is no critical point on the computed path.</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
 </pre></div>

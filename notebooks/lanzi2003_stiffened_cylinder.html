@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Buckling of a CFRP stringer-stiffened cylinder under axial compression and torsion &#8212; bfsccylinder 0.7.4 documentation</title>
+    <title>Buckling of a CFRP stringer-stiffened cylinder under axial compression and torsion &#8212; bfsccylinder 0.7.5 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=020ce317"></script>
+    <script src="../_static/documentation_options.js?v=a674670e"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -54,7 +54,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.7.4" />
+  <meta name="docsearch:version" content="0.7.5" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -122,7 +122,7 @@
   
   
   
-    <p class="title logo__title">bfsccylinder 0.7.4 documentation</p>
+    <p class="title logo__title">bfsccylinder 0.7.5 documentation</p>
   
 </a></div>
     
@@ -1311,8 +1311,8 @@ L-sections. The reinforcement of [1] changes the first buckling torque by <span 
 <li><p>The torsional stiffness of 15.8 kNm/degree of [1] Tables 3 and 4 is a tenth of the slope of [1] Fig. 4, of the 153 and 159 kNm/degree measured ([1] Table 5) and of the 158 kNm/degree of [2] (p. 148): probably a misprint of 158 kNm/degree.</p></li>
 <li><p>The labels of the two curves of [1] Fig. 2 are possibly swapped with respect to [1] Table 2: the curve labelled “without reinforcing ring” has its first peak at about 198 kN, the one labelled “with reinforcing ring” at about 213 kN and 0.98 mm, whereas Table 2 gives 213 kN without and 217 kN with the ring. With the labels swapped, the shortening at first buckling of configuration A is 0.98 mm, and that of the model, 0.917 mm, is 6.4 % below it.</p></li>
 </ul>
-<p><strong>The panels implementation.</strong> The panels implementation of this case (<a class="reference external" href="https://github.com/saullocastro/panels">panels</a>, notebook <code class="docutils literal notranslate"><span class="pre">lanzi2003_torsion_cylinder</span></code>, with the same reinforcement <span class="math notranslate nohighlight">\([-45/0/45]\)</span>) agrees with the present one: with the lower end clamped, as here, it gives 252.8 kN under axial compression, against 252.4 kN, and 240.8 kN with the rotations of the lower end free; its first buckling torques, 17.65 and 17.77 kNm, are within 0.6 % of those here, and its pre-buckling
-stiffnesses, 270.8 kN/mm and 178.6 kNm/degree, within 1.7 %. The two implementations are 13 to 19 % above [1] under axial compression and 31 to 32 % above [1] in torsion.</p>
+<p><strong>The panels implementation.</strong> The panels implementation of this case (<a class="reference external" href="https://github.com/saullocastro/panels">panels</a>, notebook <code class="docutils literal notranslate"><span class="pre">lanzi2003_torsion_cylinder</span></code>, with the same reinforcement <span class="math notranslate nohighlight">\([-45/0/45]\)</span>) agrees with the present one: with the lower end clamped, as here, it gives 250.1 kN under axial compression, against 252.4 kN, and 238.2 kN with the rotations of the lower end free; its first buckling torques, 17.66 and 17.78 kNm, are within 0.6 % of those here, and its pre-buckling
+stiffnesses, 267.9 kN/mm and 178.5 kNm/degree, within 2.8 %. The two implementations are 12 to 19 % above [1] under axial compression and 31 to 32 % above [1] in torsion.</p>
 </section>
 <section id="References">
 <h2>References<a class="headerlink" href="#References" title="Link to this heading">#</a></h2>

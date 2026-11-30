@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Discrete and smeared stringers: integrally stiffened Technion shells (Weller and Singer 1977; Poorveis and Kabir 2006) &#8212; bfsccylinder 0.7.4 documentation</title>
+    <title>Discrete and smeared stringers: integrally stiffened Technion shells (Weller and Singer 1977; Poorveis and Kabir 2006) &#8212; bfsccylinder 0.7.5 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=020ce317"></script>
+    <script src="../_static/documentation_options.js?v=a674670e"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -54,7 +54,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.7.4" />
+  <meta name="docsearch:version" content="0.7.5" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -122,7 +122,7 @@
   
   
   
-    <p class="title logo__title">bfsccylinder 0.7.4 documentation</p>
+    <p class="title logo__title">bfsccylinder 0.7.5 documentation</p>
   
 </a></div>
     
@@ -1066,8 +1066,9 @@ h_s)/2\)</span>. With <span class="math notranslate nohighlight">\(h_s = \sqrt{1
 <section id="Smeared-stiffener-theory">
 <h2>Smeared-stiffener theory<a class="headerlink" href="#Smeared-stiffener-theory" title="Link to this heading">#</a></h2>
 <p>Equation (15) of [4] (simply supported SS3, membrane pre-buckling state, <code class="docutils literal notranslate"><span class="pre">smeared_stiffened_cylinder.buckling_ss</span></code>), minimized over <span class="math notranslate nohighlight">\(m = 1 \ldots 12\)</span> and <span class="math notranslate nohighlight">\(n = 1 \ldots 60\)</span>, with the stringer properties of Table 1 reproduces the SS3 loads of [1] within 0.1 %: the section and the material are read as Weller and Singer read them.</p>
-<p>The discrete model (below) represents each stringer by a plate strip normal to the skin, from the middle surface of the skin to the tip of the stringer, of thickness <span class="math notranslate nohighlight">\(t_s\)</span> and width <span class="math notranslate nohighlight">\(H_s = h_s + h/2\)</span>. As a smeared section this strip has <span class="math notranslate nohighlight">\(A = t_s H_s\)</span>, <span class="math notranslate nohighlight">\(\bar{z} = H_s/2\)</span>, <span class="math notranslate nohighlight">\(I_o = t_s H_s^3/3\)</span> about the middle surface of the skin (it overlaps the skin by <span class="math notranslate nohighlight">\(h/2\)</span>), and the twisting stiffness of a Kirchhoff plate strip, <span class="math notranslate nohighlight">\(4 D_{66} H_s = G H_s t_s^3/3\)</span>, which is 2
-to 3 times <span class="math notranslate nohighlight">\(G I_{t1}\)</span> of the rectangle for these squat stringers. The twisting stiffness enters the general-instability load strongly (the column “J = 0” shows how much), so the model is run twice: with the plate strip as it is (“plate J”) and with <span class="math notranslate nohighlight">\(D_{66}\)</span> of the strip scaled so that <span class="math notranslate nohighlight">\(4
+<p>The discrete model (below) represents each stringer by a plate strip normal to the skin, from the outer surface of the skin to the tip of the stringer, of thickness <span class="math notranslate nohighlight">\(t_s\)</span> and width <span class="math notranslate nohighlight">\(H_s = h_s\)</span>: the rectangle above. As a smeared section this strip has <span class="math notranslate nohighlight">\(A = t_s H_s\)</span>, <span class="math notranslate nohighlight">\(\bar{z} = (h + H_s)/2\)</span> and <span class="math notranslate nohighlight">\(I_o = t_s
+H_s^3/12 + A \bar{z}^2\)</span> about the middle surface of the skin, the section of [1] up to the rounding of <span class="math notranslate nohighlight">\(e_1\)</span> (equation (15) for the two agrees within 0.05 %), and the twisting stiffness of a Kirchhoff plate strip, <span class="math notranslate nohighlight">\(4 D_{66} H_s
+= G H_s t_s^3/3\)</span>, which is 1.9 to 2.9 times <span class="math notranslate nohighlight">\(G I_{t1}\)</span> of the rectangle for these squat stringers (last column of the table above). The twisting stiffness enters the general-instability load strongly (the column “J = 0” shows how much), so the model is run twice: with the plate strip as it is (“plate J”) and with <span class="math notranslate nohighlight">\(D_{66}\)</span> of the strip scaled so that <span class="math notranslate nohighlight">\(4
 D_{66} H_s = G I_{t1}\)</span> (“matched J”, the main model). The discreteness gap is the discrete model against equation (15) for the same strip.</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
@@ -1085,10 +1086,11 @@ D_{66} H_s = G I_{t1}\)</span> (“matched J”, the main model). The discretene
 
 <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">shells</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-    <span class="n">d</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">]</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="s1">'hs'</span><span class="p">]</span> <span class="o">+</span> <span class="n">d</span><span class="p">[</span><span class="s1">'h'</span><span class="p">]</span><span class="o">/</span><span class="mi">2</span>
+    <span class="n">d</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">]</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="s1">'hs'</span><span class="p">]</span>  <span class="c1"># the plate strip of the model, from the skin surface</span>
     <span class="n">d</span><span class="p">[</span><span class="s1">'Jplate'</span><span class="p">]</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">]</span><span class="o">*</span><span class="n">d</span><span class="p">[</span><span class="s1">'ts'</span><span class="p">]</span><span class="o">**</span><span class="mi">3</span><span class="o">/</span><span class="mi">3</span>
     <span class="n">Ws</span> <span class="o">=</span> <span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s1">'A'</span><span class="p">],</span> <span class="n">d</span><span class="p">[</span><span class="s1">'e'</span><span class="p">],</span> <span class="n">d</span><span class="p">[</span><span class="s1">'I'</span><span class="p">]</span> <span class="o">+</span> <span class="n">d</span><span class="p">[</span><span class="s1">'A'</span><span class="p">]</span><span class="o">*</span><span class="n">d</span><span class="p">[</span><span class="s1">'e'</span><span class="p">]</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
-    <span class="n">Ps</span> <span class="o">=</span> <span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s1">'ts'</span><span class="p">]</span><span class="o">*</span><span class="n">d</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">],</span> <span class="n">d</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">]</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="n">d</span><span class="p">[</span><span class="s1">'ts'</span><span class="p">]</span><span class="o">*</span><span class="n">d</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">]</span><span class="o">**</span><span class="mi">3</span><span class="o">/</span><span class="mi">3</span><span class="p">)</span>
+    <span class="n">Ps</span> <span class="o">=</span> <span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s1">'ts'</span><span class="p">]</span><span class="o">*</span><span class="n">d</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">],</span> <span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s1">'h'</span><span class="p">]</span> <span class="o">+</span> <span class="n">d</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">])</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span>
+          <span class="n">d</span><span class="p">[</span><span class="s1">'ts'</span><span class="p">]</span><span class="o">*</span><span class="n">d</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">]</span><span class="o">**</span><span class="mi">3</span><span class="o">/</span><span class="mi">12</span> <span class="o">+</span> <span class="n">d</span><span class="p">[</span><span class="s1">'ts'</span><span class="p">]</span><span class="o">*</span><span class="n">d</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">]</span><span class="o">*</span><span class="p">((</span><span class="n">d</span><span class="p">[</span><span class="s1">'h'</span><span class="p">]</span> <span class="o">+</span> <span class="n">d</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">])</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
     <span class="n">d</span><span class="p">[</span><span class="s1">'sm_W'</span><span class="p">]</span> <span class="o">=</span> <span class="n">smeared</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="o">*</span><span class="n">Ws</span><span class="p">,</span> <span class="n">d</span><span class="p">[</span><span class="s1">'J'</span><span class="p">])</span>
     <span class="n">d</span><span class="p">[</span><span class="s1">'sm_W_J0'</span><span class="p">]</span> <span class="o">=</span> <span class="n">smeared</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="o">*</span><span class="n">Ws</span><span class="p">,</span> <span class="mf">0.</span><span class="p">)</span>
     <span class="n">d</span><span class="p">[</span><span class="s1">'sm_P_J'</span><span class="p">]</span> <span class="o">=</span> <span class="n">smeared</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="o">*</span><span class="n">Ps</span><span class="p">,</span> <span class="n">d</span><span class="p">[</span><span class="s1">'J'</span><span class="p">])</span>
@@ -1126,41 +1128,41 @@ D_{66} H_s = G I_{t1}\)</span> (“matched J”, the main model). The discretene
 <td><p>5.534</p></td>
 <td><p>5.540 (1, 13), +0.11 %</p></td>
 <td><p>3.859, -30.3 %</p></td>
-<td><p>5.555 (1, 13), +0.4 %</p></td>
-<td><p>7.998 (1, 11), +44.5 %</p></td>
-<td><p>0.33</p></td>
+<td><p>5.540 (1, 13), +0.1 %</p></td>
+<td><p>7.771 (1, 11), +40.4 %</p></td>
+<td><p>0.36</p></td>
 </tr>
 <tr class="row-odd"><td><p>AS-27M2</p></td>
 <td><p>5.558</p></td>
 <td><p>5.557 (1, 13), -0.01 %</p></td>
 <td><p>3.965, -28.7 %</p></td>
-<td><p>5.574 (1, 13), +0.3 %</p></td>
-<td><p>8.037 (1, 11), +44.6 %</p></td>
-<td><p>0.33</p></td>
+<td><p>5.556 (1, 13), -0.0 %</p></td>
+<td><p>7.797 (1, 11), +40.3 %</p></td>
+<td><p>0.35</p></td>
 </tr>
 <tr class="row-even"><td><p>AS-27M3</p></td>
 <td><p>5.596</p></td>
 <td><p>5.589 (1, 13), -0.11 %</p></td>
 <td><p>3.959, -29.2 %</p></td>
-<td><p>5.607 (1, 13), +0.2 %</p></td>
-<td><p>8.068 (1, 11), +44.2 %</p></td>
-<td><p>0.33</p></td>
+<td><p>5.590 (1, 13), -0.1 %</p></td>
+<td><p>7.831 (1, 11), +39.9 %</p></td>
+<td><p>0.36</p></td>
 </tr>
 <tr class="row-odd"><td><p>AS-34</p></td>
 <td><p>4.553</p></td>
 <td><p>4.547 (1, 11), -0.14 %</p></td>
 <td><p>4.002, -12.1 %</p></td>
-<td><p>4.582 (1, 11), +0.6 %</p></td>
-<td><p>5.171 (1, 11), +13.6 %</p></td>
-<td><p>0.48</p></td>
+<td><p>4.545 (1, 11), -0.2 %</p></td>
+<td><p>5.030 (1, 11), +10.5 %</p></td>
+<td><p>0.53</p></td>
 </tr>
 <tr class="row-even"><td><p>AS-35</p></td>
 <td><p>4.496</p></td>
 <td><p>4.491 (1, 11), -0.11 %</p></td>
 <td><p>3.940, -12.4 %</p></td>
-<td><p>4.527 (1, 11), +0.7 %</p></td>
-<td><p>5.122 (1, 11), +13.9 %</p></td>
-<td><p>0.48</p></td>
+<td><p>4.491 (1, 11), -0.1 %</p></td>
+<td><p>4.984 (1, 11), +10.8 %</p></td>
+<td><p>0.53</p></td>
 </tr>
 </tbody>
 </table>
@@ -1170,8 +1172,8 @@ D_{66} H_s = G I_{t1}\)</span> (“matched J”, the main model). The discretene
 </section>
 <section id="Model-with-discrete-stringers">
 <h2>Model with discrete stringers<a class="headerlink" href="#Model-with-discrete-stringers" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">BladeCylinderSector</span></code>: a sector of one stringer pitch with cyclic symmetry (each harmonic <span class="math notranslate nohighlight">\(n\)</span> solved separately; the harmonic <span class="math notranslate nohighlight">\(n\)</span> contains the waves <span class="math notranslate nohighlight">\(n + j n_s\)</span> coupled by the stringers, and <span class="math notranslate nohighlight">\(n = n_s/2\)</span> the local buckling of the skin between the stringers with one half-wave per bay), the skin meshed with <code class="docutils literal notranslate"><span class="pre">BFSCCylinderSanders</span></code> and the stringer with <code class="docutils literal notranslate"><span class="pre">BFSCPlate2D</span></code>, tied along its root. Simply supported SS3 ends (<span class="math notranslate nohighlight">\(v = w = 0\)</span> on the skin and the stringer, <span class="math notranslate nohighlight">\(u\)</span>
-free) and the membrane pre-buckling state of a uniform axial strain (<code class="docutils literal notranslate"><span class="pre">buckling_membrane(model,</span> <span class="pre">'SS',</span> <span class="pre">n)</span></code>), as in the smeared theory. The lowest load over all harmonics <span class="math notranslate nohighlight">\(n = 1 \ldots n_s/2\)</span> is the critical one.</p>
+<p><code class="docutils literal notranslate"><span class="pre">BladeCylinderSector</span></code>: a sector of one stringer pitch with cyclic symmetry (each harmonic <span class="math notranslate nohighlight">\(n\)</span> solved separately; the harmonic <span class="math notranslate nohighlight">\(n\)</span> contains the waves <span class="math notranslate nohighlight">\(n + j n_s\)</span> coupled by the stringers, and <span class="math notranslate nohighlight">\(n = n_s/2\)</span> the local buckling of the skin between the stringers with one half-wave per bay), the skin meshed with <code class="docutils literal notranslate"><span class="pre">BFSCCylinderSanders</span></code> and the stringer with <code class="docutils literal notranslate"><span class="pre">BFSCPlate2D</span></code>, tied along its root on the skin surface through the rigid offset <span class="math notranslate nohighlight">\(h/2\)</span> of the normal of the skin.
+Simply supported SS3 ends (<span class="math notranslate nohighlight">\(v = w = 0\)</span> on the skin and the stringer, <span class="math notranslate nohighlight">\(u\)</span> free) and the membrane pre-buckling state of a uniform axial strain (<code class="docutils literal notranslate"><span class="pre">buckling_membrane(model,</span> <span class="pre">'SS',</span> <span class="pre">n)</span></code>), as in the smeared theory. The lowest load over all harmonics <span class="math notranslate nohighlight">\(n = 1 \ldots n_s/2\)</span> is the critical one.</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
 </pre></div>
@@ -1241,106 +1243,106 @@ free) and the membrane pre-buckling state of a uniform axial strain (<code class
 <tbody>
 <tr class="row-even"><td><p>AS-27M1</p></td>
 <td><p>(17, 8, 3)</p></td>
-<td><p>1904</p></td>
-<td><p>4.1524</p></td>
+<td><p>1921</p></td>
+<td><p>4.0216</p></td>
 <td><p>(9, 28)</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p>AS-27M1</p></td>
 <td><p>(25, 12, 4)</p></td>
-<td><p>4050</p></td>
-<td><p>4.1376</p></td>
+<td><p>4075</p></td>
+<td><p>4.0072</p></td>
 <td><p>(9, 28)</p></td>
 <td><p>-0.36 %</p></td>
 </tr>
 <tr class="row-even"><td><p>AS-27M1</p></td>
 <td><p>(37, 16, 5)</p></td>
-<td><p>7844</p></td>
-<td><p>4.1342</p></td>
+<td><p>7881</p></td>
+<td><p>4.0040</p></td>
 <td><p>(9, 28)</p></td>
 <td><p>-0.08 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>AS-27M2</p></td>
 <td><p>(17, 8, 3)</p></td>
-<td><p>1904</p></td>
-<td><p>4.5601</p></td>
+<td><p>1921</p></td>
+<td><p>4.4131</p></td>
 <td><p>(9, 28)</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p>AS-27M2</p></td>
 <td><p>(25, 12, 4)</p></td>
-<td><p>4050</p></td>
-<td><p>4.5439</p></td>
+<td><p>4075</p></td>
+<td><p>4.3975</p></td>
 <td><p>(9, 28)</p></td>
 <td><p>-0.35 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>AS-27M2</p></td>
 <td><p>(37, 16, 5)</p></td>
-<td><p>7844</p></td>
-<td><p>4.5403</p></td>
+<td><p>7881</p></td>
+<td><p>4.3940</p></td>
 <td><p>(9, 28)</p></td>
 <td><p>-0.08 %</p></td>
 </tr>
 <tr class="row-even"><td><p>AS-27M3</p></td>
 <td><p>(17, 8, 3)</p></td>
-<td><p>1904</p></td>
-<td><p>4.4723</p></td>
+<td><p>1921</p></td>
+<td><p>4.3290</p></td>
 <td><p>(9, 28)</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p>AS-27M3</p></td>
 <td><p>(25, 12, 4)</p></td>
-<td><p>4050</p></td>
-<td><p>4.4564</p></td>
+<td><p>4075</p></td>
+<td><p>4.3136</p></td>
 <td><p>(9, 28)</p></td>
 <td><p>-0.36 %</p></td>
 </tr>
 <tr class="row-even"><td><p>AS-27M3</p></td>
 <td><p>(37, 16, 5)</p></td>
-<td><p>7844</p></td>
-<td><p>4.4528</p></td>
+<td><p>7881</p></td>
+<td><p>4.3101</p></td>
 <td><p>(9, 28)</p></td>
 <td><p>-0.08 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>AS-34</p></td>
 <td><p>(17, 8, 3)</p></td>
-<td><p>1904</p></td>
-<td><p>4.5452</p></td>
+<td><p>1921</p></td>
+<td><p>4.5093</p></td>
 <td><p>(1, 11)</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p>AS-34</p></td>
 <td><p>(25, 12, 4)</p></td>
-<td><p>4050</p></td>
-<td><p>4.5318</p></td>
+<td><p>4075</p></td>
+<td><p>4.4965</p></td>
 <td><p>(1, 11)</p></td>
-<td><p>-0.30 %</p></td>
+<td><p>-0.28 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>AS-34</p></td>
 <td><p>(37, 16, 5)</p></td>
-<td><p>7844</p></td>
-<td><p>4.5258</p></td>
+<td><p>7881</p></td>
+<td><p>4.4909</p></td>
 <td><p>(1, 11)</p></td>
-<td><p>-0.13 %</p></td>
+<td><p>-0.12 %</p></td>
 </tr>
 <tr class="row-even"><td><p>AS-35</p></td>
 <td><p>(17, 8, 3)</p></td>
-<td><p>1904</p></td>
-<td><p>4.4897</p></td>
+<td><p>1921</p></td>
+<td><p>4.4548</p></td>
 <td><p>(1, 11)</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p>AS-35</p></td>
 <td><p>(25, 12, 4)</p></td>
-<td><p>4050</p></td>
-<td><p>4.4763</p></td>
+<td><p>4075</p></td>
+<td><p>4.4421</p></td>
 <td><p>(1, 11)</p></td>
-<td><p>-0.30 %</p></td>
+<td><p>-0.29 %</p></td>
 </tr>
 <tr class="row-even"><td><p>AS-35</p></td>
 <td><p>(37, 16, 5)</p></td>
-<td><p>7844</p></td>
-<td><p>4.4703</p></td>
+<td><p>7881</p></td>
+<td><p>4.4364</p></td>
 <td><p>(1, 11)</p></td>
 <td><p>-0.13 %</p></td>
 </tr>
@@ -1354,7 +1356,7 @@ free) and the membrane pre-buckling state of a uniform axial strain (<code class
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-832 s
+820 s
 </pre></div></div>
 </div>
 </section>
@@ -1406,103 +1408,103 @@ R)\)</span> in kg/mm (multiply by 9.807 for N/mm); “gap” is the discrete mod
 <tbody>
 <tr class="row-even"><td><p>AS-27M1</p></td>
 <td><p>matched</p></td>
-<td><p>4.134 (9, 28)</p></td>
-<td><p>5.555 (1, 13)</p></td>
-<td><p><strong>-25.6 %</strong></p></td>
+<td><p>4.004 (9, 28)</p></td>
+<td><p>5.540 (1, 13)</p></td>
+<td><p><strong>-27.7 %</strong></p></td>
 <td><p>5.534</p></td>
-<td><p>-25.3 %</p></td>
+<td><p>-27.6 %</p></td>
 <td><p>4.754</p></td>
-<td><p>-13.0 %</p></td>
+<td><p>-15.8 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>AS-27M1</p></td>
 <td><p>plate</p></td>
-<td><p>4.172 (9, 28)</p></td>
-<td><p>7.998 (1, 11)</p></td>
-<td><p><strong>-47.8 %</strong></p></td>
+<td><p>4.039 (9, 28)</p></td>
+<td><p>7.771 (1, 11)</p></td>
+<td><p><strong>-48.0 %</strong></p></td>
 <td><p>5.534</p></td>
-<td><p>-24.6 %</p></td>
+<td><p>-27.0 %</p></td>
 <td><p>4.754</p></td>
-<td><p>-12.2 %</p></td>
+<td><p>-15.0 %</p></td>
 </tr>
 <tr class="row-even"><td><p>AS-27M2</p></td>
 <td><p>matched</p></td>
-<td><p>4.540 (9, 28)</p></td>
-<td><p>5.574 (1, 13)</p></td>
-<td><p><strong>-18.5 %</strong></p></td>
+<td><p>4.394 (9, 28)</p></td>
+<td><p>5.556 (1, 13)</p></td>
+<td><p><strong>-20.9 %</strong></p></td>
 <td><p>5.558</p></td>
-<td><p>-18.3 %</p></td>
+<td><p>-20.9 %</p></td>
 <td><p>4.356</p></td>
-<td><p>+4.2 %</p></td>
+<td><p>+0.9 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>AS-27M2</p></td>
 <td><p>plate</p></td>
-<td><p>4.589 (9, 28)</p></td>
-<td><p>8.037 (1, 11)</p></td>
-<td><p><strong>-42.9 %</strong></p></td>
+<td><p>4.439 (9, 28)</p></td>
+<td><p>7.797 (1, 11)</p></td>
+<td><p><strong>-43.1 %</strong></p></td>
 <td><p>5.558</p></td>
-<td><p>-17.4 %</p></td>
+<td><p>-20.1 %</p></td>
 <td><p>4.356</p></td>
-<td><p>+5.3 %</p></td>
+<td><p>+1.9 %</p></td>
 </tr>
 <tr class="row-even"><td><p>AS-27M3</p></td>
 <td><p>matched</p></td>
-<td><p>4.453 (9, 28)</p></td>
-<td><p>5.607 (1, 13)</p></td>
-<td><p><strong>-20.6 %</strong></p></td>
+<td><p>4.310 (9, 28)</p></td>
+<td><p>5.590 (1, 13)</p></td>
+<td><p><strong>-22.9 %</strong></p></td>
 <td><p>5.596</p></td>
-<td><p>-20.4 %</p></td>
+<td><p>-23.0 %</p></td>
 <td><p>5.173</p></td>
-<td><p>-13.9 %</p></td>
+<td><p>-16.7 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>AS-27M3</p></td>
 <td><p>plate</p></td>
-<td><p>4.498 (9, 28)</p></td>
-<td><p>8.068 (1, 11)</p></td>
-<td><p><strong>-44.2 %</strong></p></td>
+<td><p>4.352 (9, 28)</p></td>
+<td><p>7.831 (1, 11)</p></td>
+<td><p><strong>-44.4 %</strong></p></td>
 <td><p>5.596</p></td>
-<td><p>-19.6 %</p></td>
+<td><p>-22.2 %</p></td>
 <td><p>5.173</p></td>
-<td><p>-13.1 %</p></td>
+<td><p>-15.9 %</p></td>
 </tr>
 <tr class="row-even"><td><p>AS-34</p></td>
 <td><p>matched</p></td>
-<td><p>4.526 (1, 11)</p></td>
-<td><p>4.582 (1, 11)</p></td>
+<td><p>4.491 (1, 11)</p></td>
+<td><p>4.545 (1, 11)</p></td>
 <td><p><strong>-1.2 %</strong></p></td>
 <td><p>4.553</p></td>
-<td><p>-0.6 %</p></td>
+<td><p>-1.4 %</p></td>
 <td><p>3.717</p></td>
-<td><p>+21.8 %</p></td>
+<td><p>+20.8 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>AS-34</p></td>
 <td><p>plate</p></td>
-<td><p>5.062 (1, 11)</p></td>
-<td><p>5.171 (1, 11)</p></td>
-<td><p><strong>-2.1 %</strong></p></td>
+<td><p>4.935 (1, 11)</p></td>
+<td><p>5.030 (1, 11)</p></td>
+<td><p><strong>-1.9 %</strong></p></td>
 <td><p>4.553</p></td>
-<td><p>+11.2 %</p></td>
+<td><p>+8.4 %</p></td>
 <td><p>3.717</p></td>
-<td><p>+36.2 %</p></td>
+<td><p>+32.8 %</p></td>
 </tr>
 <tr class="row-even"><td><p>AS-35</p></td>
 <td><p>matched</p></td>
-<td><p>4.470 (1, 11)</p></td>
-<td><p>4.527 (1, 11)</p></td>
+<td><p>4.436 (1, 11)</p></td>
+<td><p>4.491 (1, 11)</p></td>
 <td><p><strong>-1.2 %</strong></p></td>
 <td><p>4.496</p></td>
-<td><p>-0.6 %</p></td>
+<td><p>-1.3 %</p></td>
 <td><p>3.780</p></td>
-<td><p>+18.3 %</p></td>
+<td><p>+17.4 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>AS-35</p></td>
 <td><p>plate</p></td>
-<td><p>5.010 (1, 11)</p></td>
-<td><p>5.122 (1, 11)</p></td>
-<td><p><strong>-2.2 %</strong></p></td>
+<td><p>4.886 (1, 11)</p></td>
+<td><p>4.984 (1, 11)</p></td>
+<td><p><strong>-2.0 %</strong></p></td>
 <td><p>4.496</p></td>
-<td><p>+11.4 %</p></td>
+<td><p>+8.7 %</p></td>
 <td><p>3.780</p></td>
-<td><p>+32.6 %</p></td>
+<td><p>+29.3 %</p></td>
 </tr>
 </tbody>
 </table>
@@ -1514,7 +1516,7 @@ R)\)</span> in kg/mm (multiply by 9.807 for N/mm); “gap” is the discrete mod
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-1214 s
+1156 s
 </pre></div></div>
 </div>
 <p><strong>Critical load of each harmonic.</strong> The AS-27 shells buckle locally, in the harmonic <span class="math notranslate nohighlight">\(n = n_s/2 = 28\)</span> (one half-wave of the skin per bay); AS-34 and AS-35 in a general mode with one axial half-wave.</p>
@@ -1595,14 +1597,15 @@ R)\)</span> in kg/mm (multiply by 9.807 for N/mm); “gap” is the discrete mod
          <span class="n">J</span><span class="o">=</span><span class="n">eta</span><span class="o">*</span><span class="n">b</span><span class="o">*</span><span class="n">E</span><span class="o">*</span><span class="n">D_E</span><span class="o">*</span><span class="n">h</span><span class="o">**</span><span class="mi">3</span><span class="o">/</span><span class="n">G</span><span class="p">)</span>
 <span class="n">d</span><span class="p">[</span><span class="s1">'hs'</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">12</span><span class="o">*</span><span class="n">d</span><span class="p">[</span><span class="s1">'I'</span><span class="p">]</span><span class="o">/</span><span class="n">d</span><span class="p">[</span><span class="s1">'A'</span><span class="p">])</span>
 <span class="n">d</span><span class="p">[</span><span class="s1">'ts'</span><span class="p">]</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="s1">'A'</span><span class="p">]</span><span class="o">/</span><span class="n">d</span><span class="p">[</span><span class="s1">'hs'</span><span class="p">]</span>
-<span class="n">d</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">]</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="s1">'hs'</span><span class="p">]</span> <span class="o">+</span> <span class="n">h</span><span class="o">/</span><span class="mi">2</span>
+<span class="n">d</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">]</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="s1">'hs'</span><span class="p">]</span>
 <span class="n">d</span><span class="p">[</span><span class="s1">'Jplate'</span><span class="p">]</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">]</span><span class="o">*</span><span class="n">d</span><span class="p">[</span><span class="s1">'ts'</span><span class="p">]</span><span class="o">**</span><span class="mi">3</span><span class="o">/</span><span class="mi">3</span>
 <span class="nb">print</span><span class="p">(</span><span class="s1">'case D: theta = </span><span class="si">%.3f</span><span class="s1">, t_s = </span><span class="si">%.3f</span><span class="s1"> mm, h_s = </span><span class="si">%.3f</span><span class="s1"> mm, (h + h_s)/2 = </span><span class="si">%.4f</span><span class="s1"> mm (e_1 = </span><span class="si">%.4f</span><span class="s1"> mm), '</span>
       <span class="s1">'J of the rectangle </span><span class="si">%.4f</span><span class="s1"> mm^4 (I_t1 = </span><span class="si">%.4f</span><span class="s1">)'</span>
       <span class="o">%</span> <span class="p">(</span><span class="n">k4</span><span class="o">*</span><span class="n">b</span><span class="o">/</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">R</span><span class="o">*</span><span class="n">h</span><span class="p">)),</span> <span class="n">d</span><span class="p">[</span><span class="s1">'ts'</span><span class="p">],</span> <span class="n">d</span><span class="p">[</span><span class="s1">'hs'</span><span class="p">],</span> <span class="p">(</span><span class="n">h</span> <span class="o">+</span> <span class="n">d</span><span class="p">[</span><span class="s1">'hs'</span><span class="p">])</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="n">d</span><span class="p">[</span><span class="s1">'e'</span><span class="p">],</span>
          <span class="n">rect_J</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s1">'ts'</span><span class="p">],</span> <span class="n">d</span><span class="p">[</span><span class="s1">'hs'</span><span class="p">]),</span> <span class="n">d</span><span class="p">[</span><span class="s1">'J'</span><span class="p">]))</span>
 <span class="n">d</span><span class="p">[</span><span class="s1">'sm_W'</span><span class="p">]</span> <span class="o">=</span> <span class="n">smeared</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">d</span><span class="p">[</span><span class="s1">'A'</span><span class="p">],</span> <span class="n">d</span><span class="p">[</span><span class="s1">'e'</span><span class="p">],</span> <span class="n">d</span><span class="p">[</span><span class="s1">'I'</span><span class="p">]</span> <span class="o">+</span> <span class="n">d</span><span class="p">[</span><span class="s1">'A'</span><span class="p">]</span><span class="o">*</span><span class="n">d</span><span class="p">[</span><span class="s1">'e'</span><span class="p">]</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">d</span><span class="p">[</span><span class="s1">'J'</span><span class="p">])</span>
-<span class="n">Ps</span> <span class="o">=</span> <span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s1">'ts'</span><span class="p">]</span><span class="o">*</span><span class="n">d</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">],</span> <span class="n">d</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">]</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="n">d</span><span class="p">[</span><span class="s1">'ts'</span><span class="p">]</span><span class="o">*</span><span class="n">d</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">]</span><span class="o">**</span><span class="mi">3</span><span class="o">/</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">Ps</span> <span class="o">=</span> <span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s1">'ts'</span><span class="p">]</span><span class="o">*</span><span class="n">d</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">],</span> <span class="p">(</span><span class="n">h</span> <span class="o">+</span> <span class="n">d</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">])</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span>
+      <span class="n">d</span><span class="p">[</span><span class="s1">'ts'</span><span class="p">]</span><span class="o">*</span><span class="n">d</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">]</span><span class="o">**</span><span class="mi">3</span><span class="o">/</span><span class="mi">12</span> <span class="o">+</span> <span class="n">d</span><span class="p">[</span><span class="s1">'ts'</span><span class="p">]</span><span class="o">*</span><span class="n">d</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">]</span><span class="o">*</span><span class="p">((</span><span class="n">h</span> <span class="o">+</span> <span class="n">d</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">])</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
 <span class="n">d</span><span class="p">[</span><span class="s1">'sm_P_J'</span><span class="p">]</span> <span class="o">=</span> <span class="n">smeared</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="o">*</span><span class="n">Ps</span><span class="p">,</span> <span class="n">d</span><span class="p">[</span><span class="s1">'J'</span><span class="p">])</span>
 <span class="n">d</span><span class="p">[</span><span class="s1">'sm_P_Jp'</span><span class="p">]</span> <span class="o">=</span> <span class="n">smeared</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="o">*</span><span class="n">Ps</span><span class="p">,</span> <span class="n">d</span><span class="p">[</span><span class="s1">'Jplate'</span><span class="p">])</span>
 <span class="n">shells</span><span class="p">[</span><span class="s1">'D'</span><span class="p">]</span> <span class="o">=</span> <span class="n">d</span>
@@ -1640,19 +1643,19 @@ case D: theta = 0.465, t_s = 0.896 mm, h_s = 1.485 mm, (h + h_s)/2 = 0.8694 mm (
 <tbody>
 <tr class="row-even"><td><p>(25, 12, 4)</p></td>
 <td><p>matched</p></td>
-<td><p>4.995 (1, 11)</p></td>
+<td><p>4.964 (1, 11)</p></td>
 </tr>
 <tr class="row-odd"><td><p>(25, 12, 4)</p></td>
 <td><p>plate</p></td>
-<td><p>5.390 (1, 11)</p></td>
+<td><p>5.285 (1, 11)</p></td>
 </tr>
 <tr class="row-even"><td><p>(37, 16, 5)</p></td>
 <td><p>matched</p></td>
-<td><p>4.988 (1, 11)</p></td>
+<td><p>4.958 (1, 11)</p></td>
 </tr>
 <tr class="row-odd"><td><p>(37, 16, 5)</p></td>
 <td><p>plate</p></td>
-<td><p>5.384 (1, 11)</p></td>
+<td><p>5.279 (1, 11)</p></td>
 </tr>
 </tbody>
 </table>
@@ -1664,7 +1667,7 @@ case D: theta = 0.465, t_s = 0.896 mm, h_s = 1.485 mm, (h + h_s)/2 = 0.8694 mm (
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-377 s
+387 s
 </pre></div></div>
 </div>
 <div class="nbinput docutils container">
@@ -1714,12 +1717,12 @@ case D: theta = 0.465, t_s = 0.896 mm, h_s = 1.485 mm, (h + h_s)/2 = 0.8694 mm (
 <td><p>4.25</p></td>
 <td><p>-30.4 %</p></td>
 <td><p>5.557</p></td>
-<td><p>5.574 (-18.5 %)</p></td>
-<td><p>4.540</p></td>
-<td><p>+4.2 %</p></td>
-<td><p>+6.8 %</p></td>
-<td><p>-25.7 %</p></td>
-<td><p>4.589</p></td>
+<td><p>5.556 (-20.9 %)</p></td>
+<td><p>4.394</p></td>
+<td><p>+0.9 %</p></td>
+<td><p>+3.4 %</p></td>
+<td><p>-28.1 %</p></td>
+<td><p>4.439</p></td>
 </tr>
 <tr class="row-odd"><td><p>D</p></td>
 <td><p>5.334</p></td>
@@ -1727,12 +1730,12 @@ case D: theta = 0.465, t_s = 0.896 mm, h_s = 1.485 mm, (h + h_s)/2 = 0.8694 mm (
 <td><p>5.45</p></td>
 <td><p>+1.5 %</p></td>
 <td><p>5.018</p></td>
-<td><p>5.052 (-1.3 %)</p></td>
-<td><p>4.988</p></td>
-<td><p>-6.5 %</p></td>
-<td><p>-8.5 %</p></td>
+<td><p>5.020 (-1.2 %)</p></td>
+<td><p>4.958</p></td>
 <td><p>-7.1 %</p></td>
-<td><p>5.384</p></td>
+<td><p>-9.0 %</p></td>
+<td><p>-7.7 %</p></td>
+<td><p>5.279</p></td>
 </tr>
 </tbody>
 </table>
@@ -1847,7 +1850,7 @@ deformation. The torsion constant is <span class="math notranslate nohighlight">
           <span class="n">J</span><span class="o">=</span><span class="n">eta</span><span class="o">*</span><span class="n">b</span><span class="o">*</span><span class="n">E</span><span class="o">*</span><span class="n">D_E</span><span class="o">*</span><span class="n">h</span><span class="o">**</span><span class="mi">3</span><span class="o">/</span><span class="n">G</span><span class="p">)</span>
 <span class="n">dc</span><span class="p">[</span><span class="s1">'hs'</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">12</span><span class="o">*</span><span class="n">dc</span><span class="p">[</span><span class="s1">'I'</span><span class="p">]</span><span class="o">/</span><span class="n">dc</span><span class="p">[</span><span class="s1">'A'</span><span class="p">])</span>
 <span class="n">dc</span><span class="p">[</span><span class="s1">'ts'</span><span class="p">]</span> <span class="o">=</span> <span class="n">dc</span><span class="p">[</span><span class="s1">'A'</span><span class="p">]</span><span class="o">/</span><span class="n">dc</span><span class="p">[</span><span class="s1">'hs'</span><span class="p">]</span>
-<span class="n">dc</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">]</span> <span class="o">=</span> <span class="n">dc</span><span class="p">[</span><span class="s1">'hs'</span><span class="p">]</span> <span class="o">+</span> <span class="n">h</span><span class="o">/</span><span class="mi">2</span>
+<span class="n">dc</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">]</span> <span class="o">=</span> <span class="n">dc</span><span class="p">[</span><span class="s1">'hs'</span><span class="p">]</span>
 <span class="n">dc</span><span class="p">[</span><span class="s1">'Jplate'</span><span class="p">]</span> <span class="o">=</span> <span class="n">dc</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">]</span><span class="o">*</span><span class="n">dc</span><span class="p">[</span><span class="s1">'ts'</span><span class="p">]</span><span class="o">**</span><span class="mi">3</span><span class="o">/</span><span class="mi">3</span>
 <span class="n">shells</span><span class="p">[</span><span class="s1">'C'</span><span class="p">]</span> <span class="o">=</span> <span class="n">dc</span>
 
@@ -1876,7 +1879,8 @@ deformation. The torsion constant is <span class="math notranslate nohighlight">
 
 
 <span class="n">Wsec</span> <span class="o">=</span> <span class="p">(</span><span class="n">dc</span><span class="p">[</span><span class="s1">'A'</span><span class="p">],</span> <span class="n">dc</span><span class="p">[</span><span class="s1">'e'</span><span class="p">],</span> <span class="n">dc</span><span class="p">[</span><span class="s1">'I'</span><span class="p">]</span> <span class="o">+</span> <span class="n">dc</span><span class="p">[</span><span class="s1">'A'</span><span class="p">]</span><span class="o">*</span><span class="n">dc</span><span class="p">[</span><span class="s1">'e'</span><span class="p">]</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
-<span class="n">Psec</span> <span class="o">=</span> <span class="p">(</span><span class="n">dc</span><span class="p">[</span><span class="s1">'ts'</span><span class="p">]</span><span class="o">*</span><span class="n">dc</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">],</span> <span class="n">dc</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">]</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="n">dc</span><span class="p">[</span><span class="s1">'ts'</span><span class="p">]</span><span class="o">*</span><span class="n">dc</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">]</span><span class="o">**</span><span class="mi">3</span><span class="o">/</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">Psec</span> <span class="o">=</span> <span class="p">(</span><span class="n">dc</span><span class="p">[</span><span class="s1">'ts'</span><span class="p">]</span><span class="o">*</span><span class="n">dc</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">],</span> <span class="p">(</span><span class="n">h</span> <span class="o">+</span> <span class="n">dc</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">])</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span>
+        <span class="n">dc</span><span class="p">[</span><span class="s1">'ts'</span><span class="p">]</span><span class="o">*</span><span class="n">dc</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">]</span><span class="o">**</span><span class="mi">3</span><span class="o">/</span><span class="mi">12</span> <span class="o">+</span> <span class="n">dc</span><span class="p">[</span><span class="s1">'ts'</span><span class="p">]</span><span class="o">*</span><span class="n">dc</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">]</span><span class="o">*</span><span class="p">((</span><span class="n">h</span> <span class="o">+</span> <span class="n">dc</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">])</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
 <span class="n">smC</span> <span class="o">=</span> <span class="p">{}</span>
 <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="k">for</span> <span class="n">run</span><span class="p">,</span> <span class="n">load</span><span class="p">,</span> <span class="n">kappa</span><span class="p">,</span> <span class="n">P</span> <span class="ow">in</span> <span class="n">LOADS</span><span class="p">:</span>
@@ -1908,7 +1912,7 @@ deformation. The torsion constant is <span class="math notranslate nohighlight">
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-case C: b = 8.996 mm, theta = 0.476, t_s = 0.848 mm, h_s = 1.759 mm, (h + h_s)/2 = 1.0041 mm (e_1 = 1.0035 mm), J of the rectangle 0.2498 mm^4 (I_t1 = 0.2482), J_plate = 0.3830 mm^4; P = 8 kN: 1.0587 kg/mm
+case C: b = 8.996 mm, theta = 0.476, t_s = 0.848 mm, h_s = 1.759 mm, (h + h_s)/2 = 1.0041 mm (e_1 = 1.0035 mm), J of the rectangle 0.2498 mm^4 (I_t1 = 0.2482), J_plate = 0.3577 mm^4; P = 8 kN: 1.0587 kg/mm
 </pre></div></div>
 </div>
 <div class="nboutput docutils container">
@@ -1936,8 +1940,8 @@ case C: b = 8.996 mm, theta = 0.476, t_s = 0.848 mm, h_s = 1.759 mm, (h + h_s)/2
 <td><p>lateral</p></td>
 <td><p>13.38 (1, 11)</p></td>
 <td><p>11.75</p></td>
-<td><p>13.42 (1, 11)</p></td>
-<td><p>14.31</p></td>
+<td><p>13.38 (1, 11)</p></td>
+<td><p>14.10</p></td>
 <td><p>13.3</p></td>
 <td><p>+0.6 %</p></td>
 <td><p>13.55</p></td>
@@ -1948,8 +1952,8 @@ case C: b = 8.996 mm, theta = 0.476, t_s = 0.848 mm, h_s = 1.759 mm, (h + h_s)/2
 <td><p>hydrostatic</p></td>
 <td><p>13.18 (1, 11)</p></td>
 <td><p>11.57</p></td>
-<td><p>13.23 (1, 11)</p></td>
-<td><p>14.10</p></td>
+<td><p>13.19 (1, 11)</p></td>
+<td><p>13.90</p></td>
 <td><p>13.3</p></td>
 <td><p>-0.9 %</p></td>
 <td><p>13.55</p></td>
@@ -1960,8 +1964,8 @@ case C: b = 8.996 mm, theta = 0.476, t_s = 0.848 mm, h_s = 1.759 mm, (h + h_s)/2
 <td><p>lateral</p></td>
 <td><p>12.08 (1, 11)</p></td>
 <td><p>10.45</p></td>
-<td><p>12.12 (1, 11)</p></td>
-<td><p>13.01</p></td>
+<td><p>12.08 (1, 11)</p></td>
+<td><p>12.80</p></td>
 <td><p>12.0</p></td>
 <td><p>+0.7 %</p></td>
 <td><p>12.3</p></td>
@@ -1972,8 +1976,8 @@ case C: b = 8.996 mm, theta = 0.476, t_s = 0.848 mm, h_s = 1.759 mm, (h + h_s)/2
 <td><p>hydrostatic</p></td>
 <td><p>11.90 (1, 11)</p></td>
 <td><p>10.30</p></td>
-<td><p>11.95 (1, 11)</p></td>
-<td><p>12.82</p></td>
+<td><p>11.91 (1, 11)</p></td>
+<td><p>12.62</p></td>
 <td><p>12.0</p></td>
 <td><p>-0.8 %</p></td>
 <td><p>12.3</p></td>
@@ -1984,8 +1988,8 @@ case C: b = 8.996 mm, theta = 0.476, t_s = 0.848 mm, h_s = 1.759 mm, (h + h_s)/2
 <td><p>lateral</p></td>
 <td><p>10.78 (1, 11)</p></td>
 <td><p>9.15</p></td>
-<td><p>10.83 (1, 11)</p></td>
-<td><p>11.71</p></td>
+<td><p>10.78 (1, 11)</p></td>
+<td><p>11.50</p></td>
 <td><p>10.7</p></td>
 <td><p>+0.8 %</p></td>
 <td><p>11.1</p></td>
@@ -1996,8 +2000,8 @@ case C: b = 8.996 mm, theta = 0.476, t_s = 0.848 mm, h_s = 1.759 mm, (h + h_s)/2
 <td><p>hydrostatic</p></td>
 <td><p>10.62 (1, 11)</p></td>
 <td><p>9.02</p></td>
-<td><p>10.67 (1, 11)</p></td>
-<td><p>11.54</p></td>
+<td><p>10.63 (1, 11)</p></td>
+<td><p>11.34</p></td>
 <td><p>10.7</p></td>
 <td><p>-0.7 %</p></td>
 <td><p>11.1</p></td>
@@ -2013,7 +2017,7 @@ case C: b = 8.996 mm, theta = 0.476, t_s = 0.848 mm, h_s = 1.759 mm, (h + h_s)/2
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-run 4, axial compression, Eq. (15): section of [2] 34.04 kN (1, 9) (SS3 of [5] 33.14 kN, +2.7 %; test 32 kN), strip matched J 34.30 kN, plate J 36.13 kN
+run 4, axial compression, Eq. (15): section of [2] 34.04 kN (1, 9) (SS3 of [5] 33.14 kN, +2.7 %; test 32 kN), strip matched J 34.05 kN, plate J 35.53 kN
 </pre></div></div>
 </div>
 <p>The section of [2] is again a rectangle (first line: <span class="math notranslate nohighlight">\(e_1\)</span> and <span class="math notranslate nohighlight">\(I_{t1}\)</span> checked). Equation (15) with the section of [2] is the linear smeared counterpart of the SS3 predictions of [5]; the strip columns are the references of the discrete model.</p>
@@ -2110,194 +2114,194 @@ run 4, axial compression, Eq. (15): section of [2] 34.04 kN (1, 9) (SS3 of [5] 3
 <tr class="row-even"><td><p>1</p></td>
 <td><p>lateral</p></td>
 <td><p>(17, 8, 3)</p></td>
-<td><p>1904</p></td>
-<td><p>13.557</p></td>
+<td><p>1921</p></td>
+<td><p>13.511</p></td>
 <td><p>(1, 11)</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p>1</p></td>
 <td><p>lateral</p></td>
 <td><p>(25, 12, 4)</p></td>
-<td><p>4050</p></td>
-<td><p>13.503</p></td>
+<td><p>4075</p></td>
+<td><p>13.459</p></td>
 <td><p>(1, 11)</p></td>
-<td><p>-0.40 %</p></td>
+<td><p>-0.39 %</p></td>
 </tr>
 <tr class="row-even"><td><p>1</p></td>
 <td><p>lateral</p></td>
 <td><p>(37, 16, 5)</p></td>
-<td><p>7844</p></td>
-<td><p>13.479</p></td>
+<td><p>7881</p></td>
+<td><p>13.436</p></td>
 <td><p>(1, 11)</p></td>
-<td><p>-0.18 %</p></td>
+<td><p>-0.17 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>1</p></td>
 <td><p>lateral</p></td>
 <td><p>(49, 16, 5)</p></td>
-<td><p>10388</p></td>
-<td><p>13.471</p></td>
+<td><p>10437</p></td>
+<td><p>13.428</p></td>
 <td><p>(1, 11)</p></td>
 <td><p>-0.06 %</p></td>
 </tr>
 <tr class="row-even"><td><p>1</p></td>
 <td><p>hydrostatic</p></td>
 <td><p>(17, 8, 3)</p></td>
-<td><p>1904</p></td>
-<td><p>13.356</p></td>
+<td><p>1921</p></td>
+<td><p>13.311</p></td>
 <td><p>(1, 11)</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p>1</p></td>
 <td><p>hydrostatic</p></td>
 <td><p>(25, 12, 4)</p></td>
-<td><p>4050</p></td>
-<td><p>13.304</p></td>
+<td><p>4075</p></td>
+<td><p>13.260</p></td>
 <td><p>(1, 11)</p></td>
-<td><p>-0.40 %</p></td>
+<td><p>-0.39 %</p></td>
 </tr>
 <tr class="row-even"><td><p>1</p></td>
 <td><p>hydrostatic</p></td>
 <td><p>(37, 16, 5)</p></td>
-<td><p>7844</p></td>
-<td><p>13.280</p></td>
+<td><p>7881</p></td>
+<td><p>13.237</p></td>
 <td><p>(1, 11)</p></td>
-<td><p>-0.18 %</p></td>
+<td><p>-0.17 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>1</p></td>
 <td><p>hydrostatic</p></td>
 <td><p>(49, 16, 5)</p></td>
-<td><p>10388</p></td>
-<td><p>13.272</p></td>
+<td><p>10437</p></td>
+<td><p>13.229</p></td>
 <td><p>(1, 11)</p></td>
 <td><p>-0.06 %</p></td>
 </tr>
 <tr class="row-even"><td><p>2</p></td>
 <td><p>lateral</p></td>
 <td><p>(17, 8, 3)</p></td>
-<td><p>1904</p></td>
-<td><p>12.235</p></td>
+<td><p>1921</p></td>
+<td><p>12.190</p></td>
 <td><p>(1, 11)</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p>2</p></td>
 <td><p>lateral</p></td>
 <td><p>(25, 12, 4)</p></td>
-<td><p>4050</p></td>
-<td><p>12.182</p></td>
+<td><p>4075</p></td>
+<td><p>12.138</p></td>
 <td><p>(1, 11)</p></td>
-<td><p>-0.44 %</p></td>
+<td><p>-0.43 %</p></td>
 </tr>
 <tr class="row-even"><td><p>2</p></td>
 <td><p>lateral</p></td>
 <td><p>(37, 16, 5)</p></td>
-<td><p>7844</p></td>
-<td><p>12.158</p></td>
+<td><p>7881</p></td>
+<td><p>12.114</p></td>
 <td><p>(1, 11)</p></td>
-<td><p>-0.20 %</p></td>
+<td><p>-0.19 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>2</p></td>
 <td><p>lateral</p></td>
 <td><p>(49, 16, 5)</p></td>
-<td><p>10388</p></td>
-<td><p>12.150</p></td>
+<td><p>10437</p></td>
+<td><p>12.106</p></td>
 <td><p>(1, 11)</p></td>
 <td><p>-0.07 %</p></td>
 </tr>
 <tr class="row-even"><td><p>2</p></td>
 <td><p>hydrostatic</p></td>
 <td><p>(17, 8, 3)</p></td>
-<td><p>1904</p></td>
-<td><p>12.054</p></td>
+<td><p>1921</p></td>
+<td><p>12.010</p></td>
 <td><p>(1, 11)</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p>2</p></td>
 <td><p>hydrostatic</p></td>
 <td><p>(25, 12, 4)</p></td>
-<td><p>4050</p></td>
-<td><p>12.001</p></td>
+<td><p>4075</p></td>
+<td><p>11.958</p></td>
 <td><p>(1, 11)</p></td>
-<td><p>-0.44 %</p></td>
+<td><p>-0.43 %</p></td>
 </tr>
 <tr class="row-even"><td><p>2</p></td>
 <td><p>hydrostatic</p></td>
 <td><p>(37, 16, 5)</p></td>
-<td><p>7844</p></td>
-<td><p>11.978</p></td>
+<td><p>7881</p></td>
+<td><p>11.935</p></td>
 <td><p>(1, 11)</p></td>
-<td><p>-0.20 %</p></td>
+<td><p>-0.19 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>2</p></td>
 <td><p>hydrostatic</p></td>
 <td><p>(49, 16, 5)</p></td>
-<td><p>10388</p></td>
-<td><p>11.970</p></td>
+<td><p>10437</p></td>
+<td><p>11.927</p></td>
 <td><p>(1, 11)</p></td>
 <td><p>-0.07 %</p></td>
 </tr>
 <tr class="row-even"><td><p>3</p></td>
 <td><p>lateral</p></td>
 <td><p>(17, 8, 3)</p></td>
-<td><p>1904</p></td>
-<td><p>10.914</p></td>
+<td><p>1921</p></td>
+<td><p>10.868</p></td>
 <td><p>(1, 11)</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p>3</p></td>
 <td><p>lateral</p></td>
 <td><p>(25, 12, 4)</p></td>
-<td><p>4050</p></td>
-<td><p>10.860</p></td>
+<td><p>4075</p></td>
+<td><p>10.816</p></td>
 <td><p>(1, 11)</p></td>
-<td><p>-0.49 %</p></td>
+<td><p>-0.48 %</p></td>
 </tr>
 <tr class="row-even"><td><p>3</p></td>
 <td><p>lateral</p></td>
 <td><p>(37, 16, 5)</p></td>
-<td><p>7844</p></td>
-<td><p>10.836</p></td>
+<td><p>7881</p></td>
+<td><p>10.793</p></td>
 <td><p>(1, 11)</p></td>
-<td><p>-0.22 %</p></td>
+<td><p>-0.21 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>3</p></td>
 <td><p>lateral</p></td>
 <td><p>(49, 16, 5)</p></td>
-<td><p>10388</p></td>
-<td><p>10.828</p></td>
+<td><p>10437</p></td>
+<td><p>10.785</p></td>
 <td><p>(1, 11)</p></td>
-<td><p>-0.08 %</p></td>
+<td><p>-0.07 %</p></td>
 </tr>
 <tr class="row-even"><td><p>3</p></td>
 <td><p>hydrostatic</p></td>
 <td><p>(17, 8, 3)</p></td>
-<td><p>1904</p></td>
-<td><p>10.752</p></td>
+<td><p>1921</p></td>
+<td><p>10.708</p></td>
 <td><p>(1, 11)</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p>3</p></td>
 <td><p>hydrostatic</p></td>
 <td><p>(25, 12, 4)</p></td>
-<td><p>4050</p></td>
-<td><p>10.699</p></td>
+<td><p>4075</p></td>
+<td><p>10.656</p></td>
 <td><p>(1, 11)</p></td>
-<td><p>-0.49 %</p></td>
+<td><p>-0.48 %</p></td>
 </tr>
 <tr class="row-even"><td><p>3</p></td>
 <td><p>hydrostatic</p></td>
 <td><p>(37, 16, 5)</p></td>
-<td><p>7844</p></td>
-<td><p>10.676</p></td>
+<td><p>7881</p></td>
+<td><p>10.633</p></td>
 <td><p>(1, 11)</p></td>
-<td><p>-0.22 %</p></td>
+<td><p>-0.21 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>3</p></td>
 <td><p>hydrostatic</p></td>
 <td><p>(49, 16, 5)</p></td>
-<td><p>10388</p></td>
-<td><p>10.668</p></td>
+<td><p>10437</p></td>
+<td><p>10.625</p></td>
 <td><p>(1, 11)</p></td>
-<td><p>-0.08 %</p></td>
+<td><p>-0.07 %</p></td>
 </tr>
 </tbody>
 </table>
@@ -2309,7 +2313,7 @@ run 4, axial compression, Eq. (15): section of [2] 34.04 kN (1, 9) (SS3 of [5] 3
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-3516 s
+1577 s
 </pre></div></div>
 </div>
 <p><strong>Results</strong> (finest mesh; plate <span class="math notranslate nohighlight">\(J\)</span> as well; run 4, axial compression, with <code class="docutils literal notranslate"><span class="pre">scan</span></code> of the axial cases). “Gap”: discrete model against equation (15) for the same strip and twisting stiffness. Pressures in kPa.</p>
@@ -2366,7 +2370,7 @@ run 4, axial compression, Eq. (15): section of [2] 34.04 kN (1, 9) (SS3 of [5] 3
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-2662 s
+771 s
 </pre></div></div>
 </div>
 <div class="nboutput docutils container">
@@ -2397,77 +2401,77 @@ run 4, axial compression, Eq. (15): section of [2] 34.04 kN (1, 9) (SS3 of [5] 3
 <td><p>0.0</p></td>
 <td><p>lateral</p></td>
 <td><p>matched</p></td>
-<td><p>13.47 (1, 11)</p></td>
-<td><p>13.42</p></td>
+<td><p>13.43 (1, 11)</p></td>
+<td><p>13.38</p></td>
 <td><p><strong>+0.4 %</strong></p></td>
 <td><p>13.55</p></td>
-<td><p>-0.6 %</p></td>
+<td><p>-0.9 %</p></td>
 <td><p>13.3</p></td>
-<td><p>+1.3 %</p></td>
+<td><p>+1.0 %</p></td>
 <td><p>13.16</p></td>
-<td><p>+2.4 %</p></td>
+<td><p>+2.0 %</p></td>
 <td><p>14.80</p></td>
-<td><p>-9.0 %</p></td>
+<td><p>-9.3 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>1</p></td>
 <td><p>0.0</p></td>
 <td><p>lateral</p></td>
 <td><p>plate</p></td>
-<td><p>14.33 (1, 11)</p></td>
-<td><p>14.31</p></td>
-<td><p><strong>+0.1 %</strong></p></td>
-<td><p>13.55</p></td>
-<td><p>+5.7 %</p></td>
-<td><p>13.3</p></td>
-<td><p>+7.7 %</p></td>
-<td><p>13.16</p></td>
-<td><p>+8.9 %</p></td>
-<td><p>14.80</p></td>
-<td><p>-3.2 %</p></td>
-</tr>
-<tr class="row-even"><td><p>1</p></td>
-<td><p>0.0</p></td>
-<td><p>hydrostatic</p></td>
-<td><p>matched</p></td>
-<td><p>13.27 (1, 11)</p></td>
-<td><p>13.23</p></td>
-<td><p><strong>+0.3 %</strong></p></td>
-<td><p>13.55</p></td>
-<td><p>-2.1 %</p></td>
-<td><p>13.3</p></td>
-<td><p>-0.2 %</p></td>
-<td><p>13.16</p></td>
-<td><p>+0.8 %</p></td>
-<td><p>14.80</p></td>
-<td><p>-10.3 %</p></td>
-</tr>
-<tr class="row-odd"><td><p>1</p></td>
-<td><p>0.0</p></td>
-<td><p>hydrostatic</p></td>
-<td><p>plate</p></td>
-<td><p>14.12 (1, 11)</p></td>
+<td><p>14.13 (1, 11)</p></td>
 <td><p>14.10</p></td>
-<td><p><strong>+0.1 %</strong></p></td>
+<td><p><strong>+0.2 %</strong></p></td>
 <td><p>13.55</p></td>
 <td><p>+4.2 %</p></td>
 <td><p>13.3</p></td>
-<td><p>+6.1 %</p></td>
+<td><p>+6.2 %</p></td>
 <td><p>13.16</p></td>
 <td><p>+7.3 %</p></td>
 <td><p>14.80</p></td>
 <td><p>-4.6 %</p></td>
 </tr>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>0.0</p></td>
+<td><p>hydrostatic</p></td>
+<td><p>matched</p></td>
+<td><p>13.23 (1, 11)</p></td>
+<td><p>13.19</p></td>
+<td><p><strong>+0.3 %</strong></p></td>
+<td><p>13.55</p></td>
+<td><p>-2.4 %</p></td>
+<td><p>13.3</p></td>
+<td><p>-0.5 %</p></td>
+<td><p>13.16</p></td>
+<td><p>+0.5 %</p></td>
+<td><p>14.80</p></td>
+<td><p>-10.6 %</p></td>
+</tr>
+<tr class="row-odd"><td><p>1</p></td>
+<td><p>0.0</p></td>
+<td><p>hydrostatic</p></td>
+<td><p>plate</p></td>
+<td><p>13.92 (1, 11)</p></td>
+<td><p>13.90</p></td>
+<td><p><strong>+0.2 %</strong></p></td>
+<td><p>13.55</p></td>
+<td><p>+2.7 %</p></td>
+<td><p>13.3</p></td>
+<td><p>+4.6 %</p></td>
+<td><p>13.16</p></td>
+<td><p>+5.7 %</p></td>
+<td><p>14.80</p></td>
+<td><p>-6.0 %</p></td>
+</tr>
 <tr class="row-even"><td><p>2</p></td>
 <td><p>4.0</p></td>
 <td><p>lateral</p></td>
 <td><p>matched</p></td>
-<td><p>12.15 (1, 11)</p></td>
-<td><p>12.12</p></td>
+<td><p>12.11 (1, 11)</p></td>
+<td><p>12.08</p></td>
 <td><p><strong>+0.2 %</strong></p></td>
 <td><p>12.3</p></td>
-<td><p>-1.2 %</p></td>
+<td><p>-1.6 %</p></td>
 <td><p>12.0</p></td>
-<td><p>+1.2 %</p></td>
+<td><p>+0.9 %</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -2489,69 +2493,69 @@ run 4, axial compression, Eq. (15): section of [2] 34.04 kN (1, 9) (SS3 of [5] 3
 <td><p>4.0</p></td>
 <td><p>lateral</p></td>
 <td><p>plate</p></td>
-<td><p>13.01 (1, 11)</p></td>
-<td><p>13.01</p></td>
+<td><p>12.80 (1, 11)</p></td>
+<td><p>12.80</p></td>
+<td><p><strong>+0.0 %</strong></p></td>
+<td><p>12.3</p></td>
+<td><p>+4.1 %</p></td>
+<td><p>12.0</p></td>
+<td><p>+6.7 %</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>2</p></td>
+<td><p>4.0</p></td>
+<td><p>hydrostatic</p></td>
+<td><p>matched</p></td>
+<td><p>11.93 (1, 11)</p></td>
+<td><p>11.91</p></td>
+<td><p><strong>+0.2 %</strong></p></td>
+<td><p>12.3</p></td>
+<td><p>-3.0 %</p></td>
+<td><p>12.0</p></td>
+<td><p>-0.6 %</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>4.0</p></td>
+<td><p>hydrostatic</p></td>
+<td><p>plate</p></td>
+<td><p>12.61 (1, 11)</p></td>
+<td><p>12.62</p></td>
 <td><p><strong>-0.0 %</strong></p></td>
 <td><p>12.3</p></td>
-<td><p>+5.7 %</p></td>
+<td><p>+2.6 %</p></td>
 <td><p>12.0</p></td>
-<td><p>+8.4 %</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-</tr>
-<tr class="row-even"><td><p>2</p></td>
-<td><p>4.0</p></td>
-<td><p>hydrostatic</p></td>
-<td><p>matched</p></td>
-<td><p>11.97 (1, 11)</p></td>
-<td><p>11.95</p></td>
-<td><p><strong>+0.2 %</strong></p></td>
-<td><p>12.3</p></td>
-<td><p>-2.7 %</p></td>
-<td><p>12.0</p></td>
-<td><p>-0.3 %</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-</tr>
-<tr class="row-odd"><td><p>2</p></td>
-<td><p>4.0</p></td>
-<td><p>hydrostatic</p></td>
-<td><p>plate</p></td>
-<td><p>12.81 (1, 11)</p></td>
-<td><p>12.82</p></td>
-<td><p><strong>-0.1 %</strong></p></td>
-<td><p>12.3</p></td>
-<td><p>+4.2 %</p></td>
-<td><p>12.0</p></td>
-<td><p>+6.8 %</p></td>
+<td><p>+5.1 %</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -2573,65 +2577,65 @@ run 4, axial compression, Eq. (15): section of [2] 34.04 kN (1, 9) (SS3 of [5] 3
 <td><p>8.0</p></td>
 <td><p>lateral</p></td>
 <td><p>matched</p></td>
-<td><p>10.83 (1, 11)</p></td>
-<td><p>10.83</p></td>
+<td><p>10.78 (1, 11)</p></td>
+<td><p>10.78</p></td>
 <td><p><strong>+0.0 %</strong></p></td>
 <td><p>11.1</p></td>
-<td><p>-2.5 %</p></td>
+<td><p>-2.8 %</p></td>
 <td><p>10.7</p></td>
-<td><p>+1.2 %</p></td>
+<td><p>+0.8 %</p></td>
 <td><p>10.95</p></td>
-<td><p>-1.1 %</p></td>
+<td><p>-1.5 %</p></td>
 <td><p>12.70</p></td>
-<td><p>-14.7 %</p></td>
+<td><p>-15.1 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>3</p></td>
 <td><p>8.0</p></td>
 <td><p>lateral</p></td>
 <td><p>plate</p></td>
-<td><p>11.69 (1, 11)</p></td>
-<td><p>11.71</p></td>
+<td><p>11.48 (1, 11)</p></td>
+<td><p>11.50</p></td>
 <td><p><strong>-0.2 %</strong></p></td>
 <td><p>11.1</p></td>
-<td><p>+5.3 %</p></td>
+<td><p>+3.4 %</p></td>
 <td><p>10.7</p></td>
-<td><p>+9.2 %</p></td>
+<td><p>+7.3 %</p></td>
 <td><p>10.95</p></td>
-<td><p>+6.7 %</p></td>
+<td><p>+4.9 %</p></td>
 <td><p>12.70</p></td>
-<td><p>-8.0 %</p></td>
+<td><p>-9.6 %</p></td>
 </tr>
 <tr class="row-even"><td><p>3</p></td>
 <td><p>8.0</p></td>
 <td><p>hydrostatic</p></td>
 <td><p>matched</p></td>
-<td><p>10.67 (1, 11)</p></td>
-<td><p>10.67</p></td>
+<td><p>10.63 (1, 11)</p></td>
+<td><p>10.63</p></td>
 <td><p><strong>-0.0 %</strong></p></td>
 <td><p>11.1</p></td>
-<td><p>-3.9 %</p></td>
+<td><p>-4.3 %</p></td>
 <td><p>10.7</p></td>
-<td><p>-0.3 %</p></td>
+<td><p>-0.7 %</p></td>
 <td><p>10.95</p></td>
-<td><p>-2.6 %</p></td>
+<td><p>-3.0 %</p></td>
 <td><p>12.70</p></td>
-<td><p>-16.0 %</p></td>
+<td><p>-16.3 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>3</p></td>
 <td><p>8.0</p></td>
 <td><p>hydrostatic</p></td>
 <td><p>plate</p></td>
-<td><p>11.51 (1, 11)</p></td>
-<td><p>11.54</p></td>
-<td><p><strong>-0.3 %</strong></p></td>
+<td><p>11.31 (1, 11)</p></td>
+<td><p>11.34</p></td>
+<td><p><strong>-0.2 %</strong></p></td>
 <td><p>11.1</p></td>
-<td><p>+3.7 %</p></td>
+<td><p>+1.9 %</p></td>
 <td><p>10.7</p></td>
-<td><p>+7.6 %</p></td>
+<td><p>+5.7 %</p></td>
 <td><p>10.95</p></td>
-<td><p>+5.1 %</p></td>
+<td><p>+3.3 %</p></td>
 <td><p>12.70</p></td>
-<td><p>-9.3 %</p></td>
+<td><p>-10.9 %</p></td>
 </tr>
 </tbody>
 </table>
@@ -2656,22 +2660,22 @@ run 4, axial compression, Eq. (15): section of [2] 34.04 kN (1, 9) (SS3 of [5] 3
 </thead>
 <tbody>
 <tr class="row-even"><td><p>matched</p></td>
-<td><p>33.84 (1, 9)</p></td>
-<td><p>34.30</p></td>
+<td><p>33.60 (1, 9)</p></td>
+<td><p>34.05</p></td>
 <td><p><strong>-1.3 %</strong></p></td>
 <td><p>32.0</p></td>
-<td><p>+5.8 %</p></td>
+<td><p>+5.0 %</p></td>
 <td><p>33.14</p></td>
-<td><p>+2.1 %</p></td>
+<td><p>+1.4 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>plate</p></td>
-<td><p>35.56 (1, 9)</p></td>
-<td><p>36.13</p></td>
-<td><p><strong>-1.6 %</strong></p></td>
+<td><p>35.00 (1, 9)</p></td>
+<td><p>35.53</p></td>
+<td><p><strong>-1.5 %</strong></p></td>
 <td><p>32.0</p></td>
-<td><p>+11.1 %</p></td>
+<td><p>+9.4 %</p></td>
 <td><p>33.14</p></td>
-<td><p>+7.3 %</p></td>
+<td><p>+5.6 %</p></td>
 </tr>
 </tbody>
 </table>
@@ -2881,7 +2885,7 @@ critical harmonic <span class="math notranslate nohighlight">\(n_d\)</span> of t
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-2670 s
+2563 s
 skew part ||KF - KF^H||/||KF||: sector 4.6e-01; harmonic n = 11, K_G,q + K_F: 5.2e-17
 </pre></div></div>
 </div>
@@ -2909,39 +2913,39 @@ skew part ||KF - KF^H||/||KF||: sector 4.6e-01; harmonic n = 11, K_G,q + K_F: 5.
 <tr class="row-even"><td><p>1</p></td>
 <td><p>0.0</p></td>
 <td><p>lateral</p></td>
-<td><p>13.47</p></td>
-<td><p>13.36 (1, 11)</p></td>
+<td><p>13.43</p></td>
+<td><p>13.32 (1, 11)</p></td>
 <td><p><strong>-0.79 %</strong></p></td>
 <td><p>13.55</p></td>
-<td><p>-1.4 %</p></td>
+<td><p>-1.7 %</p></td>
 <td><p>13.3</p></td>
-<td><p>+0.5 %</p></td>
+<td><p>+0.2 %</p></td>
 <td><p>14.80</p></td>
-<td><p>-9.7 %</p></td>
+<td><p>-10.0 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>1</p></td>
 <td><p>0.0</p></td>
 <td><p>hydrostatic</p></td>
-<td><p>13.27</p></td>
-<td><p>13.17 (1, 11)</p></td>
+<td><p>13.23</p></td>
+<td><p>13.13 (1, 11)</p></td>
 <td><p><strong>-0.78 %</strong></p></td>
 <td><p>13.55</p></td>
-<td><p>-2.8 %</p></td>
+<td><p>-3.1 %</p></td>
 <td><p>13.3</p></td>
-<td><p>-1.0 %</p></td>
+<td><p>-1.3 %</p></td>
 <td><p>14.80</p></td>
-<td><p>-11.0 %</p></td>
+<td><p>-11.3 %</p></td>
 </tr>
 <tr class="row-even"><td><p>2</p></td>
 <td><p>4.0</p></td>
 <td><p>lateral</p></td>
-<td><p>12.15</p></td>
-<td><p>12.05 (1, 11)</p></td>
+<td><p>12.11</p></td>
+<td><p>12.01 (1, 11)</p></td>
 <td><p><strong>-0.79 %</strong></p></td>
 <td><p>12.3</p></td>
-<td><p>-2.0 %</p></td>
+<td><p>-2.4 %</p></td>
 <td><p>12.0</p></td>
-<td><p>+0.4 %</p></td>
+<td><p>+0.1 %</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -2954,13 +2958,13 @@ skew part ||KF - KF^H||/||KF||: sector 4.6e-01; harmonic n = 11, K_G,q + K_F: 5.
 <tr class="row-odd"><td><p>2</p></td>
 <td><p>4.0</p></td>
 <td><p>hydrostatic</p></td>
-<td><p>11.97</p></td>
-<td><p>11.88 (1, 11)</p></td>
+<td><p>11.93</p></td>
+<td><p>11.83 (1, 11)</p></td>
 <td><p><strong>-0.78 %</strong></p></td>
 <td><p>12.3</p></td>
-<td><p>-3.4 %</p></td>
+<td><p>-3.8 %</p></td>
 <td><p>12.0</p></td>
-<td><p>-1.0 %</p></td>
+<td><p>-1.4 %</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -2973,28 +2977,28 @@ skew part ||KF - KF^H||/||KF||: sector 4.6e-01; harmonic n = 11, K_G,q + K_F: 5.
 <tr class="row-even"><td><p>3</p></td>
 <td><p>8.0</p></td>
 <td><p>lateral</p></td>
-<td><p>10.83</p></td>
-<td><p>10.74 (1, 11)</p></td>
+<td><p>10.78</p></td>
+<td><p>10.70 (1, 11)</p></td>
 <td><p><strong>-0.79 %</strong></p></td>
 <td><p>11.1</p></td>
-<td><p>-3.2 %</p></td>
+<td><p>-3.6 %</p></td>
 <td><p>10.7</p></td>
-<td><p>+0.4 %</p></td>
+<td><p>-0.0 %</p></td>
 <td><p>12.70</p></td>
-<td><p>-15.4 %</p></td>
+<td><p>-15.8 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>3</p></td>
 <td><p>8.0</p></td>
 <td><p>hydrostatic</p></td>
-<td><p>10.67</p></td>
-<td><p>10.58 (1, 11)</p></td>
+<td><p>10.63</p></td>
+<td><p>10.54 (1, 11)</p></td>
 <td><p><strong>-0.78 %</strong></p></td>
 <td><p>11.1</p></td>
-<td><p>-4.6 %</p></td>
+<td><p>-5.0 %</p></td>
 <td><p>10.7</p></td>
-<td><p>-1.1 %</p></td>
+<td><p>-1.5 %</p></td>
 <td><p>12.70</p></td>
-<td><p>-16.7 %</p></td>
+<td><p>-17.0 %</p></td>
 </tr>
 </tbody>
 </table>
@@ -3018,16 +3022,16 @@ skew part ||KF - KF^H||/||KF||: sector 4.6e-01; harmonic n = 11, K_G,q + K_F: 5.
 <tbody>
 <tr class="row-even"><td><p>lateral</p></td>
 <td><p>(37, 16, 5)</p></td>
-<td><p>13.372</p></td>
+<td><p>13.329</p></td>
 <td><p>(49, 16, 5)</p></td>
-<td><p>13.364</p></td>
+<td><p>13.321</p></td>
 <td><p>-0.06 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>hydrostatic</p></td>
 <td><p>(37, 16, 5)</p></td>
-<td><p>13.176</p></td>
+<td><p>13.133</p></td>
 <td><p>(49, 16, 5)</p></td>
-<td><p>13.168</p></td>
+<td><p>13.125</p></td>
 <td><p>-0.06 %</p></td>
 </tr>
 </tbody>
@@ -3111,7 +3115,7 @@ skew part ||KF - KF^H||/||KF||: sector 4.6e-01; harmonic n = 11, K_G,q + K_F: 5.
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-993 s
+350 s
 </pre></div></div>
 </div>
 <div class="nboutput docutils container">
@@ -3132,83 +3136,83 @@ skew part ||KF - KF^H||/||KF||: sector 4.6e-01; harmonic n = 11, K_G,q + K_F: 5.
 <tbody>
 <tr class="row-even"><td><p>0.0</p></td>
 <td><p>lateral</p></td>
-<td><p>13.47 (1, 11)</p></td>
-<td><p>13.42</p></td>
+<td><p>13.43 (1, 11)</p></td>
+<td><p>13.38</p></td>
 <td><p>+0.4 %</p></td>
 <td><p>0.000</p></td>
 <td><p>1.000</p></td>
 </tr>
 <tr class="row-odd"><td><p>4.0</p></td>
 <td><p>lateral</p></td>
-<td><p>12.15 (1, 11)</p></td>
-<td><p>12.12</p></td>
+<td><p>12.11 (1, 11)</p></td>
+<td><p>12.08</p></td>
 <td><p>+0.2 %</p></td>
-<td><p>0.118</p></td>
+<td><p>0.119</p></td>
 <td><p>0.902</p></td>
 </tr>
 <tr class="row-even"><td><p>8.0</p></td>
 <td><p>lateral</p></td>
-<td><p>10.83 (1, 11)</p></td>
-<td><p>10.83</p></td>
+<td><p>10.78 (1, 11)</p></td>
+<td><p>10.78</p></td>
 <td><p>+0.0 %</p></td>
-<td><p>0.236</p></td>
-<td><p>0.804</p></td>
+<td><p>0.238</p></td>
+<td><p>0.803</p></td>
 </tr>
 <tr class="row-odd"><td><p>16.0</p></td>
 <td><p>lateral</p></td>
-<td><p>7.85 (1, 10)</p></td>
-<td><p>7.88</p></td>
+<td><p>7.78 (1, 10)</p></td>
+<td><p>7.81</p></td>
 <td><p>-0.4 %</p></td>
-<td><p>0.473</p></td>
-<td><p>0.582</p></td>
+<td><p>0.476</p></td>
+<td><p>0.579</p></td>
 </tr>
 <tr class="row-even"><td><p>24.0</p></td>
 <td><p>lateral</p></td>
-<td><p>4.64 (1, 10)</p></td>
-<td><p>4.74</p></td>
+<td><p>4.57 (1, 10)</p></td>
+<td><p>4.67</p></td>
 <td><p>-2.2 %</p></td>
-<td><p>0.709</p></td>
-<td><p>0.344</p></td>
+<td><p>0.714</p></td>
+<td><p>0.340</p></td>
 </tr>
 <tr class="row-odd"><td><p>0.0</p></td>
 <td><p>hydrostatic</p></td>
-<td><p>13.27 (1, 11)</p></td>
-<td><p>13.23</p></td>
+<td><p>13.23 (1, 11)</p></td>
+<td><p>13.19</p></td>
 <td><p>+0.3 %</p></td>
 <td><p>0.000</p></td>
 <td><p>1.000</p></td>
 </tr>
 <tr class="row-even"><td><p>4.0</p></td>
 <td><p>hydrostatic</p></td>
-<td><p>11.97 (1, 11)</p></td>
-<td><p>11.95</p></td>
+<td><p>11.93 (1, 11)</p></td>
+<td><p>11.91</p></td>
 <td><p>+0.2 %</p></td>
-<td><p>0.118</p></td>
+<td><p>0.119</p></td>
 <td><p>0.902</p></td>
 </tr>
 <tr class="row-odd"><td><p>8.0</p></td>
 <td><p>hydrostatic</p></td>
-<td><p>10.67 (1, 11)</p></td>
-<td><p>10.67</p></td>
+<td><p>10.63 (1, 11)</p></td>
+<td><p>10.63</p></td>
 <td><p>-0.0 %</p></td>
-<td><p>0.236</p></td>
-<td><p>0.804</p></td>
+<td><p>0.238</p></td>
+<td><p>0.803</p></td>
 </tr>
 <tr class="row-even"><td><p>16.0</p></td>
 <td><p>hydrostatic</p></td>
-<td><p>7.71 (1, 10)</p></td>
-<td><p>7.74</p></td>
+<td><p>7.64 (1, 10)</p></td>
+<td><p>7.67</p></td>
 <td><p>-0.5 %</p></td>
-<td><p>0.473</p></td>
-<td><p>0.581</p></td>
+<td><p>0.476</p></td>
+<td><p>0.577</p></td>
 </tr>
 <tr class="row-odd"><td><p>24.0</p></td>
 <td><p>hydrostatic</p></td>
-<td><p>4.55 (1, 10)</p></td>
-<td><p>4.66</p></td>
+<td><p>4.49 (1, 10)</p></td>
+<td><p>4.59</p></td>
 <td><p>-2.2 %</p></td>
-<td><p>0.709</p></td>
-<td><p>0.343</p></td>
+<td><p>0.714</p></td>
+<td><p>0.339</p></td>
 </tr>
 </tbody>
 </table>
@@ -3296,7 +3300,7 @@ equation (15), the secant method on the discrete model (bisection when a step le
 <span class="n">de</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">h</span><span class="o">=</span><span class="n">hE</span><span class="p">,</span> <span class="n">R</span><span class="o">=</span><span class="n">RE</span><span class="p">,</span> <span class="n">L</span><span class="o">=</span><span class="n">LE</span><span class="p">,</span> <span class="n">ns</span><span class="o">=</span><span class="n">nsE</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="n">bE</span><span class="p">,</span> <span class="n">A</span><span class="o">=</span><span class="n">AbE</span><span class="o">*</span><span class="n">bE</span><span class="o">*</span><span class="n">hE</span><span class="p">,</span> <span class="n">I</span><span class="o">=</span><span class="n">IbE</span><span class="o">*</span><span class="n">bE</span><span class="o">*</span><span class="n">hE</span><span class="o">**</span><span class="mi">3</span><span class="p">,</span> <span class="n">e</span><span class="o">=-</span><span class="n">ehE</span><span class="o">*</span><span class="n">hE</span><span class="p">,</span> <span class="n">J</span><span class="o">=</span><span class="n">rect_J</span><span class="p">(</span><span class="n">c1</span><span class="p">,</span> <span class="n">d1</span><span class="p">))</span>
 <span class="n">de</span><span class="p">[</span><span class="s1">'hs'</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">12</span><span class="o">*</span><span class="n">de</span><span class="p">[</span><span class="s1">'I'</span><span class="p">]</span><span class="o">/</span><span class="n">de</span><span class="p">[</span><span class="s1">'A'</span><span class="p">])</span>
 <span class="n">de</span><span class="p">[</span><span class="s1">'ts'</span><span class="p">]</span> <span class="o">=</span> <span class="n">de</span><span class="p">[</span><span class="s1">'A'</span><span class="p">]</span><span class="o">/</span><span class="n">de</span><span class="p">[</span><span class="s1">'hs'</span><span class="p">]</span>
-<span class="n">de</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">]</span> <span class="o">=</span> <span class="n">de</span><span class="p">[</span><span class="s1">'hs'</span><span class="p">]</span> <span class="o">+</span> <span class="n">hE</span><span class="o">/</span><span class="mi">2</span>
+<span class="n">de</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">]</span> <span class="o">=</span> <span class="n">de</span><span class="p">[</span><span class="s1">'hs'</span><span class="p">]</span>
 <span class="n">de</span><span class="p">[</span><span class="s1">'Jplate'</span><span class="p">]</span> <span class="o">=</span> <span class="n">de</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">]</span><span class="o">*</span><span class="n">de</span><span class="p">[</span><span class="s1">'ts'</span><span class="p">]</span><span class="o">**</span><span class="mi">3</span><span class="o">/</span><span class="mi">3</span>
 <span class="n">shells</span><span class="p">[</span><span class="s1">'DUD-10'</span><span class="p">]</span> <span class="o">=</span> <span class="n">de</span>
 <span class="n">deR</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">de</span><span class="p">,</span> <span class="n">R</span><span class="o">=</span><span class="n">RhE</span><span class="o">*</span><span class="n">hE</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="mi">2</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">*</span><span class="n">RhE</span><span class="o">*</span><span class="n">hE</span><span class="o">/</span><span class="n">nsE</span><span class="p">)</span>  <span class="c1"># sensitivity: R = (R/h) h</span>
@@ -3313,7 +3317,8 @@ equation (15), the secant method on the discrete model (bisection when a step le
       <span class="o">%</span> <span class="p">(</span><span class="n">rect_J</span><span class="p">(</span><span class="n">dc</span><span class="p">[</span><span class="s1">'ts'</span><span class="p">],</span> <span class="n">dc</span><span class="p">[</span><span class="s1">'hs'</span><span class="p">]),</span> <span class="n">dc</span><span class="p">[</span><span class="s1">'J'</span><span class="p">],</span> <span class="n">pct</span><span class="p">(</span><span class="n">rect_J</span><span class="p">(</span><span class="n">dc</span><span class="p">[</span><span class="s1">'ts'</span><span class="p">],</span> <span class="n">dc</span><span class="p">[</span><span class="s1">'hs'</span><span class="p">]),</span> <span class="n">dc</span><span class="p">[</span><span class="s1">'J'</span><span class="p">])))</span>
 
 <span class="n">WsE</span> <span class="o">=</span> <span class="p">(</span><span class="n">de</span><span class="p">[</span><span class="s1">'A'</span><span class="p">],</span> <span class="n">de</span><span class="p">[</span><span class="s1">'e'</span><span class="p">],</span> <span class="n">de</span><span class="p">[</span><span class="s1">'I'</span><span class="p">]</span> <span class="o">+</span> <span class="n">de</span><span class="p">[</span><span class="s1">'A'</span><span class="p">]</span><span class="o">*</span><span class="n">de</span><span class="p">[</span><span class="s1">'e'</span><span class="p">]</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
-<span class="n">PsE</span> <span class="o">=</span> <span class="p">(</span><span class="n">de</span><span class="p">[</span><span class="s1">'ts'</span><span class="p">]</span><span class="o">*</span><span class="n">de</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">],</span> <span class="n">de</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">]</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="n">de</span><span class="p">[</span><span class="s1">'ts'</span><span class="p">]</span><span class="o">*</span><span class="n">de</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">]</span><span class="o">**</span><span class="mi">3</span><span class="o">/</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">PsE</span> <span class="o">=</span> <span class="p">(</span><span class="n">de</span><span class="p">[</span><span class="s1">'ts'</span><span class="p">]</span><span class="o">*</span><span class="n">de</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">],</span> <span class="p">(</span><span class="n">hE</span> <span class="o">+</span> <span class="n">de</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">])</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span>
+       <span class="n">de</span><span class="p">[</span><span class="s1">'ts'</span><span class="p">]</span><span class="o">*</span><span class="n">de</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">]</span><span class="o">**</span><span class="mi">3</span><span class="o">/</span><span class="mi">12</span> <span class="o">+</span> <span class="n">de</span><span class="p">[</span><span class="s1">'ts'</span><span class="p">]</span><span class="o">*</span><span class="n">de</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">]</span><span class="o">*</span><span class="p">((</span><span class="n">hE</span> <span class="o">+</span> <span class="n">de</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">])</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
 <span class="n">SECS_E</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'W'</span><span class="p">:</span> <span class="p">(</span><span class="n">de</span><span class="p">,</span> <span class="n">WsE</span><span class="p">,</span> <span class="n">de</span><span class="p">[</span><span class="s1">'J'</span><span class="p">]),</span> <span class="s1">'W_J0'</span><span class="p">:</span> <span class="p">(</span><span class="n">de</span><span class="p">,</span> <span class="n">WsE</span><span class="p">,</span> <span class="mf">0.</span><span class="p">),</span> <span class="s1">'W_R'</span><span class="p">:</span> <span class="p">(</span><span class="n">deR</span><span class="p">,</span> <span class="n">WsE</span><span class="p">,</span> <span class="n">de</span><span class="p">[</span><span class="s1">'J'</span><span class="p">]),</span>
           <span class="s1">'matched'</span><span class="p">:</span> <span class="p">(</span><span class="n">de</span><span class="p">,</span> <span class="n">PsE</span><span class="p">,</span> <span class="n">de</span><span class="p">[</span><span class="s1">'J'</span><span class="p">]),</span> <span class="s1">'plate'</span><span class="p">:</span> <span class="p">(</span><span class="n">de</span><span class="p">,</span> <span class="n">PsE</span><span class="p">,</span> <span class="n">de</span><span class="p">[</span><span class="s1">'Jplate'</span><span class="p">])}</span>
 
@@ -3357,7 +3362,7 @@ equation (15), the secant method on the discrete model (bisection when a step le
 <div class="highlight"><pre>
 R: L/(L/R) = 120.12 mm, 84 b1/(2 pi) = 120.10 mm, (R/h) h = 119.95 mm; b1 = 2 pi R/84 = 8.985 mm (b1/h h = 8.984 mm)
 rectangle c1 x d1 against Table 1: area 1.4917 (1.4921) mm^2, I11 0.3829 (0.3825) mm^4, e1 1.0035 (1.0030) mm
-model: h_s = 1.754 mm (d1 = 1.755), t_s = 0.851 mm (c1 = 0.85), J = 0.2504 mm^4, G J/(b D) = 7.315, J/J_plate = 0.649, theta = 0.472
+model: h_s = 1.754 mm (d1 = 1.755), t_s = 0.851 mm (c1 = 0.85), J = 0.2504 mm^4, G J/(b D) = 7.315, J/J_plate = 0.696, theta = 0.472
 DUD-8 (case C): J of the rectangle t_s x h_s 0.2498 mm^4 against I_t1 = 0.2482 mm^4 of [2] (+0.7 %)
 </pre></div></div>
 </div>
@@ -3386,8 +3391,8 @@ DUD-8 (case C): J of the rectangle t_s x h_s 0.2498 mm^4 against I_t1 = 0.2482 m
 <td><p>13.72 (1, 11)</p></td>
 <td><p>12.07</p></td>
 <td><p>13.75</p></td>
-<td><p>13.76 (1, 11)</p></td>
-<td><p>14.65</p></td>
+<td><p>13.72 (1, 11)</p></td>
+<td><p>14.44</p></td>
 <td><p>13.6</p></td>
 <td><p>+0.9 %</p></td>
 <td><p>12.6</p></td>
@@ -3398,8 +3403,8 @@ DUD-8 (case C): J of the rectangle t_s x h_s 0.2498 mm^4 against I_t1 = 0.2482 m
 <td><p>13.52 (1, 11)</p></td>
 <td><p>11.89</p></td>
 <td><p>13.55</p></td>
-<td><p>13.56 (1, 11)</p></td>
-<td><p>14.44</p></td>
+<td><p>13.52 (1, 11)</p></td>
+<td><p>14.23</p></td>
 <td><p>13.6</p></td>
 <td><p>-0.6 %</p></td>
 <td><p>12.6</p></td>
@@ -3410,8 +3415,8 @@ DUD-8 (case C): J of the rectangle t_s x h_s 0.2498 mm^4 against I_t1 = 0.2482 m
 <td><p>8.07 (1, 11)</p></td>
 <td><p>2.98</p></td>
 <td><p>8.16</p></td>
-<td><p>8.20 (1, 11)</p></td>
-<td><p>10.82</p></td>
+<td><p>8.07 (1, 11)</p></td>
+<td><p>10.20</p></td>
 <td><p>7.99</p></td>
 <td><p>+0.9 %</p></td>
 <td><p>3.8</p></td>
@@ -3422,8 +3427,8 @@ DUD-8 (case C): J of the rectangle t_s x h_s 0.2498 mm^4 against I_t1 = 0.2482 m
 <td><p>7.56 (1, 11)</p></td>
 <td><p>2.47</p></td>
 <td><p>7.66</p></td>
-<td><p>7.70 (1, 11)</p></td>
-<td><p>10.32</p></td>
+<td><p>7.56 (1, 11)</p></td>
+<td><p>9.70</p></td>
 <td><p>7.99</p></td>
 <td><p>-5.4 %</p></td>
 <td><p>3.8</p></td>
@@ -3434,8 +3439,8 @@ DUD-8 (case C): J of the rectangle t_s x h_s 0.2498 mm^4 against I_t1 = 0.2482 m
 <td><p>12.48 (1, 11)</p></td>
 <td><p>10.83</p></td>
 <td><p>12.51</p></td>
-<td><p>12.53 (1, 11)</p></td>
-<td><p>13.42</p></td>
+<td><p>12.48 (1, 11)</p></td>
+<td><p>13.21</p></td>
 <td><p>12.4</p></td>
 <td><p>+0.7 %</p></td>
 <td><p>11.3</p></td>
@@ -3446,8 +3451,8 @@ DUD-8 (case C): J of the rectangle t_s x h_s 0.2498 mm^4 against I_t1 = 0.2482 m
 <td><p>12.30 (1, 11)</p></td>
 <td><p>10.68</p></td>
 <td><p>12.33</p></td>
-<td><p>12.35 (1, 11)</p></td>
-<td><p>13.23</p></td>
+<td><p>12.30 (1, 11)</p></td>
+<td><p>13.02</p></td>
 <td><p>12.4</p></td>
 <td><p>-0.8 %</p></td>
 <td><p>11.3</p></td>
@@ -3458,8 +3463,8 @@ DUD-8 (case C): J of the rectangle t_s x h_s 0.2498 mm^4 against I_t1 = 0.2482 m
 <td><p>34.58 (1, 9)</p></td>
 <td><p>31.17</p></td>
 <td><p>34.59</p></td>
-<td><p>34.84 (1, 9)</p></td>
-<td><p>36.68</p></td>
+<td><p>34.58 (1, 9)</p></td>
+<td><p>36.07</p></td>
 <td><p>33.66</p></td>
 <td><p>+2.7 %</p></td>
 <td><p>32.0</p></td>
@@ -3524,130 +3529,130 @@ runs 1 and 3: pressure, kPa; runs 2 and 4: axial load, kN
 <tr class="row-even"><td><p>1</p></td>
 <td><p>lateral</p></td>
 <td><p>(17, 8, 3)</p></td>
-<td><p>1904</p></td>
-<td><p>13.897</p></td>
+<td><p>1921</p></td>
+<td><p>13.850</p></td>
 <td><p>(1, 11)</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p>1</p></td>
 <td><p>lateral</p></td>
 <td><p>(25, 12, 4)</p></td>
-<td><p>4050</p></td>
-<td><p>13.843</p></td>
+<td><p>4075</p></td>
+<td><p>13.798</p></td>
 <td><p>(1, 11)</p></td>
-<td><p>-0.39 %</p></td>
+<td><p>-0.38 %</p></td>
 </tr>
 <tr class="row-even"><td><p>1</p></td>
 <td><p>lateral</p></td>
 <td><p>(37, 16, 5)</p></td>
-<td><p>7844</p></td>
-<td><p>13.819</p></td>
+<td><p>7881</p></td>
+<td><p>13.774</p></td>
 <td><p>(1, 11)</p></td>
 <td><p>-0.17 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>1</p></td>
 <td><p>lateral</p></td>
 <td><p>(49, 16, 5)</p></td>
-<td><p>10388</p></td>
-<td><p>13.810</p></td>
+<td><p>10437</p></td>
+<td><p>13.766</p></td>
 <td><p>(1, 11)</p></td>
 <td><p>-0.06 %</p></td>
 </tr>
 <tr class="row-even"><td><p>1</p></td>
 <td><p>hydrostatic</p></td>
 <td><p>(17, 8, 3)</p></td>
-<td><p>1904</p></td>
-<td><p>13.692</p></td>
+<td><p>1921</p></td>
+<td><p>13.646</p></td>
 <td><p>(1, 11)</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p>1</p></td>
 <td><p>hydrostatic</p></td>
 <td><p>(25, 12, 4)</p></td>
-<td><p>4050</p></td>
-<td><p>13.639</p></td>
+<td><p>4075</p></td>
+<td><p>13.594</p></td>
 <td><p>(1, 11)</p></td>
-<td><p>-0.39 %</p></td>
+<td><p>-0.38 %</p></td>
 </tr>
 <tr class="row-even"><td><p>1</p></td>
 <td><p>hydrostatic</p></td>
 <td><p>(37, 16, 5)</p></td>
-<td><p>7844</p></td>
-<td><p>13.615</p></td>
+<td><p>7881</p></td>
+<td><p>13.571</p></td>
 <td><p>(1, 11)</p></td>
 <td><p>-0.17 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>1</p></td>
 <td><p>hydrostatic</p></td>
 <td><p>(49, 16, 5)</p></td>
-<td><p>10388</p></td>
-<td><p>13.607</p></td>
+<td><p>10437</p></td>
+<td><p>13.563</p></td>
 <td><p>(1, 11)</p></td>
 <td><p>-0.06 %</p></td>
 </tr>
 <tr class="row-even"><td><p>3</p></td>
 <td><p>lateral</p></td>
 <td><p>(17, 8, 3)</p></td>
-<td><p>1904</p></td>
-<td><p>12.642</p></td>
+<td><p>1921</p></td>
+<td><p>12.595</p></td>
 <td><p>(1, 11)</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p>3</p></td>
 <td><p>lateral</p></td>
 <td><p>(25, 12, 4)</p></td>
-<td><p>4050</p></td>
-<td><p>12.587</p></td>
+<td><p>4075</p></td>
+<td><p>12.542</p></td>
 <td><p>(1, 11)</p></td>
-<td><p>-0.43 %</p></td>
+<td><p>-0.42 %</p></td>
 </tr>
 <tr class="row-even"><td><p>3</p></td>
 <td><p>lateral</p></td>
 <td><p>(37, 16, 5)</p></td>
-<td><p>7844</p></td>
-<td><p>12.563</p></td>
+<td><p>7881</p></td>
+<td><p>12.519</p></td>
 <td><p>(1, 11)</p></td>
 <td><p>-0.19 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>3</p></td>
 <td><p>lateral</p></td>
 <td><p>(49, 16, 5)</p></td>
-<td><p>10388</p></td>
-<td><p>12.555</p></td>
+<td><p>10437</p></td>
+<td><p>12.511</p></td>
 <td><p>(1, 11)</p></td>
-<td><p>-0.07 %</p></td>
+<td><p>-0.06 %</p></td>
 </tr>
 <tr class="row-even"><td><p>3</p></td>
 <td><p>hydrostatic</p></td>
 <td><p>(17, 8, 3)</p></td>
-<td><p>1904</p></td>
-<td><p>12.455</p></td>
+<td><p>1921</p></td>
+<td><p>12.409</p></td>
 <td><p>(1, 11)</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p>3</p></td>
 <td><p>hydrostatic</p></td>
 <td><p>(25, 12, 4)</p></td>
-<td><p>4050</p></td>
-<td><p>12.402</p></td>
+<td><p>4075</p></td>
+<td><p>12.357</p></td>
 <td><p>(1, 11)</p></td>
-<td><p>-0.43 %</p></td>
+<td><p>-0.42 %</p></td>
 </tr>
 <tr class="row-even"><td><p>3</p></td>
 <td><p>hydrostatic</p></td>
 <td><p>(37, 16, 5)</p></td>
-<td><p>7844</p></td>
-<td><p>12.378</p></td>
+<td><p>7881</p></td>
+<td><p>12.334</p></td>
 <td><p>(1, 11)</p></td>
 <td><p>-0.19 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>3</p></td>
 <td><p>hydrostatic</p></td>
 <td><p>(49, 16, 5)</p></td>
-<td><p>10388</p></td>
-<td><p>12.370</p></td>
+<td><p>10437</p></td>
+<td><p>12.326</p></td>
 <td><p>(1, 11)</p></td>
-<td><p>-0.07 %</p></td>
+<td><p>-0.06 %</p></td>
 </tr>
 </tbody>
 </table>
@@ -3659,7 +3664,7 @@ runs 1 and 3: pressure, kPa; runs 2 and 4: axial load, kN
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-1636 s
+1222 s
 </pre></div></div>
 </div>
 <p><strong>Results</strong> (finest level; dead pressure; plate <span class="math notranslate nohighlight">\(J\)</span> for runs 1, 3 and 4). Run 2: the axial load at which the critical pressure is 11.1 kPa (secant iterations from the results at <span class="math notranslate nohighlight">\(P = 3.8\)</span> and 8 kN; the number of iterations is printed); run 4 with <code class="docutils literal notranslate"><span class="pre">scan</span></code> of the axial cases. The loads at <span class="math notranslate nohighlight">\(P = 8\)</span>, 16 and 24 kN complete the interaction curve. “Gap”: discrete model against equation</p>
@@ -3753,7 +3758,7 @@ runs 1 and 3: pressure, kPa; runs 2 and 4: axial load, kN
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-2184 s
+1145 s
 </pre></div></div>
 </div>
 <div class="nboutput docutils container">
@@ -3780,158 +3785,158 @@ runs 1 and 3: pressure, kPa; runs 2 and 4: axial load, kN
 <tr class="row-even"><td><p>1</p></td>
 <td><p>lateral</p></td>
 <td><p>matched</p></td>
-<td><p>13.81 (1, 11)</p></td>
-<td><p>13.76</p></td>
+<td><p>13.77 (1, 11)</p></td>
+<td><p>13.72</p></td>
 <td><p><strong>+0.4 %</strong></p></td>
 <td><p>12.6</p></td>
-<td><p>+9.6 %</p></td>
+<td><p>+9.3 %</p></td>
 <td><p>13.6</p></td>
-<td><p>+1.5 %</p></td>
+<td><p>+1.2 %</p></td>
 <td><p>17.1</p></td>
 <td><p>14.5</p></td>
 </tr>
 <tr class="row-odd"><td><p>1</p></td>
 <td><p>lateral</p></td>
 <td><p>plate</p></td>
-<td><p>14.68 (1, 11)</p></td>
-<td><p>14.65</p></td>
-<td><p><strong>+0.1 %</strong></p></td>
+<td><p>14.47 (1, 11)</p></td>
+<td><p>14.44</p></td>
+<td><p><strong>+0.2 %</strong></p></td>
 <td><p>12.6</p></td>
-<td><p>+16.5 %</p></td>
+<td><p>+14.8 %</p></td>
 <td><p>13.6</p></td>
-<td><p>+7.9 %</p></td>
+<td><p>+6.4 %</p></td>
 <td><p>17.1</p></td>
 <td><p>14.5</p></td>
 </tr>
 <tr class="row-even"><td><p>1</p></td>
 <td><p>hydrostatic</p></td>
 <td><p>matched</p></td>
-<td><p>13.61 (1, 11)</p></td>
-<td><p>13.56</p></td>
+<td><p>13.56 (1, 11)</p></td>
+<td><p>13.52</p></td>
 <td><p><strong>+0.3 %</strong></p></td>
 <td><p>12.6</p></td>
-<td><p>+8.0 %</p></td>
+<td><p>+7.6 %</p></td>
 <td><p>13.6</p></td>
-<td><p>+0.0 %</p></td>
+<td><p>-0.3 %</p></td>
 <td><p>17.1</p></td>
 <td><p>14.5</p></td>
 </tr>
 <tr class="row-odd"><td><p>1</p></td>
 <td><p>hydrostatic</p></td>
 <td><p>plate</p></td>
-<td><p>14.46 (1, 11)</p></td>
-<td><p>14.44</p></td>
-<td><p><strong>+0.1 %</strong></p></td>
+<td><p>14.25 (1, 11)</p></td>
+<td><p>14.23</p></td>
+<td><p><strong>+0.2 %</strong></p></td>
 <td><p>12.6</p></td>
-<td><p>+14.8 %</p></td>
+<td><p>+13.1 %</p></td>
 <td><p>13.6</p></td>
-<td><p>+6.3 %</p></td>
+<td><p>+4.8 %</p></td>
 <td><p>17.1</p></td>
 <td><p>14.5</p></td>
 </tr>
 <tr class="row-even"><td><p>2</p></td>
 <td><p>lateral</p></td>
 <td><p>matched</p></td>
-<td><p>8.20 (1, 11), 1 secant iterations, q =
+<td><p>8.07 (1, 11), 1 secant iterations, q =
 11.1000 kPa</p></td>
-<td><p>8.20</p></td>
-<td><p><strong>+0.0 %</strong></p></td>
+<td><p>8.07</p></td>
+<td><p><strong>+0.1 %</strong></p></td>
 <td><p>3.8</p></td>
-<td><p>+115.9 %</p></td>
+<td><p>+112.4 %</p></td>
 <td><p>7.99</p></td>
-<td><p>+2.7 %</p></td>
+<td><p>+1.0 %</p></td>
 <td><p>23.42</p></td>
 <td><p>13.8</p></td>
 </tr>
 <tr class="row-odd"><td><p>2</p></td>
 <td><p>hydrostatic</p></td>
 <td><p>matched</p></td>
-<td><p>7.70 (1, 11), 1 secant iterations, q =
+<td><p>7.57 (1, 11), 1 secant iterations, q =
 11.1000 kPa</p></td>
-<td><p>7.70</p></td>
-<td><p><strong>+0.0 %</strong></p></td>
+<td><p>7.56</p></td>
+<td><p><strong>+0.1 %</strong></p></td>
 <td><p>3.8</p></td>
-<td><p>+102.6 %</p></td>
+<td><p>+99.2 %</p></td>
 <td><p>7.99</p></td>
-<td><p>-3.6 %</p></td>
+<td><p>-5.3 %</p></td>
 <td><p>23.42</p></td>
 <td><p>13.8</p></td>
 </tr>
 <tr class="row-even"><td><p>3</p></td>
 <td><p>lateral</p></td>
 <td><p>matched</p></td>
-<td><p>12.55 (1, 11)</p></td>
-<td><p>12.53</p></td>
+<td><p>12.51 (1, 11)</p></td>
+<td><p>12.48</p></td>
 <td><p><strong>+0.2 %</strong></p></td>
 <td><p>11.3</p></td>
-<td><p>+11.1 %</p></td>
+<td><p>+10.7 %</p></td>
 <td><p>12.4</p></td>
-<td><p>+1.2 %</p></td>
+<td><p>+0.9 %</p></td>
 <td><p>16.3</p></td>
 <td><p>13.2</p></td>
 </tr>
 <tr class="row-odd"><td><p>3</p></td>
 <td><p>lateral</p></td>
 <td><p>plate</p></td>
-<td><p>13.42 (1, 11)</p></td>
-<td><p>13.42</p></td>
-<td><p><strong>-0.0 %</strong></p></td>
+<td><p>13.21 (1, 11)</p></td>
+<td><p>13.21</p></td>
+<td><p><strong>+0.0 %</strong></p></td>
 <td><p>11.3</p></td>
-<td><p>+18.8 %</p></td>
+<td><p>+16.9 %</p></td>
 <td><p>12.4</p></td>
-<td><p>+8.2 %</p></td>
+<td><p>+6.5 %</p></td>
 <td><p>16.3</p></td>
 <td><p>13.2</p></td>
 </tr>
 <tr class="row-even"><td><p>3</p></td>
 <td><p>hydrostatic</p></td>
 <td><p>matched</p></td>
-<td><p>12.37 (1, 11)</p></td>
-<td><p>12.35</p></td>
+<td><p>12.33 (1, 11)</p></td>
+<td><p>12.30</p></td>
 <td><p><strong>+0.2 %</strong></p></td>
 <td><p>11.3</p></td>
-<td><p>+9.5 %</p></td>
+<td><p>+9.1 %</p></td>
 <td><p>12.4</p></td>
-<td><p>-0.2 %</p></td>
+<td><p>-0.6 %</p></td>
 <td><p>16.3</p></td>
 <td><p>13.2</p></td>
 </tr>
 <tr class="row-odd"><td><p>3</p></td>
 <td><p>hydrostatic</p></td>
 <td><p>plate</p></td>
-<td><p>13.22 (1, 11)</p></td>
-<td><p>13.23</p></td>
-<td><p><strong>-0.0 %</strong></p></td>
+<td><p>13.02 (1, 11)</p></td>
+<td><p>13.02</p></td>
+<td><p><strong>+0.0 %</strong></p></td>
 <td><p>11.3</p></td>
-<td><p>+17.0 %</p></td>
+<td><p>+15.2 %</p></td>
 <td><p>12.4</p></td>
-<td><p>+6.6 %</p></td>
+<td><p>+5.0 %</p></td>
 <td><p>16.3</p></td>
 <td><p>13.2</p></td>
 </tr>
 <tr class="row-even"><td><p>4</p></td>
 <td><p>axial</p></td>
 <td><p>matched</p></td>
-<td><p>34.37 (1, 9)</p></td>
-<td><p>34.84</p></td>
+<td><p>34.12 (1, 9)</p></td>
+<td><p>34.58</p></td>
 <td><p><strong>-1.3 %</strong></p></td>
 <td><p>32.0</p></td>
-<td><p>+7.4 %</p></td>
+<td><p>+6.6 %</p></td>
 <td><p>33.66</p></td>
-<td><p>+2.1 %</p></td>
+<td><p>+1.4 %</p></td>
 <td><p>54.9</p></td>
 <td><p>41.2</p></td>
 </tr>
 <tr class="row-odd"><td><p>4</p></td>
 <td><p>axial</p></td>
 <td><p>plate</p></td>
-<td><p>36.10 (1, 9)</p></td>
-<td><p>36.68</p></td>
-<td><p><strong>-1.6 %</strong></p></td>
+<td><p>35.53 (1, 9)</p></td>
+<td><p>36.07</p></td>
+<td><p><strong>-1.5 %</strong></p></td>
 <td><p>32.0</p></td>
-<td><p>+12.8 %</p></td>
+<td><p>+11.0 %</p></td>
 <td><p>33.66</p></td>
-<td><p>+7.2 %</p></td>
+<td><p>+5.5 %</p></td>
 <td><p>54.9</p></td>
 <td><p>41.2</p></td>
 </tr>
@@ -3994,7 +3999,7 @@ n_d + 5\)</span> around the critical harmonic <span class="math notranslate nohi
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-3172 s
+3170 s
 </pre></div></div>
 </div>
 <div class="nboutput docutils container">
@@ -4017,63 +4022,63 @@ n_d + 5\)</span> around the critical harmonic <span class="math notranslate nohi
 <tbody>
 <tr class="row-even"><td><p>1</p></td>
 <td><p>lateral</p></td>
-<td><p>13.81</p></td>
-<td><p>13.70 (1, 11)</p></td>
+<td><p>13.77</p></td>
+<td><p>13.66 (1, 11)</p></td>
 <td><p><strong>-0.79 %</strong></p></td>
 <td><p>12.6</p></td>
-<td><p>+8.7 %</p></td>
+<td><p>+8.4 %</p></td>
 <td><p>13.6</p></td>
-<td><p>+0.7 %</p></td>
+<td><p>+0.4 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>1</p></td>
 <td><p>hydrostatic</p></td>
-<td><p>13.61</p></td>
-<td><p>13.50 (1, 11)</p></td>
+<td><p>13.56</p></td>
+<td><p>13.46 (1, 11)</p></td>
 <td><p><strong>-0.78 %</strong></p></td>
 <td><p>12.6</p></td>
-<td><p>+7.1 %</p></td>
+<td><p>+6.8 %</p></td>
 <td><p>13.6</p></td>
-<td><p>-0.7 %</p></td>
+<td><p>-1.1 %</p></td>
 </tr>
 <tr class="row-even"><td><p>2</p></td>
 <td><p>lateral</p></td>
-<td><p>8.20</p></td>
-<td><p>7.93 (1, 11)</p></td>
-<td><p><strong>-3.28 %</strong></p></td>
+<td><p>8.07</p></td>
+<td><p>7.80 (1, 11)</p></td>
+<td><p><strong>-3.33 %</strong></p></td>
 <td><p>3.8</p></td>
-<td><p>+108.8 %</p></td>
+<td><p>+105.3 %</p></td>
 <td><p>7.99</p></td>
-<td><p>-0.7 %</p></td>
+<td><p>-2.4 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>2</p></td>
 <td><p>hydrostatic</p></td>
-<td><p>7.70</p></td>
-<td><p>7.43 (1, 11)</p></td>
-<td><p><strong>-3.49 %</strong></p></td>
+<td><p>7.57</p></td>
+<td><p>7.30 (1, 11)</p></td>
+<td><p><strong>-3.56 %</strong></p></td>
 <td><p>3.8</p></td>
-<td><p>+95.6 %</p></td>
+<td><p>+92.1 %</p></td>
 <td><p>7.99</p></td>
-<td><p>-7.0 %</p></td>
+<td><p>-8.6 %</p></td>
 </tr>
 <tr class="row-even"><td><p>3</p></td>
 <td><p>lateral</p></td>
-<td><p>12.55</p></td>
-<td><p>12.46 (1, 11)</p></td>
+<td><p>12.51</p></td>
+<td><p>12.41 (1, 11)</p></td>
 <td><p><strong>-0.79 %</strong></p></td>
 <td><p>11.3</p></td>
-<td><p>+10.2 %</p></td>
+<td><p>+9.8 %</p></td>
 <td><p>12.4</p></td>
-<td><p>+0.4 %</p></td>
+<td><p>+0.1 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>3</p></td>
 <td><p>hydrostatic</p></td>
-<td><p>12.37</p></td>
-<td><p>12.27 (1, 11)</p></td>
+<td><p>12.33</p></td>
+<td><p>12.23 (1, 11)</p></td>
 <td><p><strong>-0.78 %</strong></p></td>
 <td><p>11.3</p></td>
-<td><p>+8.6 %</p></td>
+<td><p>+8.2 %</p></td>
 <td><p>12.4</p></td>
-<td><p>-1.0 %</p></td>
+<td><p>-1.4 %</p></td>
 </tr>
 </tbody>
 </table>
@@ -4097,16 +4102,16 @@ n_d + 5\)</span> around the critical harmonic <span class="math notranslate nohi
 <tbody>
 <tr class="row-even"><td><p>lateral</p></td>
 <td><p>(37, 16, 5)</p></td>
-<td><p>13.709</p></td>
+<td><p>13.665</p></td>
 <td><p>(49, 16, 5)</p></td>
-<td><p>13.701</p></td>
+<td><p>13.657</p></td>
 <td><p>-0.06 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>hydrostatic</p></td>
 <td><p>(37, 16, 5)</p></td>
-<td><p>13.508</p></td>
+<td><p>13.465</p></td>
 <td><p>(49, 16, 5)</p></td>
-<td><p>13.500</p></td>
+<td><p>13.457</p></td>
 <td><p>-0.06 %</p></td>
 </tr>
 </tbody>
@@ -4211,99 +4216,99 @@ runs 1 and 3: pressure, kPa; run 2: axial load, kN
 <tbody>
 <tr class="row-even"><td><p>0.0</p></td>
 <td><p>lateral</p></td>
-<td><p>13.81 (1, 11)</p></td>
-<td><p>13.76</p></td>
+<td><p>13.77 (1, 11)</p></td>
+<td><p>13.72</p></td>
 <td><p>+0.4 %</p></td>
 <td><p>0.000</p></td>
 <td><p>1.000</p></td>
 </tr>
 <tr class="row-odd"><td><p>3.8</p></td>
 <td><p>lateral</p></td>
-<td><p>12.55 (1, 11)</p></td>
-<td><p>12.53</p></td>
+<td><p>12.51 (1, 11)</p></td>
+<td><p>12.48</p></td>
 <td><p>+0.2 %</p></td>
 <td><p>0.111</p></td>
 <td><p>0.909</p></td>
 </tr>
 <tr class="row-even"><td><p>8.0</p></td>
 <td><p>lateral</p></td>
-<td><p>11.17 (1, 11)</p></td>
-<td><p>11.17</p></td>
+<td><p>11.12 (1, 11)</p></td>
+<td><p>11.12</p></td>
 <td><p>+0.0 %</p></td>
-<td><p>0.233</p></td>
-<td><p>0.809</p></td>
+<td><p>0.234</p></td>
+<td><p>0.808</p></td>
 </tr>
 <tr class="row-odd"><td><p>16.0</p></td>
 <td><p>lateral</p></td>
-<td><p>8.14 (1, 10)</p></td>
-<td><p>8.17</p></td>
+<td><p>8.07 (1, 10)</p></td>
+<td><p>8.10</p></td>
 <td><p>-0.4 %</p></td>
-<td><p>0.466</p></td>
-<td><p>0.589</p></td>
+<td><p>0.469</p></td>
+<td><p>0.586</p></td>
 </tr>
 <tr class="row-even"><td><p>24.0</p></td>
 <td><p>lateral</p></td>
-<td><p>4.93 (1, 10)</p></td>
-<td><p>5.03</p></td>
+<td><p>4.86 (1, 10)</p></td>
+<td><p>4.96</p></td>
 <td><p>-2.0 %</p></td>
-<td><p>0.698</p></td>
-<td><p>0.357</p></td>
+<td><p>0.703</p></td>
+<td><p>0.353</p></td>
 </tr>
-<tr class="row-odd"><td><p>8.20 (run 2)</p></td>
+<tr class="row-odd"><td><p>8.07 (run 2)</p></td>
 <td><p>lateral</p></td>
 <td><p>11.10</p></td>
 <td></td>
 <td></td>
-<td><p>0.239</p></td>
-<td><p>0.804</p></td>
+<td><p>0.237</p></td>
+<td><p>0.806</p></td>
 </tr>
 <tr class="row-even"><td><p>0.0</p></td>
 <td><p>hydrostatic</p></td>
-<td><p>13.61 (1, 11)</p></td>
-<td><p>13.56</p></td>
+<td><p>13.56 (1, 11)</p></td>
+<td><p>13.52</p></td>
 <td><p>+0.3 %</p></td>
 <td><p>0.000</p></td>
 <td><p>1.000</p></td>
 </tr>
 <tr class="row-odd"><td><p>3.8</p></td>
 <td><p>hydrostatic</p></td>
-<td><p>12.37 (1, 11)</p></td>
-<td><p>12.35</p></td>
+<td><p>12.33 (1, 11)</p></td>
+<td><p>12.30</p></td>
 <td><p>+0.2 %</p></td>
 <td><p>0.111</p></td>
 <td><p>0.909</p></td>
 </tr>
 <tr class="row-even"><td><p>8.0</p></td>
 <td><p>hydrostatic</p></td>
-<td><p>11.00 (1, 11)</p></td>
-<td><p>11.00</p></td>
+<td><p>10.96 (1, 11)</p></td>
+<td><p>10.96</p></td>
 <td><p>-0.0 %</p></td>
-<td><p>0.233</p></td>
-<td><p>0.809</p></td>
+<td><p>0.234</p></td>
+<td><p>0.808</p></td>
 </tr>
 <tr class="row-odd"><td><p>16.0</p></td>
 <td><p>hydrostatic</p></td>
-<td><p>7.99 (1, 10)</p></td>
-<td><p>8.03</p></td>
+<td><p>7.92 (1, 10)</p></td>
+<td><p>7.96</p></td>
 <td><p>-0.4 %</p></td>
-<td><p>0.466</p></td>
-<td><p>0.588</p></td>
+<td><p>0.469</p></td>
+<td><p>0.584</p></td>
 </tr>
 <tr class="row-even"><td><p>24.0</p></td>
 <td><p>hydrostatic</p></td>
-<td><p>4.84 (1, 10)</p></td>
-<td><p>4.94</p></td>
+<td><p>4.77 (1, 10)</p></td>
+<td><p>4.87</p></td>
 <td><p>-2.0 %</p></td>
-<td><p>0.698</p></td>
-<td><p>0.356</p></td>
+<td><p>0.703</p></td>
+<td><p>0.352</p></td>
 </tr>
-<tr class="row-odd"><td><p>7.70 (run 2)</p></td>
+<tr class="row-odd"><td><p>7.57 (run 2)</p></td>
 <td><p>hydrostatic</p></td>
 <td><p>11.10</p></td>
 <td></td>
 <td></td>
-<td><p>0.224</p></td>
-<td><p>0.816</p></td>
+<td><p>0.222</p></td>
+<td><p>0.818</p></td>
 </tr>
 </tbody>
 </table>
@@ -4322,8 +4327,8 @@ runs 1 and 3: pressure, kPa; run 2: axial load, kN
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-lateral, discrete R_x - Fig. 3(b) at R_y = 0, 0.1, ..., 1: +0.000 -0.004 +0.001 +0.007 +0.005 +0.005 +0.004 +0.009 +0.023 +0.012 +0.000
-hydrostatic, discrete R_x - Fig. 3(b) at R_y = 0, 0.1, ..., 1: +0.000 -0.005 +0.000 +0.006 +0.004 +0.004 +0.002 +0.007 +0.022 +0.012 +0.000
+lateral, discrete R_x - Fig. 3(b) at R_y = 0, 0.1, ..., 1: +0.000 -0.004 +0.002 +0.008 +0.006 +0.006 +0.004 +0.009 +0.023 +0.012 +0.000
+hydrostatic, discrete R_x - Fig. 3(b) at R_y = 0, 0.1, ..., 1: +0.000 -0.004 +0.001 +0.007 +0.005 +0.004 +0.002 +0.008 +0.023 +0.012 +0.000
 </pre></div></div>
 </div>
 </section>
@@ -4400,7 +4405,8 @@ one pitch, every harmonic <span class="math notranslate nohighlight">\(n \le 42\
 <span class="n">kgD</span> <span class="o">=</span> <span class="mi">2</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">*</span><span class="n">dd</span><span class="p">[</span><span class="s1">'R'</span><span class="p">]</span>  <span class="c1"># kg per unit axial force per unit circumference</span>
 <span class="n">PD</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">1000.</span><span class="p">,</span> <span class="mf">2000.</span><span class="p">,</span> <span class="mf">3000.</span><span class="p">)</span>  <span class="c1"># kg</span>
 <span class="n">WsD</span> <span class="o">=</span> <span class="p">(</span><span class="n">dd</span><span class="p">[</span><span class="s1">'A'</span><span class="p">],</span> <span class="n">dd</span><span class="p">[</span><span class="s1">'e'</span><span class="p">],</span> <span class="n">dd</span><span class="p">[</span><span class="s1">'I'</span><span class="p">]</span> <span class="o">+</span> <span class="n">dd</span><span class="p">[</span><span class="s1">'A'</span><span class="p">]</span><span class="o">*</span><span class="n">dd</span><span class="p">[</span><span class="s1">'e'</span><span class="p">]</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
-<span class="n">PsD</span> <span class="o">=</span> <span class="p">(</span><span class="n">dd</span><span class="p">[</span><span class="s1">'ts'</span><span class="p">]</span><span class="o">*</span><span class="n">dd</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">],</span> <span class="n">dd</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">]</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="n">dd</span><span class="p">[</span><span class="s1">'ts'</span><span class="p">]</span><span class="o">*</span><span class="n">dd</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">]</span><span class="o">**</span><span class="mi">3</span><span class="o">/</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">PsD</span> <span class="o">=</span> <span class="p">(</span><span class="n">dd</span><span class="p">[</span><span class="s1">'ts'</span><span class="p">]</span><span class="o">*</span><span class="n">dd</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">],</span> <span class="p">(</span><span class="n">dd</span><span class="p">[</span><span class="s1">'h'</span><span class="p">]</span> <span class="o">+</span> <span class="n">dd</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">])</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span>
+       <span class="n">dd</span><span class="p">[</span><span class="s1">'ts'</span><span class="p">]</span><span class="o">*</span><span class="n">dd</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">]</span><span class="o">**</span><span class="mi">3</span><span class="o">/</span><span class="mi">12</span> <span class="o">+</span> <span class="n">dd</span><span class="p">[</span><span class="s1">'ts'</span><span class="p">]</span><span class="o">*</span><span class="n">dd</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">]</span><span class="o">*</span><span class="p">((</span><span class="n">dd</span><span class="p">[</span><span class="s1">'h'</span><span class="p">]</span> <span class="o">+</span> <span class="n">dd</span><span class="p">[</span><span class="s1">'Hs'</span><span class="p">])</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
 <span class="n">meshD</span> <span class="o">=</span> <span class="p">(</span><span class="mi">37</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
 <span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
 <span class="n">resD</span> <span class="o">=</span> <span class="p">{}</span>
@@ -4487,7 +4493,7 @@ one pitch, every harmonic <span class="math notranslate nohighlight">\(n \le 42\
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-2444 s
+2279 s
 </pre></div></div>
 </div>
 <div class="nboutput docutils container">
@@ -4504,14 +4510,14 @@ one pitch, every harmonic <span class="math notranslate nohighlight">\(n \le 42\
 </thead>
 <tbody>
 <tr class="row-even"><td><p>dead</p></td>
-<td><p>23.329 (1, 14)</p></td>
-<td><p>23.306 (1, 14)</p></td>
-<td><p>-0.10 %</p></td>
+<td><p>23.272 (1, 14)</p></td>
+<td><p>23.251 (1, 14)</p></td>
+<td><p>-0.09 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>live</p></td>
-<td><p>23.216 (1, 14)</p></td>
-<td><p>23.194 (1, 14)</p></td>
-<td><p>-0.10 %</p></td>
+<td><p>23.160 (1, 14)</p></td>
+<td><p>23.139 (1, 14)</p></td>
+<td><p>-0.09 %</p></td>
 </tr>
 </tbody>
 </table>
@@ -4538,73 +4544,73 @@ one pitch, every harmonic <span class="math notranslate nohighlight">\(n \le 42\
 <tr class="row-even"><td><p>0</p></td>
 <td><p>lateral</p></td>
 <td><p>23.28 (1, 14)</p></td>
-<td><p>23.34</p></td>
-<td><p>23.31 (1, 14)</p></td>
+<td><p>23.29</p></td>
+<td><p>23.25 (1, 14)</p></td>
 <td><p><strong>-0.2 %</strong></p></td>
-<td><p>23.19 (1, 14)</p></td>
+<td><p>23.14 (1, 14)</p></td>
 <td><p>-0.48 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>0</p></td>
 <td><p>hydrostatic</p></td>
 <td><p>22.79 (1, 14)</p></td>
-<td><p>22.85</p></td>
-<td><p>22.81 (1, 14)</p></td>
+<td><p>22.80</p></td>
+<td><p>22.76 (1, 14)</p></td>
 <td><p><strong>-0.2 %</strong></p></td>
-<td><p>22.70 (1, 14)</p></td>
+<td><p>22.65 (1, 14)</p></td>
 <td><p>-0.47 %</p></td>
 </tr>
 <tr class="row-even"><td><p>1000</p></td>
 <td><p>lateral</p></td>
 <td><p>18.21 (1, 13)</p></td>
-<td><p>18.29</p></td>
-<td><p>18.21 (1, 13)</p></td>
+<td><p>18.21</p></td>
+<td><p>18.13 (1, 13)</p></td>
 <td><p><strong>-0.4 %</strong></p></td>
-<td><p>18.11 (1, 13)</p></td>
+<td><p>18.03 (1, 13)</p></td>
 <td><p>-0.56 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>1000</p></td>
 <td><p>hydrostatic</p></td>
 <td><p>17.76 (1, 13)</p></td>
-<td><p>17.85</p></td>
-<td><p>17.76 (1, 13)</p></td>
+<td><p>17.77</p></td>
+<td><p>17.69 (1, 13)</p></td>
 <td><p><strong>-0.5 %</strong></p></td>
-<td><p>17.67 (1, 13)</p></td>
+<td><p>17.59 (1, 13)</p></td>
 <td><p>-0.54 %</p></td>
 </tr>
 <tr class="row-even"><td><p>2000</p></td>
 <td><p>lateral</p></td>
 <td><p>12.44 (1, 12)</p></td>
-<td><p>12.57</p></td>
-<td><p>12.42 (1, 12)</p></td>
-<td><p><strong>-1.2 %</strong></p></td>
-<td><p>12.34 (1, 12)</p></td>
-<td><p>-0.65 %</p></td>
+<td><p>12.44</p></td>
+<td><p>12.30 (1, 12)</p></td>
+<td><p><strong>-1.1 %</strong></p></td>
+<td><p>12.22 (1, 12)</p></td>
+<td><p>-0.64 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>2000</p></td>
 <td><p>hydrostatic</p></td>
 <td><p>12.08 (1, 12)</p></td>
-<td><p>12.21</p></td>
-<td><p>12.06 (1, 12)</p></td>
+<td><p>12.09</p></td>
+<td><p>11.95 (1, 12)</p></td>
 <td><p><strong>-1.2 %</strong></p></td>
-<td><p>11.98 (1, 12)</p></td>
+<td><p>11.87 (1, 12)</p></td>
 <td><p>-0.63 %</p></td>
 </tr>
 <tr class="row-even"><td><p>3000</p></td>
 <td><p>lateral</p></td>
 <td><p>5.93 (1, 11)</p></td>
-<td><p>6.12</p></td>
-<td><p>5.86 (1, 11)</p></td>
+<td><p>5.94</p></td>
+<td><p>5.68 (1, 11)</p></td>
 <td><p><strong>-4.2 %</strong></p></td>
-<td><p>5.82 (1, 11)</p></td>
+<td><p>5.64 (1, 11)</p></td>
 <td><p>-0.76 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>3000</p></td>
 <td><p>hydrostatic</p></td>
 <td><p>5.73 (1, 11)</p></td>
-<td><p>5.91</p></td>
-<td><p>5.66 (1, 11)</p></td>
+<td><p>5.74</p></td>
+<td><p>5.49 (1, 11)</p></td>
 <td><p><strong>-4.3 %</strong></p></td>
-<td><p>5.62 (1, 11)</p></td>
+<td><p>5.45 (1, 11)</p></td>
 <td><p>-0.73 %</p></td>
 </tr>
 </tbody>
@@ -4669,49 +4675,49 @@ one pitch, every harmonic <span class="math notranslate nohighlight">\(n \le 42\
 <thead>
 <tr class="row-odd"><th class="head"><p>axial compression alone</p></th>
 <th class="head"><p>P, kg</p></th>
-<th class="head"><p>discrete (3764 kg) vs</p></th>
+<th class="head"><p>discrete (3741 kg) vs</p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p>test, [6]</p></td>
 <td><p>4025</p></td>
-<td><p>-6.5 %</p></td>
+<td><p>-7.1 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>linear smeared theory, SS3, [6]</p></td>
 <td><p>3687</p></td>
-<td><p>+2.1 %</p></td>
+<td><p>+1.5 %</p></td>
 </tr>
 <tr class="row-even"><td><p>linear smeared theory, SS4, [6]</p></td>
 <td><p>5425</p></td>
-<td><p>-30.6 %</p></td>
+<td><p>-31.0 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>linear smeared theory, C4 (clamped), [6]</p></td>
 <td><p>6489</p></td>
-<td><p>-42.0 %</p></td>
+<td><p>-42.3 %</p></td>
 </tr>
 <tr class="row-even"><td><p>equivalent end springs, [6]</p></td>
 <td><p>5340</p></td>
-<td><p>-29.5 %</p></td>
+<td><p>-29.9 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>perfect shell, [3]</p></td>
 <td><p>3918</p></td>
-<td><p>-3.9 %</p></td>
+<td><p>-4.5 %</p></td>
 </tr>
 <tr class="row-even"><td><p>smeared, nonlinear, [2]</p></td>
 <td><p>4052</p></td>
-<td><p>-7.1 %</p></td>
+<td><p>-7.7 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>discrete, nonlinear, [2]</p></td>
 <td><p>4113</p></td>
-<td><p>-8.5 %</p></td>
+<td><p>-9.0 %</p></td>
 </tr>
 <tr class="row-even"><td><p>Eq. (15), section of [2]</p></td>
 <td><p>3787</p></td>
-<td><p>-0.6 %</p></td>
+<td><p>-1.2 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>Eq. (15), strip, matched J</p></td>
-<td><p>3813</p></td>
-<td><p>-1.3 %</p></td>
+<td><p>3788</p></td>
+<td><p>-1.2 %</p></td>
 </tr>
 </tbody>
 </table>
@@ -4725,7 +4731,7 @@ one pitch, every harmonic <span class="math notranslate nohighlight">\(n \le 42\
 <img alt="../_images/notebooks_weller1977_stiffened_cylinder_buckling_43_5.png" src="../_images/notebooks_weller1977_stiffened_cylinder_buckling_43_5.png" />
 </div>
 </div>
-<p><strong>Case B</strong> (<code class="docutils literal notranslate"><span class="pre">card1966_stiffened_cylinder_buckling.ipynb</span></code>, cylinder 1, SS, membrane): this repository gives 1144 lb/in (20.43 kg/mm) with the section of Card and Jones, where [2] reports 20.39 kg/mm smeared and 21.45 kg/mm discrete (+5.2 %); 1 lb/in = 0.017858 kg/mm.</p>
+<p><strong>Case B</strong> (<code class="docutils literal notranslate"><span class="pre">card1966_stiffened_cylinder_buckling.ipynb</span></code>, cylinder 1, SS, membrane): the discrete model of this repository gives 1133 lb/in (20.23 kg/mm) and equation (15) with the section of Card and Jones 1144 lb/in (20.43 kg/mm), where [2] reports 20.39 kg/mm smeared and 21.45 kg/mm discrete (+5.2 %); 1 lb/in = 0.017858 kg/mm.</p>
 </section>
 <section id="Discussion">
 <h2>Discussion<a class="headerlink" href="#Discussion" title="Link to this heading">#</a></h2>
@@ -4733,43 +4739,44 @@ one pitch, every harmonic <span class="math notranslate nohighlight">\(n \le 42\
 <li><p><strong>Input.</strong> Equation (15) of [4] with the stringer properties of Table 1 of [1] reproduces the SS3 loads of [1] within 0.14 % for the five shells, so the section, the material and the number of stringers are read as Weller and Singer read them. The stringers are rectangles; their torsion constant <span class="math notranslate nohighlight">\(I_{t1}\)</span> is that of the rectangle.</p></li>
 <li><p><strong>General instability (AS-34, AS-35, case D; :math:`theta = 0.47`, :math:`b/sqrt{Rh}
 = 1.6`).</strong> The discrete model buckles in the general mode <span class="math notranslate nohighlight">\((m, n) = (1,
-11)\)</span> of the smeared theory, 1.2 % below equation (15) for the same plate strip with the matched twisting stiffness (2.1 to 2.2 % with the plate twisting stiffness). This is the discreteness gap at this spacing: one to two percent. Against the SS3 loads of [1] (for the rectangle) the discrete model is 0.6 % below; the overlap of the strip with the skin and its centroid at <span class="math notranslate nohighlight">\(H_s/2\)</span> instead of <span class="math notranslate nohighlight">\(e_1\)</span> make equation (15) for the strip 0.8 % higher than for the rectangle. The tests are at
-82 and 84 % of SS3 (the “linearity” of [1]), +18 and +22 % from the discrete model: the difference between test and theory is the imperfection sensitivity discussed in [1], not the discreteness of the stringers.</p></li>
-<li><p><strong>Panel instability (AS-27; :math:`theta = 0.79` to 0.81).</strong> The lowest mode of the discrete model is local: the skin between the stringers buckles with one half-wave per bay (<span class="math notranslate nohighlight">\(n = n_s/2 = 28\)</span>) and nine axial half-waves, at 4.13 to 4.54 kg/mm, 18.5 to 25.6 % below the general instability of the smeared theory, which cannot represent this mode. This is the case of a large “gap” in the literature: Poorveis and Kabir found their discrete value 30 % below their smeared one for AS-27M2 and
-attributed it to panel instability ([2], p. 119). The discrete model of this notebook is +4.2 % from the test of AS-27M2 and +6.8 % from the discrete value of [2] (whose model includes the nonlinear pre-buckling deformation and transverse shear); the three tests of the nearly equal AS-27 shells scatter from 4.36 to 5.17 kg/mm, and the model is -13.0, +4.2 and -13.9 % from them. The local load is almost independent of the twisting stiffness of the stringers (+0.9 to +1.1 % from matched to plate
-<span class="math notranslate nohighlight">\(J\)</span>), whereas the general-instability load of the smeared theory rises by 44 % with the plate twisting stiffness: with an unmatched plate strip the apparent gap would be 43 to 48 %. In the model the skin bay is the whole pitch <span class="math notranslate nohighlight">\(b = 13.5\)</span> mm, the stringer root being a line; the real stringers are 1.53 mm wide (11 % of the pitch), which leaves a narrower skin panel and would raise the local load (a plate-buckling load scales with the inverse square of the panel width:
+11)\)</span> of the smeared theory, 1.2 % below equation (15) for the same plate strip with the matched twisting stiffness (1.9 and 2.0 % with the plate twisting stiffness). This is the discreteness gap at this spacing: one to two percent. Against the SS3 loads of [1], for the same rectangle, the discrete model is 1.4 % (AS-34) and 1.3 % (AS-35) below. The tests are at 82 and 84 % of SS3 (the “linearity” of [1]), +21 and +17 % from the discrete model: the difference between test and theory is the
+imperfection sensitivity discussed in [1], not the discreteness of the stringers.</p></li>
+<li><p><strong>Panel instability (AS-27; :math:`theta = 0.79` to 0.81).</strong> The lowest mode of the discrete model is local: the skin between the stringers buckles with one half-wave per bay (<span class="math notranslate nohighlight">\(n = n_s/2 = 28\)</span>) and nine axial half-waves, at 4.00 to 4.39 kg/mm, 20.9 to 27.7 % below the general instability of the smeared theory, which cannot represent this mode. This is the case of a large “gap” in the literature: Poorveis and Kabir found their discrete value 30 % below their smeared one for AS-27M2 and
+attributed it to panel instability ([2], p. 119). The discrete model of this notebook is +0.9 % from the test of AS-27M2 and +3.4 % from the discrete value of [2] (whose model includes the nonlinear pre-buckling deformation and transverse shear); the three tests of the nearly equal AS-27 shells scatter from 4.36 to 5.17 kg/mm, and the model is -15.8, +0.9 and -16.7 % from them. The local load is almost independent of the twisting stiffness of the stringers (+0.9 to +1.0 % from matched to plate
+<span class="math notranslate nohighlight">\(J\)</span>), whereas the general-instability load of the smeared theory rises by 40 % with the plate twisting stiffness: with an unmatched plate strip the apparent gap would be 43 to 48 %. In the model the skin bay is the whole pitch <span class="math notranslate nohighlight">\(b = 13.5\)</span> mm, the stringer root being a line; the real stringers are 1.53 mm wide (11 % of the pitch), which leaves a narrower skin panel and would raise the local load (a plate-buckling load scales with the inverse square of the panel width:
 <span class="math notranslate nohighlight">\((13.53/12.0)^2 = 1.27\)</span> for the free width, an estimate, not a computed value).</p></li>
-<li><p><strong>Case D of [2]</strong> (85 stringers, from Shen, Zhou and Chen [3]): discrete 4.988 kg/mm, -1.3 % from equation (15) for the same strip, -6.5 % from the test of shell AB6 of Singer and Abramovich [6], cited by [3] and [2]. Poorveis and Kabir give the discrete value 1.5 % <em>above</em> the smeared one (5.450 and 5.370 kg/mm); their smeared nonlinear value is 7 % above equation (15) with their own section (5.018 kg/mm), so the difference between their two models and the linear theory is larger than the
-discreteness effect found here. Case B of [2] (cylinder 1 of Card and Jones, discrete 5.2 % above smeared in [2]): both implementations of the card1966 notebooks give the discrete simply supported membrane load within 0.1 % of the smeared <span class="math notranslate nohighlight">\(\bar{N}_s\)</span>.</p></li>
+<li><p><strong>Case D of [2]</strong> (85 stringers, from Shen, Zhou and Chen [3]): discrete 4.958 kg/mm, -1.2 % from equation (15) for the same strip, -7.1 % from the test of shell AB6 of Singer and Abramovich [6], cited by [3] and [2]. Poorveis and Kabir give the discrete value 1.5 % <em>above</em> the smeared one (5.450 and 5.370 kg/mm); their smeared nonlinear value is 7 % above equation (15) with their own section (5.018 kg/mm), so the difference between their two models and the linear theory is larger than the
+discreteness effect found here. Case B of [2] (cylinder 1 of Card and Jones, discrete 5.2 % above smeared in [2]): the discrete simply supported membrane load of the card1966 notebook of this repository is 1.0 % below equation (15) for the section of Card and Jones.</p></li>
 <li><p><strong>Case C of [2] (shell DUD-8 of [5], external pressure; :math:`theta =
-0.48`).</strong> Every loading buckles in the general mode <span class="math notranslate nohighlight">\((m, n) = (1, 11)\)</span> of the smeared theory (the tests: <span class="math notranslate nohighlight">\(n = 10\)</span> and 9), and the discrete model is within 0.4 % of equation (15) for the same strip (matched <span class="math notranslate nohighlight">\(J\)</span>; 0.3 % with the plate <span class="math notranslate nohighlight">\(J\)</span>): the stringers carry no hoop force, so the pressure part of the buckling load has no discreteness gap at this spacing, whereas the axial run 4 of the same shell gives -1.3 %, as AS-34 and AS-35. With the section of [2], equation (15) is
-within 0.6 to 0.8 % (lateral) and -0.7 to -0.9 % (hydrostatic) of the SS3 predictions of [5] (+2.7 % for run 4), so these do not tell which pressure [5] computed; the end load of hydrostatic pressure lowers <span class="math notranslate nohighlight">\(q\)</span> by 1.5 %. The discrete model (matched <span class="math notranslate nohighlight">\(J\)</span>) is -0.6, -1.2 and -2.5 % (lateral) or -2.1, -2.7 and -3.9 % (hydrostatic) from the tests of runs 1 to 3 (13.55, 12.3, 11.10 kPa) and +5.8 % from the axial test. The tests are at 1.02 to 1.04 of the SS3 predictions of [5] (Table 4),
-whereas the actual ends, between SS3 and SS4, give 14.6, 14.2 and 13.3 kPa with the equivalent springs of [5]: the agreement of the SS3 model with the tests is a balance of a stiffer end restraint against imperfections, not a check of the model. The twisting stiffness enters directly: the plate <span class="math notranslate nohighlight">\(J\)</span> raises <span class="math notranslate nohighlight">\(q\)</span> by 6.4 %. The nonlinear values of [2] bracket the tests: smeared -2.9 and -1.4 %, discrete +9.2 and +14.4 %, the discrete 12.5 and 16.0 % above the smeared, whereas here
-discrete and smeared agree; the discrete model here is 9.0 to 16.0 % below the discrete values of [2].</p></li>
+0.48`).</strong> Every loading buckles in the general mode <span class="math notranslate nohighlight">\((m, n) = (1, 11)\)</span> of the smeared theory (the tests: <span class="math notranslate nohighlight">\(n = 10\)</span> and 9), and the discrete model is within 0.4 % of equation (15) for the same strip (matched <span class="math notranslate nohighlight">\(J\)</span>; 0.2 % with the plate <span class="math notranslate nohighlight">\(J\)</span>): the stringers carry no hoop force, so the pressure part of the buckling load has no discreteness gap at this spacing, whereas the axial run 4 of the same shell gives -1.3 %, as AS-34 and AS-35. With the section of [2], equation (15) is
+within 0.6 to 0.8 % (lateral) and -0.7 to -0.9 % (hydrostatic) of the SS3 predictions of [5] (+2.7 % for run 4), so these do not tell which pressure [5] computed; the end load of hydrostatic pressure lowers <span class="math notranslate nohighlight">\(q\)</span> by 1.5 %. The discrete model (matched <span class="math notranslate nohighlight">\(J\)</span>) is -0.9, -1.6 and -2.8 % (lateral) or -2.4, -3.0 and -4.3 % (hydrostatic) from the tests of runs 1 to 3 (13.55, 12.3, 11.10 kPa) and +5.0 % from the axial test. The tests are at 1.02 to 1.04 of the SS3 predictions of [5] (Table 4),
+whereas the actual ends, between SS3 and SS4, give 14.6, 14.2 and 13.3 kPa with the equivalent springs of [5]: the agreement of the SS3 model with the tests is a balance of a stiffer end restraint against imperfections, not a check of the model. The twisting stiffness enters directly: the plate <span class="math notranslate nohighlight">\(J\)</span> raises <span class="math notranslate nohighlight">\(q\)</span> by 5.2 % (run 1) to 6.5 % (run 3). The nonlinear values of [2] bracket the tests: smeared -2.9 and -1.4 %, discrete +9.2 and +14.4 %, the discrete 12.5 and 16.0 % above the
+smeared, whereas here discrete and smeared agree; the discrete model here is 9.3 to 16.3 % below the discrete values of [2].</p></li>
 <li><p><strong>Live pressure (case C).</strong> The load stiffness of the follower pressure is symmetric here, its skew part being <span class="math notranslate nohighlight">\(5 \times 10^{-17}\)</span> of its norm for the matrices of a harmonic (ends with <span class="math notranslate nohighlight">\(w = 0\)</span>, cyclic sector edges; the matrix of the sector alone, whose edges are free, has a skew part of 0.46, which the cyclic constraints cancel), as the condition of Hibbitt (1979) and Schweizerhof and Ramm (1984, Table 2) says for a uniform pressure on a surface whose edges have <span class="math notranslate nohighlight">\(w = 0\)</span> or a
-zero normal displacement; the unsymmetric solver returns the same real eigenvalues. The live pressure lowers <span class="math notranslate nohighlight">\(q\)</span> by 0.78 to 0.79 % for every run, lateral and hydrostatic, in the same mode <span class="math notranslate nohighlight">\((m, n) = (1, 11)\)</span>: runs 1 to 3 13.36, 12.05, 10.74 kPa (lateral) and 13.17, 11.88, 10.58 kPa (hydrostatic), -1.4, -2.0 and -3.2 % (lateral) or -2.8, -3.4 and -4.6 % (hydrostatic) from the tests. The live lateral values are within 0.5 % of the SS3 predictions of [5], the live hydrostatic ones -1.0
-to -1.1 %. Neither [2] nor [5] says which of the four variants it computed; they span 2.3 %, less than the effect of the end restraint (the equivalent springs of [5] give 10 to 24 % more than SS3).</p></li>
-<li><p><strong>Interaction curve of DUD-8.</strong> Up to <span class="math notranslate nohighlight">\(P = 8\)</span> kN the discrete model follows equation (15) for the same strip within 0.6 %; at <span class="math notranslate nohighlight">\(P = 16\)</span> and 24 kN (7.85 and 4.64 kPa lateral, 7.71 and 4.55 kPa hydrostatic), where the mode becomes <span class="math notranslate nohighlight">\((1, 10)\)</span>, the gap is -0.4 and -2.2 %, against -1.3 % under axial compression alone. Divided by its own values under pressure alone and axial load alone, the discrete curve lies on the perfect-shell curve of Shen, Zhou and Chen [3] (Fig. 3(a)) within
+zero normal displacement; the unsymmetric solver returns the same real eigenvalues. The live pressure lowers <span class="math notranslate nohighlight">\(q\)</span> by 0.78 to 0.79 % for every run, lateral and hydrostatic, in the same mode <span class="math notranslate nohighlight">\((m, n) = (1, 11)\)</span>: runs 1 to 3 13.32, 12.01, 10.70 kPa (lateral) and 13.13, 11.83, 10.54 kPa (hydrostatic), -1.7, -2.4 and -3.6 % (lateral) or -3.1, -3.8 and -5.0 % (hydrostatic) from the tests. The live lateral values are within 0.2 % of the SS3 predictions of [5], the live hydrostatic ones -1.3
+to -1.5 %. Neither [2] nor [5] says which of the four variants it computed; they span 2.3 to 2.4 %, less than the effect of the end restraint (the equivalent springs of [5] give 10 to 24 % more than SS3).</p></li>
+<li><p><strong>Interaction curve of DUD-8.</strong> Up to <span class="math notranslate nohighlight">\(P = 8\)</span> kN the discrete model follows equation (15) for the same strip within 0.4 %; at <span class="math notranslate nohighlight">\(P = 16\)</span> and 24 kN (7.78 and 4.57 kPa lateral, 7.64 and 4.49 kPa hydrostatic), where the mode becomes <span class="math notranslate nohighlight">\((1, 10)\)</span>, the gap is -0.4 and -2.2 %, against -1.3 % under axial compression alone. Divided by its own values under pressure alone and axial load alone, the discrete curve lies on the perfect-shell curve of Shen, Zhou and Chen [3] (Fig. 3(a)) within
 the reading precision (0.01), slightly outside the straight line <span class="math notranslate nohighlight">\(R_x + R_y =
 1\)</span>, and so does equation (15): the shape of the interaction curve of this shell is the same in the linear smeared theory, the discrete model and the boundary-layer theory of [3]. The tests of [5], as plotted by [3], lie on the curves, except the axial test (<span class="math notranslate nohighlight">\(R_x = 0.93\)</span>).</p></li>
-<li><p><strong>Case D under combined loading.</strong> Neither [2] nor [3] gives a pressure or combined-loading value for this shell; the interaction curve here is a prediction. Under pressure alone the discrete model buckles in <span class="math notranslate nohighlight">\((1, 14)\)</span>; at <span class="math notranslate nohighlight">\(P = 0\)</span>, 1000, 2000 and 3000 kg (dead pressure) 23.31, 18.21, 12.42 and 5.86 kPa lateral and 22.81, 17.76, 12.06 and 5.66 kPa hydrostatic, the mode going to <span class="math notranslate nohighlight">\(n = 13\)</span>, 12 and 11 and the gap against equation (15) for the same strip -0.2, -0.4, -1.2 and -4.2 %
-as the axial share grows (axial compression alone -1.3 %); the live pressure lowers <span class="math notranslate nohighlight">\(q\)</span> by 0.47 to 0.76 %. Axial compression alone, 3764 kg: -6.5 % from the test of [6] (4025 kg), -3.9 % from the perfect shell of [3] (3918 kg), +2.1 % from the SS3 load of the linear smeared theory of [6] (3687 kg; equation (15) with the section of [2] gives 3787 kg) and -8.5 % from the discrete value of [2]. [6] gives 5425 kg for SS4, 6489 kg for clamped C4 ends (76 % above SS3) and 5340 kg with the
-equivalent end springs of its vibration correlation technique, 1.6 % below SS4: [3] calls the ends “close to clamped” (p. 55), the vibrations of [6] place them near SS4, and the test is at 0.75 of that load. The ratio columns of Table 1 of [3] are <span class="math notranslate nohighlight">\(\varrho_{SS3}\)</span> and <span class="math notranslate nohighlight">\(\varrho_{C4}\)</span> of [6] (4025/3687 = 1.092, 4025/6489 = 0.620).</p></li>
+<li><p><strong>Case D under combined loading.</strong> Neither [2] nor [3] gives a pressure or combined-loading value for this shell; the interaction curve here is a prediction. Under pressure alone the discrete model buckles in <span class="math notranslate nohighlight">\((1, 14)\)</span>; at <span class="math notranslate nohighlight">\(P = 0\)</span>, 1000, 2000 and 3000 kg (dead pressure) 23.25, 18.13, 12.30 and 5.68 kPa lateral and 22.76, 17.69, 11.95 and 5.49 kPa hydrostatic, the mode going to <span class="math notranslate nohighlight">\(n = 13\)</span>, 12 and 11 and the gap against equation (15) for the same strip -0.2, -0.4 to -0.5, -1.1 to
+-1.2 and -4.2 to -4.3 % as the axial share grows (axial compression alone -1.2 %); the live pressure lowers <span class="math notranslate nohighlight">\(q\)</span> by 0.47 to 0.76 %. Axial compression alone, 3741 kg: -7.1 % from the test of [6] (4025 kg), -4.5 % from the perfect shell of [3] (3918 kg), +1.5 % from the SS3 load of the linear smeared theory of [6] (3687 kg; equation (15) with the section of [2] gives 3787 kg) and -9.0 % from the discrete value of [2]. [6] gives 5425 kg for SS4, 6489 kg for clamped C4 ends (76 % above SS3)
+and 5340 kg with the equivalent end springs of its vibration correlation technique, 1.6 % below SS4: [3] calls the ends “close to clamped” (p. 55), the vibrations of [6] place them near SS4, and the test is at 0.75 of that load. The ratio columns of Table 1 of [3] are <span class="math notranslate nohighlight">\(\varrho_{SS3}\)</span> and <span class="math notranslate nohighlight">\(\varrho_{C4}\)</span> of [6] (4025/3687 = 1.092, 4025/6489 = 0.620).</p></li>
 <li><p><strong>Shell DUD-10 of [5] (twin of DUD-8, combined loading in the reversed sequence; :math:`theta = 0.47`).</strong> The data of Table 1 of [5] are consistent (<span class="math notranslate nohighlight">\(R = 120.12\)</span> mm from <span class="math notranslate nohighlight">\(L/R\)</span> and <span class="math notranslate nohighlight">\(b_1\)</span>; the rectangle <span class="math notranslate nohighlight">\(c_1 \times d_1\)</span> reproduces area, moment of inertia and eccentricity within 0.1 %); the torsion constant, not printed, is that of the rectangle (<span class="math notranslate nohighlight">\(G J/(bD) =
 7.32\)</span>; for DUD-8 the rectangle is +0.7 % from <span class="math notranslate nohighlight">\(G_1 J_1/(bD)\)</span> of [2]). Equation (15) with this section reproduces the SS3 predictions of [5] (Table 5) with lateral pressure within 0.7 to 0.9 % for runs 1 to 3 (13.72 kPa, 8.07 kN, 12.48 kPa against 13.6, 7.99, 12.4), and with hydrostatic pressure within -0.6 and -0.8 % for runs 1 and 3 but -5.4 % for run 2 (7.56 kN): run 2, at a fixed pressure, separates the two, and the SS3 values of [5] are those of lateral pressure; run 4, +2.7 % (34.58
-kN against 33.66 kN), as for DUD-8. The discrete model (matched <span class="math notranslate nohighlight">\(J\)</span>, converged to 0.07 %) buckles in <span class="math notranslate nohighlight">\((m, n) = (1, 11)\)</span> under pressure, <span class="math notranslate nohighlight">\((1, 9)\)</span> in axial compression, as the SS3 predictions of [5] (the tests: <span class="math notranslate nohighlight">\(n = 10\)</span>, 9, 9, 7), with the gap +0.3 to +0.4 % (run 1), +0.2 % (run 3), 0.0 % (run 2, in <span class="math notranslate nohighlight">\(P\)</span>) and -1.3 % (run 4): runs 1 to 4 13.81, 8.20, 12.55 kPa or kN lateral, 13.61, 7.70, 12.37 hydrostatic, 34.37 kN axial. Against the tests the model is +9.6, +11.1 %
-(lateral) and +8.0, +9.5 % (hydrostatic) for runs 1 and 3 and +7.4 % for run 4, whereas the test of run 2, 3.80 kN, is half of every prediction (<span class="math notranslate nohighlight">\(\varrho_{SS3} = 0.48\)</span> in [5]). Holding the pressure near its critical value amplifies any deficit: along the interaction curve <span class="math notranslate nohighlight">\(dP/dq \approx -3\)</span> kN/kPa, so 1 % less pressure capacity (0.14 kPa) costs about 0.4 kN of <span class="math notranslate nohighlight">\(P\)</span>, 5 % of the 8 kN; the line through the tests of runs 1 and 3 (12.6 kPa at <span class="math notranslate nohighlight">\(P = 0\)</span>, 11.3 kPa at 3.8 kN)
-reaches 11.1 kPa at 4.4 kN. The live pressure lowers <span class="math notranslate nohighlight">\(q\)</span> by 0.78 to 0.79 % (runs 1 and 3; live lateral within 0.7 % of the SS3 of [5]) and <span class="math notranslate nohighlight">\(P\)</span> of run 2 by 3.3 % (lateral, 7.93 kN) and 3.5 % (hydrostatic, 7.43 kN). The twisting stiffness enters as for DUD-8: the plate <span class="math notranslate nohighlight">\(J\)</span> raises <span class="math notranslate nohighlight">\(q\)</span> by 6.2 to 6.9 % and <span class="math notranslate nohighlight">\(P\)</span> of run 4 by 5.0 %; in equation (15), <span class="math notranslate nohighlight">\(J = 0\)</span> lowers run 1 by 12 % and run 2 from 8.07 to 2.98 kN, so run 2 is also the run most sensitive to the torsion
+kN against 33.66 kN), as for DUD-8. The discrete model (matched <span class="math notranslate nohighlight">\(J\)</span>, converged to 0.06 %) buckles in <span class="math notranslate nohighlight">\((m, n) = (1, 11)\)</span> under pressure, <span class="math notranslate nohighlight">\((1, 9)\)</span> in axial compression, as the SS3 predictions of [5] (the tests: <span class="math notranslate nohighlight">\(n = 10\)</span>, 9, 9, 7), with the gap +0.3 to +0.4 % (run 1), +0.2 % (run 3), +0.1 % (run 2, in <span class="math notranslate nohighlight">\(P\)</span>) and -1.3 % (run 4): runs 1 to 4 13.77, 8.07, 12.51 kPa or kN lateral, 13.56, 7.57, 12.33 hydrostatic, 34.12 kN axial. Against the tests the model is +9.3, +10.7 %
+(lateral) and +7.6, +9.1 % (hydrostatic) for runs 1 and 3 and +6.6 % for run 4, whereas the test of run 2, 3.80 kN, is half of every prediction (<span class="math notranslate nohighlight">\(\varrho_{SS3} = 0.48\)</span> in [5]). Holding the pressure near its critical value amplifies any deficit: along the interaction curve <span class="math notranslate nohighlight">\(dP/dq \approx -3\)</span> kN/kPa, so 1 % less pressure capacity (0.14 kPa) costs about 0.4 kN of <span class="math notranslate nohighlight">\(P\)</span>, 5 % of the 8 kN; the line through the tests of runs 1 and 3 (12.6 kPa at <span class="math notranslate nohighlight">\(P = 0\)</span>, 11.3 kPa at 3.8 kN)
+reaches 11.1 kPa at 4.4 kN. The live pressure lowers <span class="math notranslate nohighlight">\(q\)</span> by 0.78 to 0.79 % (runs 1 and 3; live lateral within 0.4 % of the SS3 of [5]) and <span class="math notranslate nohighlight">\(P\)</span> of run 2 by 3.3 % (lateral, 7.80 kN) and 3.6 % (hydrostatic, 7.30 kN). The twisting stiffness enters as for DUD-8: the plate <span class="math notranslate nohighlight">\(J\)</span> raises <span class="math notranslate nohighlight">\(q\)</span> by 5.1 to 5.6 % and <span class="math notranslate nohighlight">\(P\)</span> of run 4 by 4.1 %; in equation (15), <span class="math notranslate nohighlight">\(J = 0\)</span> lowers run 1 by 12 % and run 2 from 8.07 to 2.98 kN, so run 2 is also the run most sensitive to the torsion
 constant that [5] does not print; <span class="math notranslate nohighlight">\(R = 119.95\)</span> mm changes equation (15) by 0.3 % or less (1.1 to 1.3 % for run 2). Divided by its own pure-load values the discrete curve (hydrostatic or lateral) lies on the perfect-shell curve of Fig. 3(b) of [3] within 0.012, and 0.023 at <span class="math notranslate nohighlight">\(R_y =
 0.8\)</span>, about the reading precision (0.02); the tests of [5] as plotted by [3] are shown as read.</p></li>
-<li><p><strong>Summary of the gap.</strong> With closely spaced stringers that buckle in a general mode, the discrete model is 1 to 2 % below the smeared theory of the same section; when the skin between the stringers is prone to panel buckling (<span class="math notranslate nohighlight">\(\theta &gt; 0.64\)</span>), the discrete model buckles locally, 19 to 26 % below the smeared general instability. Weller and Singer write that the discreteness “has also been studied and found to be negligible for closely spaced stiffened cylinders except for unusual
+<li><p><strong>Summary of the gap.</strong> With closely spaced stringers that buckle in a general mode, the discrete model is 1 to 2 % below the smeared theory of the same section; when the skin between the stringers is prone to panel buckling (<span class="math notranslate nohighlight">\(\theta &gt; 0.64\)</span>), the discrete model buckles locally, 21 to 28 % below the smeared general instability. Weller and Singer write that the discreteness “has also been studied and found to be negligible for closely spaced stiffened cylinders except for unusual
 geometries” (p. 722); the AS-27 shells are such a geometry by design.</p></li>
-<li><p><strong>The panels implementation of this case</strong> (<code class="docutils literal notranslate"><span class="pre">panels/notebooks/weller1977_blade_cylinder_buckling.ipynb</span></code>: half cylinder of curved Sanders skin panels and <code class="docutils literal notranslate"><span class="pre">plate_clpt_gl</span></code> blades, matched and plate <span class="math notranslate nohighlight">\(J\)</span>, 20 x 10 x 5 terms) starts the blade at the outer surface of the skin, <span class="math notranslate nohighlight">\(H_s = h_s\)</span> (the rectangle of [1] on the skin), where the stringer plate here starts at the middle surface of the skin, <span class="math notranslate nohighlight">\(H_s = h_s + h/2\)</span>, overlapping half the skin thickness, with the larger area and
-radial bending stiffness. It gives the same modes, and its loads are 1.2 % lower in the general modes and 3.3 to 3.4 % lower in the local modes of the AS-27 shells: AS-27M1/M2/M3 4.001, 4.390, 4.307 kg/mm (here 4.134, 4.540, 4.453); AS-34 and AS-35 4.471 and 4.416 (here 4.526 and 4.470); case D 4.928 (whole cylinder; here 4.988). Its gaps, against equation (15) for its own strip, are -1.6 and -1.7 % (AS-34, AS-35) and -1.8 % (case D) with the matched <span class="math notranslate nohighlight">\(J\)</span>, -21.0 to -27.8 % for the AS-27
-shells. Case C (external pressure, 84 stringers, half cylinder, 24 x 10 x 5 terms): runs 1 to 3 13.37, 12.04, 10.72 kPa lateral and 13.17, 11.87, 10.56 kPa hydrostatic (here 13.47, 12.15, 10.83 and 13.27, 11.97, 10.67; 0.8 to 1.0 % apart), gaps -0.1 to -0.6 %; run 4 33.45 kN (here 33.84 kN). Live pressure (case C): 13.26, 11.95, 10.64 kPa lateral and 13.07, 11.77, 10.48 kPa hydrostatic (here 13.36, 12.05, 10.74 and 13.17, 11.88, 10.58), the same -0.78 to -0.79 % from the dead pressure;
-<span class="math notranslate nohighlight">\(P = 16\)</span> and 24 kN: 7.71 and 4.50 kPa lateral, 7.57 and 4.42 kPa hydrostatic (here 7.85, 4.64, 7.71, 4.55; 1.8 to 3.1 % apart). Case D under combined loading, lateral, <span class="math notranslate nohighlight">\(P = 0\)</span> to 3000 kg: dead 23.11, 17.98, 12.14, 5.52 kPa, live 22.99, 17.88, 12.06, 5.47 kPa (here 23.31, 18.21, 12.42, 5.86 and 23.19, 18.11, 12.34, 5.82): 0.9 to 2.3 % apart up to 2000 kg and 6.2 to 6.4 % at 3000 kg, where its gap is -7.1 % (here -4.2 %), as for the axial load alone (-1.8 %, here -1.3 %). DUD-10
-(half cylinder, 24 x 10 x 5 terms, matched <span class="math notranslate nohighlight">\(J\)</span>): runs 1 to 4 13.70, 7.88, 12.45 kPa or kN lateral and 13.50, 7.38, 12.26 hydrostatic, 33.97 kN axial (here 13.81, 8.20, 12.55, 13.61, 7.70, 12.37 and 34.37), gaps -0.1 to -0.3 % under pressure, -2.3 to -2.4 % in <span class="math notranslate nohighlight">\(P\)</span> of run 2 and -1.8 % axial (here +0.2 to +0.4 %, 0.0 % and -1.3 %): the 0.8 to 0.9 % between the two pressures becomes 4.1 to 4.3 % in <span class="math notranslate nohighlight">\(P\)</span> of run 2; live pressure -0.78 to -0.79 % in <span class="math notranslate nohighlight">\(q\)</span> and -3.41 and -3.65 % in
-<span class="math notranslate nohighlight">\(P\)</span> of run 2 (here -3.3 to -3.5 %); its normalized curve lies on Fig. 3(b) of [3] within 0.012, 0.023 at <span class="math notranslate nohighlight">\(R_y = 0.8\)</span> (here the same).</p></li>
+<li><p><strong>The panels implementation of this case</strong> (<code class="docutils literal notranslate"><span class="pre">panels/notebooks/weller1977_blade_cylinder_buckling.ipynb</span></code>: half cylinder of curved Sanders skin panels and <code class="docutils literal notranslate"><span class="pre">plate_clpt_gl</span></code> blades, matched and plate <span class="math notranslate nohighlight">\(J\)</span>, 20 x 10 x 5 terms) models the same stringer: the blade is the rectangle of [1], from the outer surface of the skin, <span class="math notranslate nohighlight">\(H_s = h_s\)</span>, as the stringer plate here, so that equation (15) for the strip is the same in both. It gives the same modes, and its loads are within 0.1 % in the local
+modes of the AS-27 shells and 0.4 to 0.6 % lower in the general modes: AS-27M1/M2/M3 4.001, 4.390, 4.307 kg/mm (here 4.004, 4.394, 4.310); AS-34 and AS-35 4.471 and 4.416 (here 4.491 and 4.436); case D 4.928 (whole cylinder; here 4.958). Its gaps, against equation (15) for the strip, are -1.6 and -1.7 % (AS-34, AS-35) and -1.8 % (case D) with the matched <span class="math notranslate nohighlight">\(J\)</span> (here -1.2 %), -21.0 to -27.8 % for the AS-27 shells (here -20.9 to -27.7 %). Case C (external pressure, 84 stringers, half
+cylinder, 24 x 10 x 5 terms): runs 1 to 3 13.37, 12.04, 10.72 kPa lateral and 13.17, 11.87, 10.56 kPa hydrostatic (here 13.43, 12.11, 10.78 and 13.23, 11.93, 10.63; 0.4 to 0.7 % apart), gaps -0.1 to -0.6 % (here 0.0 to +0.4 %); run 4 33.45 kN (here 33.60 kN, 0.4 % apart). Live pressure (case C): 13.26, 11.95, 10.64 kPa lateral and 13.07, 11.77, 10.48 kPa hydrostatic (here 13.32, 12.01, 10.70 and 13.13, 11.83, 10.54), the same -0.78 to -0.79 % from the dead pressure; <span class="math notranslate nohighlight">\(P = 16\)</span> and 24 kN:
+7.71 and 4.50 kPa lateral, 7.57 and 4.42 kPa hydrostatic (here 7.78, 4.57, 7.64, 4.49; 0.9 to 1.6 % apart). Case D under combined loading, lateral, <span class="math notranslate nohighlight">\(P = 0\)</span> to 3000 kg: dead 23.11, 17.98, 12.14, 5.52 kPa, live 22.99, 17.88, 12.06, 5.47 kPa (here 23.25, 18.13, 12.30, 5.68 and 23.14, 18.03, 12.22, 5.64): 0.6 to 1.3 % apart up to 2000 kg and 2.8 to 3.0 % at 3000 kg, where its gap is -7.1 % (here -4.2 %), as for the axial load alone (-1.8 %, here -1.2 %). DUD-10 (half cylinder, 24 x 10 x 5
+terms, matched <span class="math notranslate nohighlight">\(J\)</span>): runs 1 to 4 13.70, 7.88, 12.45 kPa or kN lateral and 13.50, 7.38, 12.26 hydrostatic, 33.97 kN axial (here 13.77, 8.07, 12.51, 13.56, 7.57, 12.33 and 34.12), gaps -0.1 to -0.3 % under pressure, -2.3 to -2.4 % in <span class="math notranslate nohighlight">\(P\)</span> of run 2 and -1.8 % axial (here +0.2 to +0.4 %, +0.1 % and -1.3 %): the 0.4 to 0.6 % between the two pressures becomes 2.4 to 2.5 % in <span class="math notranslate nohighlight">\(P\)</span> of run 2; live pressure -0.78 to -0.79 % in <span class="math notranslate nohighlight">\(q\)</span> and -3.41 and -3.65 % in <span class="math notranslate nohighlight">\(P\)</span> of run 2 (here
+-3.33 and -3.56 %); its normalized curve lies on Fig. 3(b) of [3] within 0.012, 0.023 at <span class="math notranslate nohighlight">\(R_y = 0.8\)</span> (here the same). The remaining differences, a few tenths of a percent in the general modes, lie between two discretizations of the same section (Ritz functions on curved panels and blades with penalty connections, against BFSC elements on one stringer pitch with the offset tie of the root) and are not separated here; the <code class="docutils literal notranslate"><span class="pre">KG_inplane</span></code> of the panels blades leaves out the in-plane
+geometric-stiffness term <span class="math notranslate nohighlight">\(N_{xx} U_{,X}^2\)</span>, which would, if anything, raise the panels loads.</p></li>
 </ul>
 </section>
 </section>

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Changelog &#8212; bfsccylinder 0.7.4 documentation</title>
+    <title>Changelog &#8212; bfsccylinder 0.7.5 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=020ce317"></script>
+    <script src="_static/documentation_options.js?v=a674670e"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -51,7 +51,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.7.4" />
+  <meta name="docsearch:version" content="0.7.5" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -119,7 +119,7 @@
   
   
   
-    <p class="title logo__title">bfsccylinder 0.7.4 documentation</p>
+    <p class="title logo__title">bfsccylinder 0.7.5 documentation</p>
   
 </a></div>
     
@@ -789,10 +789,34 @@
 
 The dates of the released versions are those of their tagged commits.
 
-<span class="gu">## 0.7.4 (2026-11-28)</span>
+<span class="gu">## 0.7.5 (2026-11-30)</span>
 
 <span class="gu">### Tutorials</span>
 
+<span class="k">-</span><span class="w"> </span>The stringers of the notebook modules start at the skin surface, as in
+  the panels implementations of the same cases: in
+  <span class="sb">`notebooks/blade_cylinder_sector.py`</span> the blade plate goes from the skin
+  surface on the side of the stringer to the tip, and in
+  <span class="sb">`notebooks/z_cylinder_sector.py`</span> the web of the Z goes from the face of
+  the attached flange to the middle surface of the free flange, without
+  overlap with the skin. The root nodes are tied to the skin nodes through
+  the rigid offset of the Kirchhoff-Love normal, <span class="sb">`U = u - e w,x`</span>, <span class="sb">`V = w`</span>,
+  <span class="sb">`W = v + e beta_y`</span>, <span class="sb">`W,Y = beta_y`</span>; <span class="sb">`U,X`</span> of the root stays free and the
+  axial tie holds along the root through a penalty energy (<span class="sb">`root_penalty`</span>,
+  loads within 1e-5 for penalty factors from 1e3 to 1e5). The notebooks
+  <span class="sb">`card1966_stiffened_cylinder_buckling`</span>,
+  <span class="sb">`peterson1959_stiffened_cylinder_buckling`</span>,
+  <span class="sb">`sewall1968_stiffened_cylinder_frequencies`</span>,
+  <span class="sb">`singer1971_stiffened_cylinder_buckling`</span> and
+  <span class="sb">`weller1977_stiffened_cylinder_buckling`</span> use these models and the
+  smeared references of the same sections, are executed with them and
+  stored. Under axial compression their critical loads are within 1.3 %
+  of those of the panels implementations of the same cases (Card and
+  Jones, cylinders 1 to 4: 2020, 970, 2576 and 1192 lb/in clamped), and
+  within 3 % under the combined loads of Weller et al.
+<span class="k">-</span><span class="w"> </span><span class="sb">`moore1944_ring_cylinders.ipynb`</span> scans the wave numbers <span class="sb">`n`</span> up to
+  <span class="sb">`nslices/2`</span> only, the Bloch indices <span class="sb">`n`</span> and <span class="sb">`nslices - n`</span> giving the same
+  critical stress.
 <span class="k">-</span><span class="w"> </span>New tutorial <span class="sb">`doc/source/tutorials/simo1990_cylinder_postbuckling.ipynb`</span>,
   with its module <span class="sb">`simo1990_cylinder.py`</span>: the post-buckling of the axially
   compressed cylinder of Simo, Fox and Rifai (1990), Section 6.3.4 and Fig.
@@ -855,8 +879,8 @@ The dates of the released versions are those of their tagged commits.
   and the free flange as <span class="sb">`BFSCPlate2D`</span> plates of bfscplate2d), clamped or
   simply supported ends and the membrane pre-buckling state. Cylinders 1
   and 2 of NASA Memo 2-12-59L (120 internal stringers, <span class="sb">`R`</span> = 23.74 in)
-  buckle at 2128.4 and 3196.1 lb/in with 12 and 13 circumferential waves
-  (coarse mesh); the measured loads, 270 and 413 kips, are 85.0 and 86.6 %
+  buckle at 2112.8 and 3185.3 lb/in with 12 and 13 circumferential waves
+  (coarse mesh); the measured loads, 270 and 413 kips, are 85.7 and 86.9 %
   of these, inside the range of the tests of NASA TN D-3639, Table I,
   against their clamped smeared theory (71 to 96 %). No test of this
   repository imports bfscplate2d.
@@ -893,6 +917,11 @@ The dates of the released versions are those of their tagged commits.
 
 <span class="gu">### Tests</span>
 
+<span class="k">-</span><span class="w"> </span><span class="sb">`tests/test_linear_buckling.py`</span> and <span class="sb">`tests/test_sanders_linear_buckling.py`</span>
+  (cylinder Z18) check each element against its own stored value within
+  1e-6: -228471.4179756886 N (Donnell-type) and -228470.66022023273 N
+  (Sanders-type), 3.3e-6 apart, with a direct solver for the linear static
+  solution and the <span class="sb">`lobpcg`</span> tolerance 1e-8.
 <span class="k">-</span><span class="w"> </span>New <span class="sb">`tests/test_schweizerhof1984_cylinder.py`</span>, about 20 s: the identities
   of the imperfect shell under the follower pressure for both kinematics,
   <span class="sb">`k_c`</span> and <span class="sb">`k_f`</span> of shell 1, B1, within 0.5 % of Table 4 with <span class="sb">`n = 3`</span>, and
@@ -936,9 +965,6 @@ The dates of the released versions are those of their tagged commits.
   <span class="sb">`tests/test_follower_pressure_validation.py`</span>; Arbocz and Starnes (2002)
   in the References of <span class="sb">`tests/test_nonlinear_axial_compression.py`</span> and
   <span class="sb">`tests/test_sanders_nonlinear_axial_compression.py`</span>;
-  <span class="sb">`tests/test_sanders_linear_buckling.py`</span> says that its reference is the
-  value stored in the test with the Donnell-type kinematics (the two
-  kinematics differ by 6.6e-6 for this cylinder);
   <span class="sb">`tests/natural_frequency_solver.py`</span> describes the solver in the present
   tense, with the reasons in Notes.
 
@@ -955,15 +981,19 @@ The dates of the released versions are those of their tagged commits.
 <span class="k">-</span><span class="w"> </span>The installation page refers to <span class="sb">`requirements.txt`</span> for the required
   version of structsolve, without repeating the number.
 <span class="k">-</span><span class="w"> </span>Typo "Integration poins" in the Parameters of the <span class="sb">`update_*`</span> functions.
-<span class="k">-</span><span class="w"> </span>The notebook <span class="sb">`moore1944_ring_cylinders.ipynb`</span> re-executed with the
-  present versions of bfsccylinder and its dependencies: the figures of the
-  buckling modes and of the buckling stress against the wave number are
-  stored. The buckling stresses are unchanged; on the coarsest mesh the
-  scan over the wave number reports n = 40 and n = 37 for specimens 18 and
-  13A, the partners of n = 20 and n = 23 on 60 slices with the same
-  stress, and the largest deflection of specimen 18 at the mirrored station
-  x = 11.1 in. The other notebooks give their stored outputs to the
-  round-off.
+<span class="k">-</span><span class="w"> </span>The notebook <span class="sb">`moore1944_ring_cylinders.ipynb`</span> stores the figures of the
+  buckling modes and of the buckling stress against the wave number.
+<span class="k">-</span><span class="w"> </span>The markdown of <span class="sb">`simo1990_cylinder_postbuckling.ipynb`</span>,
+  <span class="sb">`schweizerhof1984_cylinder_follower.ipynb`</span> and
+  <span class="sb">`card1966_stiffened_cylinder_buckling.ipynb`</span> quotes only numbers that a
+  cell of the repository computes, besides those of the sources and of the
+  panels implementation of the same case.
+<span class="k">-</span><span class="w"> </span>The values of the panels implementations quoted by
+  <span class="sb">`moore1944_stiffened_cylinders.ipynb`</span>, <span class="sb">`abramovich2003_stiffened_panels.ipynb`</span>,
+  <span class="sb">`egle1968_few_stringer_cylinder_frequencies.ipynb`</span>,
+  <span class="sb">`lanzi2003_stiffened_cylinder.ipynb`</span> and
+  <span class="sb">`sewall1968_stiffened_cylinder_frequencies.ipynb`</span> are those of the panels
+  notebooks of the same cases.
 
 <span class="gu">## 0.7.0 (2026-10-26)</span>
 

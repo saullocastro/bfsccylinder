@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Natural frequencies of integrally stringer-stiffened cylinders: Sewall and Naumann (1968) &#8212; bfsccylinder 0.7.4 documentation</title>
+    <title>Natural frequencies of integrally stringer-stiffened cylinders: Sewall and Naumann (1968) &#8212; bfsccylinder 0.7.5 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=020ce317"></script>
+    <script src="../_static/documentation_options.js?v=a674670e"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -54,7 +54,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.7.4" />
+  <meta name="docsearch:version" content="0.7.5" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -122,7 +122,7 @@
   
   
   
-    <p class="title logo__title">bfsccylinder 0.7.4 documentation</p>
+    <p class="title logo__title">bfsccylinder 0.7.5 documentation</p>
   
 </a></div>
     
@@ -792,7 +792,7 @@ Rayleigh-Ritz method with the stringers averaged (“smeared”) over the skin, 
 <p>Here the three cylinders are modelled with discrete stringers:</p>
 <ul class="simple">
 <li><p>the skin with the BFSC cylinder element of Sanders-type kinematics, <code class="docutils literal notranslate"><span class="pre">BFSCCylinderSanders</span></code>;</p></li>
-<li><p>each stringer with the BFSC plate element <code class="docutils literal notranslate"><span class="pre">BFSCPlate2D</span></code> of <a class="reference external" href="https://github.com/saullocastro/bfscplate2d">bfscplate2d</a>, in the plane <span class="math notranslate nohighlight">\((x, r)\)</span> of the stringer, from the middle surface of the skin to the tip of the stringer, its nodes along the root tied to the skin.</p></li>
+<li><p>each stringer with the BFSC plate element <code class="docutils literal notranslate"><span class="pre">BFSCPlate2D</span></code> of <a class="reference external" href="https://github.com/saullocastro/bfscplate2d">bfscplate2d</a>, in the plane <span class="math notranslate nohighlight">\((x, r)\)</span> of the stringer, from the skin surface to the tip of the stringer, its nodes along the root tied to the skin through the offset of the skin surface from the middle surface.</p></li>
 </ul>
 <p>The 60 stringers are identical and equally spaced, so that one stringer pitch, a sector of <span class="math notranslate nohighlight">\(6°\)</span>, represents the cylinder for every circumferential wave number <span class="math notranslate nohighlight">\(n\)</span> (cyclic symmetry, explained below). The natural frequencies of the problem <span class="math notranslate nohighlight">\((\boldsymbol{K}_{C0} - \omega^2
 \boldsymbol{M})\boldsymbol{u} = \boldsymbol{0}\)</span> are compared with every frequency of Tables II to V of [1], with the analytical curves of Figures 8 to 11 of [1] and with Table 2 of [2]. Three variants of the skin at the stringer roots are compared: the skin of uniform thickness, and the circumferential bending stiffness of Appendix A of [1], smeared over the skin or concentrated at the roots.</p>
@@ -872,8 +872,8 @@ external    R = 242.2 mm, h = 0.650 mm, 2 pi R/60 = 0.999 in
 </pre></div></div>
 </div>
 <p>Table I gives the shear modulus of the stringers <span class="math notranslate nohighlight">\(G_s = E/[2(1 + \nu)]\)</span> within 0.1 %, so that the stringers are isotropic, as the plate elements are. The 60 stringers fill the circumference with the spacing of 1.00 in.</p>
-<p><strong>Stringer model.</strong> The “stiffener height” of Table I is measured from the surface of the skin: with this datum, the rectangle <span class="math notranslate nohighlight">\(0.100 \times\)</span> height plus the two fillets, of area <span class="math notranslate nohighlight">\((1 - \pi/4)r_F^2\)</span> each, give the area <span class="math notranslate nohighlight">\(A_s\)</span> and the centroid distance <span class="math notranslate nohighlight">\(\bar{z}_s\)</span> of Table I, as checked below. The plate of a stringer goes from the middle surface of the skin to the tip, of height <span class="math notranslate nohighlight">\(H_s = \text{height} + h/2\)</span> and thickness <span class="math notranslate nohighlight">\(b_s = 0.100\)</span> in; the fillets are not
-modelled.</p>
+<p><strong>Stringer model.</strong> The “stiffener height” of Table I is measured from the surface of the skin: with this datum, the rectangle <span class="math notranslate nohighlight">\(0.100 \times\)</span> height plus the two fillets, of area <span class="math notranslate nohighlight">\((1 - \pi/4)r_F^2\)</span> each, give the area <span class="math notranslate nohighlight">\(A_s\)</span> and the centroid distance <span class="math notranslate nohighlight">\(\bar{z}_s\)</span> of Table I, as checked below. The plate of a stringer goes from the skin surface to the tip, of height <span class="math notranslate nohighlight">\(H_s =
+\text{height}\)</span> and thickness <span class="math notranslate nohighlight">\(b_s = 0.100\)</span> in, without overlap with the skin; the fillets are not modelled.</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
 </pre></div>
@@ -887,15 +887,15 @@ modelled.</p>
     <span class="c1"># centroid of a fillet from the skin surface, (10 - 3 pi)/(12 - 3 pi) r_F</span>
     <span class="n">zf</span> <span class="o">=</span> <span class="p">(</span><span class="mi">10</span> <span class="o">-</span> <span class="mi">3</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span><span class="o">/</span><span class="p">(</span><span class="mi">12</span> <span class="o">-</span> <span class="mi">3</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span><span class="o">*</span><span class="n">r_F</span>
     <span class="n">zbar</span> <span class="o">=</span> <span class="p">(</span><span class="n">g</span><span class="p">[</span><span class="s1">'h'</span><span class="p">]</span><span class="o">/</span><span class="mi">2</span> <span class="o">+</span> <span class="p">(</span><span class="n">rect</span><span class="o">*</span><span class="n">g</span><span class="p">[</span><span class="s1">'height'</span><span class="p">]</span><span class="o">/</span><span class="mi">2</span> <span class="o">+</span> <span class="n">fillets</span><span class="o">*</span><span class="n">zf</span><span class="p">)</span><span class="o">/</span><span class="p">(</span><span class="n">rect</span> <span class="o">+</span> <span class="n">fillets</span><span class="p">))</span>
-    <span class="n">Hs</span> <span class="o">=</span> <span class="n">g</span><span class="p">[</span><span class="s1">'height'</span><span class="p">]</span> <span class="o">+</span> <span class="n">g</span><span class="p">[</span><span class="s1">'h'</span><span class="p">]</span><span class="o">/</span><span class="mi">2</span>
+    <span class="n">Hs</span> <span class="o">=</span> <span class="n">g</span><span class="p">[</span><span class="s1">'height'</span><span class="p">]</span>  <span class="c1"># the plate of the model, from the skin surface</span>
     <span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="si">%s</span><span class="s1">: rectangle + fillets: A = </span><span class="si">%.6f</span><span class="s1"> in^2 (A_s = </span><span class="si">%.6f</span><span class="s1">), '</span>
           <span class="s1">'z = </span><span class="si">%.4f</span><span class="s1"> in (|z_s| = </span><span class="si">%.4f</span><span class="s1">)'</span> <span class="o">%</span> <span class="p">(</span><span class="n">side</span><span class="p">,</span> <span class="n">rect</span> <span class="o">+</span> <span class="n">fillets</span><span class="p">,</span> <span class="n">g</span><span class="p">[</span><span class="s1">'A_s'</span><span class="p">],</span>
                                           <span class="n">zbar</span><span class="p">,</span> <span class="nb">abs</span><span class="p">(</span><span class="n">g</span><span class="p">[</span><span class="s1">'z_s'</span><span class="p">])))</span>
     <span class="nb">print</span><span class="p">(</span><span class="s1">'    plate of the model: H_s = </span><span class="si">%.4f</span><span class="s1"> in, b_s H_s = </span><span class="si">%.5f</span><span class="s1"> in^2 '</span>
-          <span class="s1">'(</span><span class="si">%+.1f</span><span class="s1"> </span><span class="si">%%</span><span class="s1"> of A_s), centroid H_s/2 = </span><span class="si">%.4f</span><span class="s1"> in'</span>
-          <span class="o">%</span> <span class="p">(</span><span class="n">Hs</span><span class="p">,</span> <span class="n">width</span><span class="o">*</span><span class="n">Hs</span><span class="p">,</span> <span class="mi">100</span><span class="o">*</span><span class="p">(</span><span class="n">width</span><span class="o">*</span><span class="n">Hs</span><span class="o">/</span><span class="n">g</span><span class="p">[</span><span class="s1">'A_s'</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span><span class="p">),</span> <span class="n">Hs</span><span class="o">/</span><span class="mi">2</span><span class="p">))</span>
+          <span class="s1">'(</span><span class="si">%+.1f</span><span class="s1"> </span><span class="si">%%</span><span class="s1"> of A_s), centroid h/2 + H_s/2 = </span><span class="si">%.4f</span><span class="s1"> in'</span>
+          <span class="o">%</span> <span class="p">(</span><span class="n">Hs</span><span class="p">,</span> <span class="n">width</span><span class="o">*</span><span class="n">Hs</span><span class="p">,</span> <span class="mi">100</span><span class="o">*</span><span class="p">(</span><span class="n">width</span><span class="o">*</span><span class="n">Hs</span><span class="o">/</span><span class="n">g</span><span class="p">[</span><span class="s1">'A_s'</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span><span class="p">),</span> <span class="n">g</span><span class="p">[</span><span class="s1">'h'</span><span class="p">]</span><span class="o">/</span><span class="mi">2</span> <span class="o">+</span> <span class="n">Hs</span><span class="o">/</span><span class="mi">2</span><span class="p">))</span>
     <span class="c1"># polar moment of inertia about the middle surface of the skin</span>
-    <span class="n">J</span> <span class="o">=</span> <span class="n">width</span><span class="o">*</span><span class="n">Hs</span><span class="o">**</span><span class="mi">3</span><span class="o">/</span><span class="mi">3</span> <span class="o">+</span> <span class="n">Hs</span><span class="o">*</span><span class="n">width</span><span class="o">**</span><span class="mi">3</span><span class="o">/</span><span class="mi">12</span>
+    <span class="n">J</span> <span class="o">=</span> <span class="n">width</span><span class="o">*</span><span class="p">((</span><span class="n">g</span><span class="p">[</span><span class="s1">'h'</span><span class="p">]</span><span class="o">/</span><span class="mi">2</span> <span class="o">+</span> <span class="n">Hs</span><span class="p">)</span><span class="o">**</span><span class="mi">3</span> <span class="o">-</span> <span class="p">(</span><span class="n">g</span><span class="p">[</span><span class="s1">'h'</span><span class="p">]</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span><span class="o">**</span><span class="mi">3</span><span class="p">)</span><span class="o">/</span><span class="mi">3</span> <span class="o">+</span> <span class="n">Hs</span><span class="o">*</span><span class="n">width</span><span class="o">**</span><span class="mi">3</span><span class="o">/</span><span class="mi">12</span>
     <span class="nb">print</span><span class="p">(</span><span class="s1">'    polar moment about the skin middle surface: plate </span><span class="si">%.4e</span><span class="s1"> in^4, '</span>
           <span class="s1">'J_es of Table I </span><span class="si">%.4e</span><span class="s1"> in^4 (</span><span class="si">%+.1f</span><span class="s1"> </span><span class="si">%%</span><span class="s1">)'</span>
           <span class="o">%</span> <span class="p">(</span><span class="n">J</span><span class="p">,</span> <span class="n">g</span><span class="p">[</span><span class="s1">'J_es'</span><span class="p">],</span> <span class="mi">100</span><span class="o">*</span><span class="p">(</span><span class="n">J</span><span class="o">/</span><span class="n">g</span><span class="p">[</span><span class="s1">'J_es'</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)))</span>
@@ -908,14 +908,14 @@ modelled.</p>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
 internal: rectangle + fillets: A = 0.029217 in^2 (A_s = 0.029219), z = 0.1439 in (|z_s| = 0.1438)
-    plate of the model: H_s = 0.2887 in, b_s H_s = 0.02887 in^2 (-1.2 % of A_s), centroid H_s/2 = 0.1443 in
-    polar moment about the skin middle surface: plate 8.2614e-04 in^4, J_es of Table I 8.3226e-04 in^4 (-0.7 %)
+    plate of the model: H_s = 0.2754 in, b_s H_s = 0.02754 in^2 (-5.7 % of A_s), centroid h/2 + H_s/2 = 0.1510 in
+    polar moment about the skin middle surface: plate 8.2495e-04 in^4, J_es of Table I 8.3226e-04 in^4 (-0.9 %)
 external: rectangle + fillets: A = 0.029317 in^2 (A_s = 0.029319), z = 0.1439 in (|z_s| = 0.1439)
-    plate of the model: H_s = 0.2892 in, b_s H_s = 0.02892 in^2 (-1.4 % of A_s), centroid H_s/2 = 0.1446 in
-    polar moment about the skin middle surface: plate 8.3036e-04 in^4, J_es of Table I 8.3612e-04 in^4 (-0.7 %)
+    plate of the model: H_s = 0.2764 in, b_s H_s = 0.02764 in^2 (-5.7 % of A_s), centroid h/2 + H_s/2 = 0.1510 in
+    polar moment about the skin middle surface: plate 8.2922e-04 in^4, J_es of Table I 8.3612e-04 in^4 (-0.8 %)
 </pre></div></div>
 </div>
-<p>The polar moments <span class="math notranslate nohighlight">\(J_{e_s}\)</span> of Table I are 0.832256e-3 in<span class="math notranslate nohighlight">\(^4\)</span> (IS) and 0.836124e-3 in<span class="math notranslate nohighlight">\(^4\)</span> (ES). The plate of the model omits the fillets and overlaps the skin over <span class="math notranslate nohighlight">\(h/2\)</span>; its area, centroid and polar moment are within 1.5 % of Table I.</p>
+<p>The polar moments <span class="math notranslate nohighlight">\(J_{e_s}\)</span> of Table I are 0.832256e-3 in<span class="math notranslate nohighlight">\(^4\)</span> (IS) and 0.836124e-3 in<span class="math notranslate nohighlight">\(^4\)</span> (ES). The plate of the model omits the fillets: its area is 5.7 % below <span class="math notranslate nohighlight">\(A_s\)</span> and its centroid is 0.151 in from the middle surface, against 0.144 in for the section with the fillets, which add area next to the root; its polar moment about the middle surface is within 0.9 % of Table I.</p>
 <section id="The-60-stringer-shell-of-Egle-and-Sewall">
 <h3>The 60-stringer shell of Egle and Sewall<a class="headerlink" href="#The-60-stringer-shell-of-Egle-and-Sewall" title="Link to this heading">#</a></h3>
 <p>Table 1 of [2] (page 522) lists the properties of its 60-stringer shell, “taken from Ref. 14”, the proposed report that became [1]. They are those of the ES cylinder in Table I of [1] with the SS length:</p>
@@ -943,7 +943,7 @@ external: rectangle + fillets: A = 0.029317 in^2 (A_s = 0.029319), z = 0.1439 in
     <span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="si">%-20s</span><span class="s1"> </span><span class="si">%12.5g</span><span class="s1"> </span><span class="si">%14.5g</span><span class="s1">  </span><span class="si">%+5.2f</span><span class="s1"> </span><span class="si">%%</span><span class="s1">'</span>
           <span class="o">%</span> <span class="p">(</span><span class="n">labels</span><span class="p">[</span><span class="n">key</span><span class="p">],</span> <span class="n">egle_t1</span><span class="p">[</span><span class="n">key</span><span class="p">],</span> <span class="n">tn</span><span class="p">[</span><span class="n">key</span><span class="p">],</span>
              <span class="mi">100</span><span class="o">*</span><span class="p">(</span><span class="n">egle_t1</span><span class="p">[</span><span class="n">key</span><span class="p">]</span><span class="o">/</span><span class="n">tn</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)))</span>
-<span class="n">Hs_es</span> <span class="o">=</span> <span class="n">es</span><span class="p">[</span><span class="s1">'height'</span><span class="p">]</span> <span class="o">+</span> <span class="n">es</span><span class="p">[</span><span class="s1">'h'</span><span class="p">]</span><span class="o">/</span><span class="mi">2</span>
+<span class="n">Hs_es</span> <span class="o">=</span> <span class="n">es</span><span class="p">[</span><span class="s1">'height'</span><span class="p">]</span>
 <span class="n">GJ_plate</span> <span class="o">=</span> <span class="p">(</span><span class="n">E</span><span class="o">/</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">nu</span><span class="p">)))</span><span class="o">*</span><span class="n">width</span><span class="o">**</span><span class="mi">3</span><span class="o">*</span><span class="n">Hs_es</span><span class="o">/</span><span class="mi">3</span>
 <span class="nb">print</span><span class="p">(</span><span class="s1">'torsion of the plate stringer of the model, G b_s^3 H_s/3 = </span><span class="si">%.1f</span><span class="s1"> '</span>
       <span class="s1">'lbf in^2'</span> <span class="o">%</span> <span class="n">GJ_plate</span><span class="p">)</span>
@@ -966,11 +966,11 @@ A_s (in^2)                0.02932       0.029319  +0.00 %
 z_s (in)                   0.1439         0.1439  +0.00 %
 (GJ)_s (lbf in^2)           269.8         270.42  -0.23 %
 D_y/D                       1.197          1.197  +0.00 %
-torsion of the plate stringer of the model, G b_s^3 H_s/3 = 366.5 lbf in^2
+torsion of the plate stringer of the model, G b_s^3 H_s/3 = 350.3 lbf in^2
 </pre></div></div>
 </div>
-<p>(The value for <span class="math notranslate nohighlight">\(D_y/D\)</span> of [1] is that of its Appendix A, report page 25; the <span class="math notranslate nohighlight">\((GJ)_s\)</span> of Table I of [1] is computed from <span class="math notranslate nohighlight">\(G_s\)</span> and the rectangle without fillets.) Table 1 of [2] rounds <span class="math notranslate nohighlight">\(A_s\)</span> to 0.02932 in<span class="math notranslate nohighlight">\(^2\)</span>; the rest is the same, so the ES cylinder of this notebook is the 60-stringer shell of [2]. The plate stringer of the model has the Kirchhoff torsional stiffness <span class="math notranslate nohighlight">\(G b_s^3 H_s/3\)</span>, 36 % above the Saint-Venant value of a rectangle of this aspect ratio
-(height/width about 2.9), which [2] uses.</p>
+<p>(The value for <span class="math notranslate nohighlight">\(D_y/D\)</span> of [1] is that of its Appendix A, report page 25; the <span class="math notranslate nohighlight">\((GJ)_s\)</span> of Table I of [1] is computed from <span class="math notranslate nohighlight">\(G_s\)</span> and the rectangle without fillets.) Table 1 of [2] rounds <span class="math notranslate nohighlight">\(A_s\)</span> to 0.02932 in<span class="math notranslate nohighlight">\(^2\)</span>; the rest is the same, so the ES cylinder of this notebook is the 60-stringer shell of [2]. The plate stringer of the model has the Kirchhoff torsional stiffness <span class="math notranslate nohighlight">\(G b_s^3 H_s/3\)</span>, 30 % above the Saint-Venant value of a rectangle of this aspect ratio
+(height/width about 2.8), which [2] uses.</p>
 </section>
 </section>
 <section id="Measured-frequencies">
@@ -1159,8 +1159,8 @@ number of measured (m, n):
 \phi}\)</span>. The nodes of the edge <span class="math notranslate nohighlight">\(\theta = \phi\)</span> are eliminated with <span class="math notranslate nohighlight">\(\boldsymbol{u}(\phi) = e^{i n \phi}\boldsymbol{u}(0)\)</span>, and one complex Hermitian eigenvalue problem per harmonic <span class="math notranslate nohighlight">\(n = 0, 1, \ldots, 30\)</span> gives all the modes of the cylinder. A harmonic <span class="math notranslate nohighlight">\(n\)</span> contains the circumferential waves <span class="math notranslate nohighlight">\(n \pm 60 j\)</span>, which the discrete stringers couple, as Egle and Sewall [2] show for discrete stringers; with 60 stringers the coupling of a mode with <span class="math notranslate nohighlight">\(n \le 15\)</span> to the waves
 <span class="math notranslate nohighlight">\(60 - n\)</span> and beyond is weak [2], but it is in the model. The modes of <span class="math notranslate nohighlight">\(n\)</span> and <span class="math notranslate nohighlight">\(-n\)</span> are the pair in <span class="math notranslate nohighlight">\(\cos n\theta\)</span> and <span class="math notranslate nohighlight">\(\sin
 n\theta\)</span> of the same frequency: the discrete model with identical stringers has no dual resonances for <span class="math notranslate nohighlight">\(n &lt; 30\)</span>. In the tests, [1] (report page 11) does not know whether the preferred orientations of the dual resonances “are due to construction defects or to rotational and translational energies of the stiffeners”; departures from the ideal geometry, such as the two longitudinal seams <span class="math notranslate nohighlight">\(180°\)</span> apart (report page 6), would split the pair.</p>
-<p>The stringer root is tied to the skin along <span class="math notranslate nohighlight">\(\theta = \phi/2\)</span>: the axial, radial and circumferential displacements and the rotation about <span class="math notranslate nohighlight">\(x\)</span> of the stringer are those of the skin, <span class="math notranslate nohighlight">\(U = u\)</span>, <span class="math notranslate nohighlight">\(V = w\)</span>, <span class="math notranslate nohighlight">\(W = v\)</span>, <span class="math notranslate nohighlight">\(W_{,Y} =
--w_{,y} + v/R\)</span>, with the rotation of the Sanders-type kinematics, and the derivatives of these relations along <span class="math notranslate nohighlight">\(x\)</span>; see the docstring of <code class="docutils literal notranslate"><span class="pre">blade_cylinder_sector.py</span></code>.</p>
+<p>The stringer root is on the skin surface, at the offset <span class="math notranslate nohighlight">\(e = \pm h/2\)</span> from the middle surface (<span class="math notranslate nohighlight">\(+\)</span> external, <span class="math notranslate nohighlight">\(-\)</span> internal), and is tied to the skin along <span class="math notranslate nohighlight">\(\theta = \phi/2\)</span> through the normal of the Kirchhoff-Love kinematics: the axial, radial and circumferential displacements and the rotation about <span class="math notranslate nohighlight">\(x\)</span> of the stringer root are those of the skin surface, <span class="math notranslate nohighlight">\(U = u
+- e w_{,x}\)</span>, <span class="math notranslate nohighlight">\(V = w\)</span>, <span class="math notranslate nohighlight">\(W = v + e\beta_y\)</span>, <span class="math notranslate nohighlight">\(W_{,Y} = \beta_y\)</span>, with the rotation <span class="math notranslate nohighlight">\(\beta_y = -w_{,y} + v/R\)</span> of the Sanders-type kinematics, and the derivatives of the last three along <span class="math notranslate nohighlight">\(x\)</span>; the first relation holds along the root through a penalty energy. See the docstring of <code class="docutils literal notranslate"><span class="pre">blade_cylinder_sector.py</span></code>.</p>
 <p>The end conditions of the tests [1] (report pages 6 to 8) and their model:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -1197,7 +1197,7 @@ of the cylinder; “motion normal to the shell between stiffeners was not restra
     <span class="n">h</span> <span class="o">=</span> <span class="n">options</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'h'</span><span class="p">,</span> <span class="n">g</span><span class="p">[</span><span class="s1">'h'</span><span class="p">])</span>
     <span class="n">blade</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="k">if</span> <span class="n">shell</span> <span class="o">!=</span> <span class="s1">'unstiffened'</span><span class="p">:</span>
-        <span class="n">blade</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">bs</span><span class="o">=</span><span class="n">width</span><span class="p">,</span> <span class="n">Hs</span><span class="o">=</span><span class="n">g</span><span class="p">[</span><span class="s1">'height'</span><span class="p">]</span> <span class="o">+</span> <span class="n">h</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="n">shell</span><span class="p">,</span> <span class="n">nh</span><span class="o">=</span><span class="n">nh</span><span class="p">)</span>
+        <span class="n">blade</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">bs</span><span class="o">=</span><span class="n">width</span><span class="p">,</span> <span class="n">Hs</span><span class="o">=</span><span class="n">g</span><span class="p">[</span><span class="s1">'height'</span><span class="p">],</span> <span class="n">side</span><span class="o">=</span><span class="n">shell</span><span class="p">,</span> <span class="n">nh</span><span class="o">=</span><span class="n">nh</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">BladeCylinderSector</span><span class="p">(</span><span class="n">R</span><span class="o">=</span><span class="n">g</span><span class="p">[</span><span class="s1">'R'</span><span class="p">],</span> <span class="n">L</span><span class="o">=</span><span class="n">lengths</span><span class="p">[</span><span class="n">bc</span><span class="p">],</span> <span class="n">h</span><span class="o">=</span><span class="n">h</span><span class="p">,</span> <span class="n">E</span><span class="o">=</span><span class="n">E</span><span class="p">,</span> <span class="n">nu</span><span class="o">=</span><span class="n">nu</span><span class="p">,</span>
                                <span class="n">rho</span><span class="o">=</span><span class="n">rho</span><span class="p">,</span> <span class="n">nstringers</span><span class="o">=</span><span class="n">nstringers</span><span class="p">,</span> <span class="n">nx</span><span class="o">=</span><span class="n">nx</span><span class="p">,</span>
                                <span class="n">nbay</span><span class="o">=</span><span class="n">nbay</span><span class="p">,</span> <span class="o">**</span><span class="n">blade</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">)</span>
@@ -1291,7 +1291,7 @@ along <span class="math notranslate nohighlight">\(x\)</span> than the other end
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-715 s
+747 s
 cylinder    ends  mesh            dofs  lowest tested mode   largest change of the tested modes
 unstiffened SS    (13, 2, 2)      260  (1,  7)   168.7 Hz
 unstiffened SS    (25, 4, 3)     1000  (1,  7)   166.8 Hz      1.74 % at (3, 11)
@@ -1310,40 +1310,40 @@ unstiffened CF    (13, 2, 2)      260  (1,  5)    94.2 Hz
 unstiffened CF    (25, 4, 3)     1000  (1,  5)    92.7 Hz      1.83 % at (3,  9)
 unstiffened CF    (49, 8, 6)     3920  (1,  5)    92.3 Hz      0.43 % at (2,  8)
 unstiffened CF    (97, 12, 8)   11640  (1,  5)    92.3 Hz      0.10 % at (2,  8)
-internal    SS    (13, 2, 2)      546  (1,  6)   141.8 Hz
-internal    SS    (25, 4, 3)     1800  (1,  6)   140.2 Hz      2.96 % at (3,  8)
-internal    SS    (49, 8, 6)     6958  (1,  6)   139.8 Hz      0.61 % at (3,  8)
-internal    SS    (97, 12, 8)   19594  (1,  6)   139.7 Hz      0.15 % at (3,  8)
-internal    FF    (49, 8, 6)     6958  (0,  2)     5.2 Hz
-internal    FF    (97, 8, 6)    13774  (0,  2)     5.2 Hz      3.02 % at (1,  2)
-internal    FF    (145, 8, 6)   20590  (0,  2)     5.2 Hz      0.59 % at (1,  2)
-internal    FF    (193, 8, 6)   27406  (0,  2)     5.2 Hz      0.21 % at (1,  2)
-internal    FF    (241, 8, 6)   34222  (0,  2)     5.2 Hz      0.10 % at (1,  2)
-internal    CC    (13, 2, 2)      546  (1,  7)   206.5 Hz
-internal    CC    (25, 4, 3)     1800  (1,  7)   202.5 Hz      4.43 % at (3, 12)
-internal    CC    (49, 8, 6)     6958  (1,  7)   201.7 Hz      0.84 % at (3, 12)
-internal    CC    (97, 12, 8)   19594  (1,  7)   201.5 Hz      0.20 % at (3, 12)
-internal    CF    (13, 2, 2)      546  (1,  5)    78.9 Hz
-internal    CF    (25, 4, 3)     1800  (1,  5)    77.9 Hz      2.93 % at (3,  9)
-internal    CF    (49, 8, 6)     6958  (1,  5)    77.7 Hz      0.64 % at (3,  9)
-internal    CF    (97, 12, 8)   19594  (1,  5)    77.7 Hz      0.16 % at (3,  9)
-external    SS    (13, 2, 2)      546  (1,  7)   187.9 Hz
-external    SS    (25, 4, 3)     1800  (1,  7)   186.6 Hz      1.00 % at (2, 10)
-external    SS    (49, 8, 6)     6958  (1,  7)   186.3 Hz      0.24 % at (2, 10)
-external    SS    (97, 12, 8)   19594  (1,  7)   186.2 Hz      0.06 % at (2, 10)
-external    FF    (49, 8, 6)     6958  (0,  2)     5.0 Hz
-external    FF    (97, 8, 6)    13774  (0,  2)     5.0 Hz      2.98 % at (1,  2)
-external    FF    (145, 8, 6)   20590  (0,  2)     5.0 Hz      0.58 % at (1,  2)
-external    FF    (193, 8, 6)   27406  (0,  2)     5.0 Hz      0.21 % at (1,  2)
-external    FF    (241, 8, 6)   34222  (0,  2)     5.0 Hz      0.10 % at (1,  2)
-external    CC    (13, 2, 2)      546  (1,  8)   291.0 Hz
-external    CC    (25, 4, 3)     1800  (1,  8)   287.3 Hz      2.14 % at (2, 10)
-external    CC    (49, 8, 6)     6958  (1,  8)   286.3 Hz      0.51 % at (2, 10)
-external    CC    (97, 12, 8)   19594  (1,  8)   286.1 Hz      0.14 % at (2, 10)
-external    CF    (13, 2, 2)      546  (1,  5)    97.3 Hz
-external    CF    (25, 4, 3)     1800  (1,  5)    96.5 Hz      1.20 % at (2,  8)
-external    CF    (49, 8, 6)     6958  (1,  5)    96.3 Hz      0.31 % at (2,  8)
-external    CF    (97, 12, 8)   19594  (1,  5)    96.2 Hz      0.09 % at (2,  8)
+internal    SS    (13, 2, 2)      559  (1,  6)   141.7 Hz
+internal    SS    (25, 4, 3)     1825  (1,  6)   140.1 Hz      3.13 % at (3,  8)
+internal    SS    (49, 8, 6)     7007  (1,  6)   139.7 Hz      0.60 % at (3,  8)
+internal    SS    (97, 12, 8)   19691  (1,  6)   139.6 Hz      0.14 % at (3,  8)
+internal    FF    (49, 8, 6)     7007  (0,  2)     5.3 Hz
+internal    FF    (97, 8, 6)    13871  (0,  2)     5.3 Hz      3.13 % at (1,  2)
+internal    FF    (145, 8, 6)   20735  (0,  2)     5.3 Hz      0.61 % at (1,  2)
+internal    FF    (193, 8, 6)   27599  (0,  2)     5.3 Hz      0.22 % at (1,  2)
+internal    FF    (241, 8, 6)   34463  (0,  2)     5.3 Hz      0.10 % at (1,  2)
+internal    CC    (13, 2, 2)      559  (1,  7)   206.7 Hz
+internal    CC    (25, 4, 3)     1825  (1,  7)   202.6 Hz      4.87 % at (3, 12)
+internal    CC    (49, 8, 6)     7007  (1,  7)   201.8 Hz      0.84 % at (3, 12)
+internal    CC    (97, 12, 8)   19691  (1,  7)   201.6 Hz      0.20 % at (3, 12)
+internal    CF    (13, 2, 2)      559  (1,  5)    79.0 Hz
+internal    CF    (25, 4, 3)     1825  (1,  5)    78.0 Hz      3.05 % at (3,  9)
+internal    CF    (49, 8, 6)     7007  (1,  5)    77.8 Hz      0.64 % at (3,  9)
+internal    CF    (97, 12, 8)   19691  (1,  5)    77.8 Hz      0.16 % at (3,  9)
+external    SS    (13, 2, 2)      559  (1,  7)   189.0 Hz
+external    SS    (25, 4, 3)     1825  (1,  7)   187.7 Hz      1.01 % at (2, 10)
+external    SS    (49, 8, 6)     7007  (1,  7)   187.4 Hz      0.24 % at (2, 10)
+external    SS    (97, 12, 8)   19691  (1,  7)   187.3 Hz      0.06 % at (2, 10)
+external    FF    (49, 8, 6)     7007  (0,  2)     5.0 Hz
+external    FF    (97, 8, 6)    13871  (0,  2)     5.0 Hz      3.08 % at (1,  2)
+external    FF    (145, 8, 6)   20735  (0,  2)     5.0 Hz      0.60 % at (1,  2)
+external    FF    (193, 8, 6)   27599  (0,  2)     5.0 Hz      0.21 % at (1,  2)
+external    FF    (241, 8, 6)   34463  (0,  2)     5.0 Hz      0.10 % at (1,  2)
+external    CC    (13, 2, 2)      559  (1,  8)   293.7 Hz
+external    CC    (25, 4, 3)     1825  (1,  8)   289.9 Hz      2.23 % at (2, 10)
+external    CC    (49, 8, 6)     7007  (1,  8)   288.9 Hz      0.51 % at (2, 10)
+external    CC    (97, 12, 8)   19691  (1,  8)   288.6 Hz      0.14 % at (2, 10)
+external    CF    (13, 2, 2)      559  (1,  5)    97.8 Hz
+external    CF    (25, 4, 3)     1825  (1,  5)    97.0 Hz      1.22 % at (2,  8)
+external    CF    (49, 8, 6)     7007  (1,  5)    96.8 Hz      0.31 % at (2,  8)
+external    CF    (97, 12, 8)   19691  (1,  5)    96.7 Hz      0.08 % at (2,  8)
 </pre></div></div>
 </div>
 <p>The finest mesh of each end condition is used below: from the previous mesh, the measured modes change by less than 1 % (the last line of each case in the table).</p>
@@ -1391,70 +1391,70 @@ external    CF    (97, 12, 8)   19594  (1,  5)    96.2 Hz      0.09 % at (2,  8)
 End conditions SS, Table II of [1]
  m   n | unstiffened                | internal                   | external
        |   test (Hz)  FE (Hz)  diff |   test (Hz)  FE (Hz)  diff |   test (Hz)  FE (Hz)  diff
- 1   4 |       287.0    287.6  +0.2% |       233.0    233.2  +0.1% |
- 1   5 |       207.0    201.8  -2.5% |       175.0    165.2  -5.6% |       231.0    228.5  -1.1%
- 1   6 |       175.0    166.6  -4.8% |       142.0    139.7  -1.6% |       199.0    195.8  -1.6%
- 1   7 |       166.0    166.2  +0.1% |       146.0    142.4  -2.4% |       189.0    186.2  -1.5%
- 1   8 |       188.0    189.3  +0.7% |       169.0    161.8  -4.3% |       199.0    192.9  -3.1%
- 1   9 |       224.0    226.8  +1.3% |       203.0    190.4  -6.2% |       219.0    211.1  -3.6%
- 1  10 |       268.0    274.0  +2.3% |       243.0    224.9  -7.4% |       252.0    237.7  -5.7%
- 1  11 |       326.0    328.6  +0.8% |       290.0    264.0  -9.0% |       290.0    270.7  -6.6%
- 1  12 |       383.5    389.4  +1.5% |       333.0    307.0  -7.8% |       336.0    309.0  -8.0%
- 1  13 |       440.0    456.1  +3.7% |       392.0    353.6  -9.8% |       382.0    351.7  -7.9%
- 1  14 |                            |       450.0    403.8 -10.3% |       440.0    398.5  -9.4%
- 1  15 |       590.0    606.3  +2.8% |       502.0    457.5  -8.9% |       500.0    449.0 -10.2%
- 2   8 |       345.5    345.1  -0.1% |       319.0    317.6  -0.4% |
- 2   9 |                            |       333.0    326.5  -1.9% |
- 2  10 |       340.5    341.7  +0.3% |       366.0    350.6  -4.2% |       473.5    470.7  -0.6%
- 2  11 |       369.5    374.9  +1.5% |       399.0    384.1  -3.7% |       489.0    481.7  -1.5%
- 2  12 |       410.0    423.0  +3.2% |       443.0    423.8  -4.3% |       509.5    501.8  -1.5%
- 2  13 |       475.0    482.1  +1.5% |       482.0    468.3  -2.9% |       546.0    529.6  -3.0%
- 2  14 |                            |       555.5    516.6  -7.0% |       590.0    564.0  -4.4%
- 2  15 |                            |                            |       630.0    604.0  -4.1%
- 3   8 |                            |       603.5    583.6  -3.3% |
- 3  11 |       499.0    496.2  -0.6% |       622.0    604.6  -2.8% |
- 3  12 |       513.5    512.9  -0.1% |       664.0    638.5  -3.8% |
- 3  14 |       604.0    602.9  -0.2% |       761.0    724.0  -4.9% |
+ 1   4 |       287.0    287.6  +0.2% |       233.0    233.5  +0.2% |
+ 1   5 |       207.0    201.8  -2.5% |       175.0    165.0  -5.7% |       231.0    229.9  -0.5%
+ 1   6 |       175.0    166.6  -4.8% |       142.0    139.6  -1.7% |       199.0    197.0  -1.0%
+ 1   7 |       166.0    166.2  +0.1% |       146.0    142.6  -2.3% |       189.0    187.3  -0.9%
+ 1   8 |       188.0    189.3  +0.7% |       169.0    162.3  -4.0% |       199.0    194.0  -2.5%
+ 1   9 |       224.0    226.8  +1.3% |       203.0    191.3  -5.7% |       219.0    212.4  -3.0%
+ 1  10 |       268.0    274.0  +2.3% |       243.0    226.3  -6.9% |       252.0    239.4  -5.0%
+ 1  11 |       326.0    328.6  +0.8% |       290.0    265.9  -8.3% |       290.0    272.8  -5.9%
+ 1  12 |       383.5    389.4  +1.5% |       333.0    309.4  -7.1% |       336.0    311.5  -7.3%
+ 1  13 |       440.0    456.1  +3.7% |       392.0    356.6  -9.0% |       382.0    354.7  -7.1%
+ 1  14 |                            |       450.0    407.4  -9.5% |       440.0    402.0  -8.6%
+ 1  15 |       590.0    606.3  +2.8% |       502.0    461.6  -8.0% |       500.0    453.1  -9.4%
+ 2   8 |       345.5    345.1  -0.1% |       319.0    317.2  -0.6% |
+ 2   9 |                            |       333.0    326.6  -1.9% |
+ 2  10 |       340.5    341.7  +0.3% |       366.0    351.2  -4.0% |       473.5    474.3  +0.2%
+ 2  11 |       369.5    374.9  +1.5% |       399.0    385.2  -3.5% |       489.0    485.2  -0.8%
+ 2  12 |       410.0    423.0  +3.2% |       443.0    425.5  -4.0% |       509.5    505.3  -0.8%
+ 2  13 |       475.0    482.1  +1.5% |       482.0    470.5  -2.4% |       546.0    533.3  -2.3%
+ 2  14 |                            |       555.5    519.4  -6.5% |       590.0    567.9  -3.7%
+ 2  15 |                            |                            |       630.0    608.3  -3.4%
+ 3   8 |                            |       603.5    583.7  -3.3% |
+ 3  11 |       499.0    496.2  -0.6% |       622.0    606.3  -2.5% |
+ 3  12 |       513.5    512.9  -0.1% |       664.0    640.9  -3.5% |
+ 3  14 |       604.0    602.9  -0.2% |       761.0    727.8  -4.4% |
 
 End conditions FF, Table III of [1]
  m   n | unstiffened                | internal                   | external
        |   test (Hz)  FE (Hz)  diff |   test (Hz)  FE (Hz)  diff |   test (Hz)  FE (Hz)  diff
- 0   2 |         7.2      7.2  +0.2% |         6.1      5.2 -14.9% |         5.9      5.0 -15.4%
- 0   3 |        20.1     20.4  +1.5% |        16.1     14.7  -9.0% |        15.7     14.1 -10.0%
- 0   4 |        37.9     39.1  +3.2% |        30.4     28.1  -7.7% |        30.6     27.1 -11.5%
- 0   5 |        61.9     63.3  +2.2% |        51.1     45.3 -11.3% |        50.1     43.8 -12.6%
- 0   6 |        91.6     92.8  +1.3% |        74.0     66.4 -10.2% |        71.0     64.2  -9.6%
- 0   7 |       125.0    127.7  +2.2% |       102.0     91.3 -10.5% |        98.0     88.3  -9.9%
- 0   8 |       165.0    168.0  +1.8% |       132.0    120.0  -9.1% |       129.0    116.0 -10.1%
- 0   9 |       210.0    213.7  +1.8% |       170.0    152.4 -10.4% |       165.0    147.3 -10.7%
- 0  10 |       262.0    264.7  +1.0% |       210.0    188.5 -10.2% |       208.0    182.2 -12.4%
- 0  11 |       318.0    321.1  +1.0% |       255.0    228.3 -10.5% |       249.0    220.6 -11.4%
- 0  12 |       378.0    382.9  +1.3% |       302.0    271.7 -10.0% |       295.0    262.5 -11.0%
- 0  13 |       443.0    450.0  +1.6% |       351.0    318.6  -9.2% |       348.0    307.9 -11.5%
- 0  14 |       512.0    522.5  +2.0% |       410.0    369.1 -10.0% |       403.0    356.6 -11.5%
- 1   2 |         9.2      8.9  -3.5% |        15.8     15.6  -1.1% |        15.2     15.6  +2.8%
- 1   3 |        22.3     22.7  +2.0% |        31.4     32.1  +2.3% |        31.1     32.2  +3.5%
- 1   4 |        40.3     41.7  +3.6% |        50.4     49.9  -0.9% |        49.4     49.9  +0.9%
+ 0   2 |         7.2      7.2  +0.2% |         6.1      5.3 -13.9% |         5.9      5.0 -14.4%
+ 0   3 |        20.1     20.4  +1.5% |        16.1     14.8  -7.9% |        15.7     14.3  -8.9%
+ 0   4 |        37.9     39.1  +3.2% |        30.4     28.4  -6.6% |        30.6     27.4 -10.4%
+ 0   5 |        61.9     63.3  +2.2% |        51.1     45.9 -10.2% |        50.1     44.3 -11.5%
+ 0   6 |        91.6     92.8  +1.3% |        74.0     67.2  -9.1% |        71.0     65.0  -8.5%
+ 0   7 |       125.0    127.7  +2.2% |       102.0     92.4  -9.4% |        98.0     89.3  -8.8%
+ 0   8 |       165.0    168.0  +1.8% |       132.0    121.4  -8.0% |       129.0    117.4  -9.0%
+ 0   9 |       210.0    213.7  +1.8% |       170.0    154.2  -9.3% |       165.0    149.1  -9.7%
+ 0  10 |       262.0    264.7  +1.0% |       210.0    190.8  -9.2% |       208.0    184.4 -11.4%
+ 0  11 |       318.0    321.1  +1.0% |       255.0    231.0  -9.4% |       249.0    223.3 -10.3%
+ 0  12 |       378.0    382.9  +1.3% |       302.0    274.9  -9.0% |       295.0    265.7  -9.9%
+ 0  13 |       443.0    450.0  +1.6% |       351.0    322.4  -8.2% |       348.0    311.5 -10.5%
+ 0  14 |       512.0    522.5  +2.0% |       410.0    373.4  -8.9% |       403.0    360.8 -10.5%
+ 1   2 |         9.2      8.9  -3.5% |        15.8     15.5  -1.7% |        15.2     15.5  +2.2%
+ 1   3 |        22.3     22.7  +2.0% |        31.4     32.0  +1.9% |        31.1     32.0  +3.0%
+ 1   4 |        40.3     41.7  +3.6% |        50.4     49.8  -1.1% |        49.4     49.8  +0.7%
  1   5 |        65.0     66.0  +1.5% |        70.3     70.0  -0.4% |        69.7     69.7  -0.0%
- 1   6 |        94.6     95.6  +1.0% |        95.8     93.0  -3.0% |        94.0     92.2  -1.9%
- 1   7 |       129.0    130.5  +1.1% |       124.0    119.0  -4.0% |       122.0    117.7  -3.5%
- 1   8 |       170.0    170.7  +0.4% |       158.0    148.3  -6.1% |       159.0    146.3  -8.0%
- 1   9 |       214.0    216.4  +1.1% |       195.0    181.1  -7.1% |       189.0    178.3  -5.7%
- 1  10 |       266.0    267.3  +0.5% |       234.0    217.5  -7.1% |       232.0    213.5  -8.0%
- 1  11 |       322.0    323.7  +0.5% |       280.0    257.4  -8.1% |       273.0    252.1  -7.6%
- 1  12 |       382.0    385.4  +0.9% |       330.0    300.8  -8.8% |       318.0    294.1  -7.5%
- 1  13 |       452.0    452.4  +0.1% |       382.0    347.8  -9.0% |
- 1  14 |       521.0    524.8  +0.7% |                            |       430.0    387.9  -9.8%
- 1  15 |                            |                            |       493.0    439.7 -10.8%
+ 1   6 |        94.6     95.6  +1.0% |        95.8     93.2  -2.8% |        94.0     92.4  -1.7%
+ 1   7 |       129.0    130.5  +1.1% |       124.0    119.4  -3.7% |       122.0    118.1  -3.2%
+ 1   8 |       170.0    170.7  +0.4% |       158.0    149.0  -5.7% |       159.0    147.0  -7.5%
+ 1   9 |       214.0    216.4  +1.1% |       195.0    182.2  -6.6% |       189.0    179.3  -5.1%
+ 1  10 |       266.0    267.3  +0.5% |       234.0    218.9  -6.4% |       232.0    214.9  -7.4%
+ 1  11 |       322.0    323.7  +0.5% |       280.0    259.3  -7.4% |       273.0    254.0  -7.0%
+ 1  12 |       382.0    385.4  +0.9% |       330.0    303.3  -8.1% |       318.0    296.4  -6.8%
+ 1  13 |       452.0    452.4  +0.1% |       382.0    350.8  -8.2% |
+ 1  14 |       521.0    524.8  +0.7% |                            |       430.0    391.3  -9.0%
+ 1  15 |                            |                            |       493.0    443.7 -10.0%
  2   5 |       367.0    394.7  +7.5% |                            |
- 2   6 |       292.0    296.9  +1.7% |       273.0    255.5  -6.4% |
- 2   7 |       242.0    250.9  +3.7% |       245.0    235.3  -4.0% |
- 2   8 |       235.0    242.4  +3.2% |       252.0    244.0  -3.2% |       320.0    328.5  +2.7%
- 2   9 |       252.0    260.8  +3.5% |       276.0    268.7  -2.6% |       330.0    333.5  +1.1%
- 2  10 |       290.0    297.2  +2.5% |       312.0    302.2  -3.1% |       352.0    350.7  -0.4%
- 2  11 |       339.0    345.7  +2.0% |       358.0    341.4  -4.6% |       388.0    377.0  -2.8%
- 2  12 |                            |       405.0    384.7  -5.0% |       422.0    410.2  -2.8%
- 2  13 |       459.0    467.8  +1.9% |       455.0    431.7  -5.1% |       470.0    449.0  -4.5%
+ 2   6 |       292.0    296.9  +1.7% |       273.0    254.7  -6.7% |
+ 2   7 |       242.0    250.9  +3.7% |       245.0    234.6  -4.2% |
+ 2   8 |       235.0    242.4  +3.2% |       252.0    243.7  -3.3% |       320.0    330.3  +3.2%
+ 2   9 |       252.0    260.8  +3.5% |       276.0    268.8  -2.6% |       330.0    335.1  +1.5%
+ 2  10 |       290.0    297.2  +2.5% |       312.0    302.8  -3.0% |       352.0    352.4  +0.1%
+ 2  11 |       339.0    345.7  +2.0% |       358.0    342.4  -4.4% |       388.0    378.8  -2.4%
+ 2  12 |                            |       405.0    386.2  -4.6% |       422.0    412.3  -2.3%
+ 2  13 |       459.0    467.8  +1.9% |       455.0    433.6  -4.7% |       470.0    451.5  -3.9%
  2  14 |       533.0    538.8  +1.1% |                            |
  3  13 |       501.0    510.7  +1.9% |                            |
  3  14 |       564.0    573.7  +1.7% |                            |
@@ -1462,70 +1462,70 @@ End conditions FF, Table III of [1]
 End conditions CC, Table IV of [1]
  m   n | unstiffened                | internal                   | external
        |   test (Hz)  FE (Hz)  diff |   test (Hz)  FE (Hz)  diff |   test (Hz)  FE (Hz)  diff
- 1   4 |                            |       356.0    355.2  -0.2% |
- 1   5 |       323.0    350.0  +8.4% |       275.0    269.3  -2.1% |       347.0    364.7  +5.1%
- 1   6 |       263.0    276.6  +5.2% |       228.0    220.8  -3.2% |       313.0    320.0  +2.2%
- 1   7 |       233.0    240.8  +3.3% |       207.0    201.5  -2.7% |       282.0    295.3  +4.7%
- 1   8 |       227.0    235.6  +3.8% |       212.0    204.6  -3.5% |       272.0    286.1  +5.2%
- 1   9 |       244.0    254.5  +4.3% |       231.0    223.1  -3.4% |       287.0    289.4  +0.8%
- 1  10 |       281.0    290.6  +3.4% |       262.0    251.7  -3.9% |       305.0    303.1  -0.6%
- 1  11 |                            |       305.0    287.0  -5.9% |       333.0    325.5  -2.2%
- 1  12 |       386.0    396.1  +2.6% |       356.0    327.5  -8.0% |       370.0    355.3  -4.0%
- 1  13 |       453.0    460.6  +1.7% |       405.0    372.4  -8.1% |
- 1  14 |       515.0    531.6  +3.2% |       457.0    421.1  -7.9% |       466.0    432.6  -7.2%
- 1  15 |                            |       522.0    473.5  -9.3% |       525.0    478.8  -8.8%
- 2   7 |       479.0    501.0  +4.6% |       449.0    441.3  -1.7% |
- 2   8 |       420.5    432.9  +3.0% |       423.0    417.1  -1.4% |
- 2   9 |                            |       418.0    416.2  -0.4% |
- 2  10 |                            |       435.0    431.7  -0.8% |       578.0    594.8  +2.9%
- 2  11 |       400.5    411.2  +2.7% |       467.0    458.4  -1.8% |
- 2  12 |                            |                            |       605.0    613.9  +1.5%
- 2  13 |       490.0    500.1  +2.1% |       551.0    533.0  -3.3% |       630.0    634.8  +0.8%
- 2  14 |       552.0    562.7  +1.9% |       603.0    577.7  -4.2% |
- 2  15 |       622.0    634.3  +2.0% |       660.0    626.3  -5.1% |       711.0    695.7  -2.2%
+ 1   4 |                            |       356.0    357.3  +0.4% |
+ 1   5 |       323.0    350.0  +8.4% |       275.0    270.1  -1.8% |       347.0    368.5  +6.2%
+ 1   6 |       263.0    276.6  +5.2% |       228.0    220.9  -3.1% |       313.0    323.1  +3.2%
+ 1   7 |       233.0    240.8  +3.3% |       207.0    201.6  -2.6% |       282.0    298.1  +5.7%
+ 1   8 |       227.0    235.6  +3.8% |       212.0    205.0  -3.3% |       272.0    288.6  +6.1%
+ 1   9 |       244.0    254.5  +4.3% |       231.0    224.0  -3.0% |       287.0    291.9  +1.7%
+ 1  10 |       281.0    290.6  +3.4% |       262.0    253.0  -3.4% |       305.0    305.7  +0.2%
+ 1  11 |                            |       305.0    288.9  -5.3% |       333.0    328.3  -1.4%
+ 1  12 |       386.0    396.1  +2.6% |       356.0    330.0  -7.3% |       370.0    358.3  -3.1%
+ 1  13 |       453.0    460.6  +1.7% |       405.0    375.4  -7.3% |
+ 1  14 |       515.0    531.6  +3.2% |       457.0    424.7  -7.1% |       466.0    436.5  -6.3%
+ 1  15 |                            |       522.0    477.7  -8.5% |       525.0    483.2  -8.0%
+ 2   7 |       479.0    501.0  +4.6% |       449.0    441.7  -1.6% |
+ 2   8 |       420.5    432.9  +3.0% |       423.0    417.3  -1.3% |
+ 2   9 |                            |       418.0    416.7  -0.3% |
+ 2  10 |                            |       435.0    432.7  -0.5% |       578.0    600.6  +3.9%
+ 2  11 |       400.5    411.2  +2.7% |       467.0    459.9  -1.5% |
+ 2  12 |                            |                            |       605.0    619.3  +2.4%
+ 2  13 |       490.0    500.1  +2.1% |       551.0    535.6  -2.8% |       630.0    640.3  +1.6%
+ 2  14 |       552.0    562.7  +1.9% |       603.0    580.9  -3.7% |
+ 2  15 |       622.0    634.3  +2.0% |       660.0    630.2  -4.5% |       711.0    701.4  -1.3%
  3  10 |       583.0    573.3  -1.7% |                            |
  3  11 |       562.0    552.4  -1.7% |                            |
- 3  12 |                            |       760.0    762.9  +0.4% |
- 3  13 |                            |       803.0    798.1  -0.6% |
- 3  14 |                            |       846.0    838.7  -0.9% |
+ 3  12 |                            |       760.0    766.0  +0.8% |
+ 3  13 |                            |       803.0    801.9  -0.1% |
+ 3  14 |                            |       846.0    843.3  -0.3% |
  3  15 |       690.0    688.2  -0.3% |                            |
 
 End conditions CF, Table V of [1]
  m   n | unstiffened                | internal                   | external
        |   test (Hz)  FE (Hz)  diff |   test (Hz)  FE (Hz)  diff |   test (Hz)  FE (Hz)  diff
- 1   2 |                            |                            |       277.0    283.8  +2.4%
- 1   3 |       156.0    168.2  +7.8% |       147.0    145.5  -1.0% |       163.5    167.7  +2.6%
- 1   4 |       107.0    107.9  +0.9% |        99.0     92.8  -6.3% |       112.0    115.4  +3.1%
- 1   5 |        90.0     92.3  +2.5% |        81.5     77.7  -4.7% |        95.5     96.2  +0.7%
- 1   6 |       102.0    104.8  +2.8% |        91.5     85.6  -6.5% |       100.0     97.7  -2.3%
- 1   7 |       130.0    133.3  +2.5% |       113.0    105.5  -6.7% |       121.0    112.3  -7.2%
- 1   8 |       166.0    171.1  +3.1% |       143.0    132.0  -7.7% |       147.0    135.1  -8.1%
- 1   9 |       208.0    215.7  +3.7% |       177.0    163.4  -7.7% |       181.0    163.7  -9.5%
- 1  10 |       260.0    266.2  +2.4% |       217.0    199.0  -8.3% |       219.5    196.9 -10.3%
- 1  11 |       317.0    322.3  +1.7% |       267.0    238.4 -10.7% |       259.0    234.2  -9.6%
- 1  12 |       374.0    383.9  +2.7% |       312.0    281.6  -9.8% |       316.0    275.3 -12.9%
- 1  13 |                            |       363.0    328.3  -9.5% |       360.0    319.9 -11.1%
- 1  14 |       523.0    523.4  +0.1% |       425.0    378.7 -10.9% |       418.0    368.1 -11.9%
- 1  15 |                            |       486.0    432.4 -11.0% |       495.0    419.7 -15.2%
- 2   4 |                            |       390.0    387.8  -0.6% |       473.0    482.0  +1.9%
- 2   5 |       341.0    360.5  +5.7% |       303.0    286.3  -5.5% |       377.0    390.8  +3.7%
- 2   6 |       276.0    279.9  +1.4% |       247.0    234.0  -5.3% |       340.0    338.1  -0.6%
- 2   7 |       240.0    241.8  +0.7% |       225.0    217.6  -3.3% |       309.0    311.3  +0.7%
- 2   8 |       229.0    236.8  +3.4% |       233.0    225.5  -3.2% |       299.5    303.3  +1.3%
- 2   9 |       246.0    256.6  +4.3% |       257.0    248.0  -3.5% |
- 2  10 |       281.0    293.4  +4.4% |       292.5    279.3  -4.5% |       329.0    326.3  -0.8%
- 2  11 |       337.0    342.1  +1.5% |       331.0    316.5  -4.4% |       365.0    351.7  -3.6%
- 2  12 |       394.5    399.5  +1.3% |       384.0    358.2  -6.7% |
- 2  13 |       458.0    464.1  +1.3% |       438.0    403.9  -7.8% |       444.0    421.7  -5.0%
- 2  14 |       531.0    535.1  +0.8% |       494.0    453.2  -8.3% |
- 2  15 |       603.0    612.0  +1.5% |       535.0    505.9  -5.4% |       544.0    511.5  -6.0%
- 3   6 |                            |       544.0    515.0  -5.3% |
- 3   9 |       400.0    404.7  +1.2% |       434.0    425.2  -2.0% |
- 3  10 |                            |       456.0    444.5  -2.5% |
- 3  11 |       410.5    415.7  +1.3% |       491.0    475.1  -3.2% |
- 3  12 |                            |       524.0    513.0  -2.1% |
- 3  13 |       476.0    505.1  +6.1% |       584.0    556.0  -4.8% |
- 3  14 |       558.0    568.0  +1.8% |       627.0    603.1  -3.8% |
+ 1   2 |                            |                            |       277.0    285.7  +3.1%
+ 1   3 |       156.0    168.2  +7.8% |       147.0    145.8  -0.8% |       163.5    168.6  +3.1%
+ 1   4 |       107.0    107.9  +0.9% |        99.0     92.8  -6.3% |       112.0    116.0  +3.6%
+ 1   5 |        90.0     92.3  +2.5% |        81.5     77.8  -4.6% |        95.5     96.7  +1.3%
+ 1   6 |       102.0    104.8  +2.8% |        91.5     86.0  -6.1% |       100.0     98.3  -1.7%
+ 1   7 |       130.0    133.3  +2.5% |       113.0    106.2  -6.0% |       121.0    113.1  -6.5%
+ 1   8 |       166.0    171.1  +3.1% |       143.0    133.2  -6.9% |       147.0    136.3  -7.3%
+ 1   9 |       208.0    215.7  +3.7% |       177.0    164.9  -6.8% |       181.0    165.3  -8.7%
+ 1  10 |       260.0    266.2  +2.4% |       217.0    200.9  -7.4% |       219.5    198.9  -9.4%
+ 1  11 |       317.0    322.3  +1.7% |       267.0    240.9  -9.8% |       259.0    236.6  -8.7%
+ 1  12 |       374.0    383.9  +2.7% |       312.0    284.5  -8.8% |       316.0    278.1 -12.0%
+ 1  13 |                            |       363.0    331.9  -8.6% |       360.0    323.4 -10.2%
+ 1  14 |       523.0    523.4  +0.1% |       425.0    382.7  -9.9% |       418.0    372.1 -11.0%
+ 1  15 |                            |       486.0    437.1 -10.1% |       495.0    424.3 -14.3%
+ 2   4 |                            |       390.0    389.3  -0.2% |       473.0    486.5  +2.9%
+ 2   5 |       341.0    360.5  +5.7% |       303.0    286.6  -5.4% |       377.0    394.2  +4.6%
+ 2   6 |       276.0    279.9  +1.4% |       247.0    233.8  -5.4% |       340.0    340.9  +0.3%
+ 2   7 |       240.0    241.8  +0.7% |       225.0    217.3  -3.4% |       309.0    313.6  +1.5%
+ 2   8 |       229.0    236.8  +3.4% |       233.0    225.5  -3.2% |       299.5    305.4  +2.0%
+ 2   9 |       246.0    256.6  +4.3% |       257.0    248.4  -3.3% |
+ 2  10 |       281.0    293.4  +4.4% |       292.5    280.2  -4.2% |       329.0    328.4  -0.2%
+ 2  11 |       337.0    342.1  +1.5% |       331.0    317.8  -4.0% |       365.0    353.9  -3.0%
+ 2  12 |       394.5    399.5  +1.3% |       384.0    360.1  -6.2% |
+ 2  13 |       458.0    464.1  +1.3% |       438.0    406.3  -7.2% |       444.0    424.6  -4.4%
+ 2  14 |       531.0    535.1  +0.8% |       494.0    456.2  -7.7% |
+ 2  15 |       603.0    612.0  +1.5% |       535.0    509.5  -4.8% |       544.0    515.3  -5.3%
+ 3   6 |                            |       544.0    515.7  -5.2% |
+ 3   9 |       400.0    404.7  +1.2% |       434.0    425.4  -2.0% |
+ 3  10 |                            |       456.0    445.3  -2.4% |
+ 3  11 |       410.5    415.7  +1.3% |       491.0    476.4  -3.0% |
+ 3  12 |                            |       524.0    514.9  -1.7% |
+ 3  13 |       476.0    505.1  +6.1% |       584.0    558.5  -4.4% |
+ 3  14 |       558.0    568.0  +1.8% |       627.0    606.1  -3.3% |
  3  15 |       633.0    639.8  +1.1% |                            |
 </pre></div></div>
 </div>
@@ -1549,17 +1549,17 @@ End conditions CF, Table V of [1]
 <div class="highlight"><pre>
 cylinder     ends  modes   mean diff   min diff   max diff
 unstiffened  SS      19      +0.6 %     -4.8 %     +3.7 %
-internal     SS      23      -4.9 %    -10.3 %     +0.1 %
-external     SS      17      -4.3 %    -10.2 %     -0.6 %
+internal     SS      23      -4.5 %     -9.5 %     +0.2 %
+external     SS      17      -3.7 %     -9.4 %     +0.2 %
 unstiffened  FF      37      +1.7 %     -3.5 %     +7.5 %
-internal     FF      33      -6.7 %    -14.9 %     +2.3 %
-external     FF      32      -6.6 %    -15.4 %     +3.5 %
-internal     CC      23      -3.4 %     -9.3 %     +0.4 %
+internal     FF      33      -6.1 %    -13.9 %     +1.9 %
+external     FF      32      -5.9 %    -14.4 %     +3.2 %
+internal     CC      23      -3.0 %     -8.5 %     +0.8 %
 unstiffened  CC      18      +2.7 %     -1.7 %     +8.4 %
-external     CC      14      -0.1 %     -8.8 %     +5.2 %
-external     CF      23      -4.3 %    -15.2 %     +3.7 %
+external     CC      14      +0.8 %     -8.0 %     +6.2 %
+external     CF      23      -3.5 %    -14.3 %     +4.6 %
 unstiffened  CF      27      +2.5 %     +0.1 %     +7.8 %
-internal     CF      32      -5.7 %    -11.0 %     -0.6 %
+internal     CF      32      -5.3 %    -10.1 %     -0.2 %
 </pre></div></div>
 </div>
 </section>
@@ -1756,21 +1756,21 @@ external, nbay = 12: [ 1.     1.     1.     1.     1.079 11.644 11.644  1.079  1
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-1220 s
+1433 s
 cylinder  ends  variant   meshes                        largest change of the tested modes
 internal  SS    uniform   (49, 8, 6)    -&gt; (97, 12, 8)     0.14 % at (3,  8)
 internal  SS    roots     (97, 12, 8)   -&gt; (97, 24, 8)     0.04 % at (2, 14)
-internal  FF    uniform   (193, 8, 6)   -&gt; (241, 8, 6)     0.09 % at (1,  2)
-internal  FF    roots     (241, 8, 6)   -&gt; (241, 16, 6)    0.26 % at (2, 13)
-internal  CC    uniform   (49, 8, 6)    -&gt; (97, 12, 8)     0.20 % at (3, 12)
+internal  FF    uniform   (193, 8, 6)   -&gt; (241, 8, 6)     0.10 % at (1,  2)
+internal  FF    roots     (241, 8, 6)   -&gt; (241, 16, 6)    0.25 % at (2, 13)
+internal  CC    uniform   (49, 8, 6)    -&gt; (97, 12, 8)     0.19 % at (3, 12)
 internal  CC    roots     (97, 12, 8)   -&gt; (97, 24, 8)     0.04 % at (1, 15)
-internal  CF    uniform   (49, 8, 6)    -&gt; (97, 12, 8)     0.16 % at (3,  9)
+internal  CF    uniform   (49, 8, 6)    -&gt; (97, 12, 8)     0.15 % at (3,  9)
 internal  CF    roots     (97, 12, 8)   -&gt; (97, 24, 8)     0.05 % at (2, 15)
 external  SS    uniform   (49, 8, 6)    -&gt; (97, 12, 8)     0.06 % at (2, 10)
-external  SS    roots     (97, 12, 8)   -&gt; (97, 24, 8)     0.05 % at (2, 15)
-external  FF    uniform   (193, 8, 6)   -&gt; (241, 8, 6)     0.09 % at (1,  2)
-external  FF    roots     (241, 8, 6)   -&gt; (241, 16, 6)    0.27 % at (2, 13)
-external  CC    uniform   (49, 8, 6)    -&gt; (97, 12, 8)     0.14 % at (2, 10)
+external  SS    roots     (97, 12, 8)   -&gt; (97, 24, 8)     0.04 % at (1, 15)
+external  FF    uniform   (193, 8, 6)   -&gt; (241, 8, 6)     0.10 % at (1,  2)
+external  FF    roots     (241, 8, 6)   -&gt; (241, 16, 6)    0.26 % at (2, 13)
+external  CC    uniform   (49, 8, 6)    -&gt; (97, 12, 8)     0.13 % at (2, 10)
 external  CC    roots     (97, 12, 8)   -&gt; (97, 24, 8)     0.04 % at (1, 15)
 external  CF    uniform   (49, 8, 6)    -&gt; (97, 12, 8)     0.08 % at (2,  7)
 external  CF    roots     (97, 12, 8)   -&gt; (97, 24, 8)     0.05 % at (2, 15)
@@ -1816,14 +1816,14 @@ unstiffened  SS      19     +0.6   -4.8   +3.7
 unstiffened  FF      37     +1.7   -3.5   +7.5
 unstiffened  CC      18     +2.7   -1.7   +8.4
 unstiffened  CF      27     +2.5   +0.1   +7.8
-internal     SS      23     -4.9  -10.3   +0.1        -1.0   -4.9   +1.7        +0.2   -4.6   +3.6
-internal     FF      33     -6.7  -14.9   +2.3        -0.7   -7.0   +4.7        +0.3   -6.9   +5.5
-internal     CC      23     -3.4   -9.3   +0.4        -0.2   -2.4   +2.0        +0.8   -1.9   +2.8
-internal     CF      32     -5.7  -11.0   -0.6        -1.4   -5.4   +1.1        -0.3   -5.2   +3.3
-external     SS      17     -4.3  -10.2   -0.6        -0.3   -3.1   +1.3        +0.9   -1.0   +2.7
-external     FF      32     -6.6  -15.4   +3.5        -0.4   -7.5   +5.8        +0.6   -7.5   +6.6
-external     CC      14     -0.1   -8.8   +5.2        +2.8   -2.4   +6.9        +3.6   -0.5   +7.3
-external     CF      23     -4.3  -15.2   +3.7        -0.2   -7.6   +3.9        +0.6   -5.8   +4.1
+internal     SS      23     -4.5   -9.5   +0.2        -0.6   -5.0   +2.2        +0.5   -4.7   +4.1
+internal     FF      33     -6.1  -13.9   +1.9        -0.1   -5.8   +4.3        +0.9   -5.8   +5.0
+internal     CC      23     -3.0   -8.5   +0.8        +0.3   -2.2   +2.4        +1.2   -1.8   +3.1
+internal     CF      32     -5.3  -10.1   -0.2        -0.9   -5.4   +1.7        +0.2   -5.2   +4.0
+external     SS      17     -3.7   -9.4   +0.2        +0.4   -2.2   +2.1        +1.6   -0.1   +3.4
+external     FF      32     -5.9  -14.4   +3.2        +0.3   -6.4   +5.4        +1.3   -6.4   +6.2
+external     CC      14     +0.8   -8.0   +6.2        +3.7   -1.5   +7.9        +4.5   +0.4   +8.2
+external     CF      23     -3.5  -14.3   +4.6        +0.6   -6.6   +4.8        +1.4   -4.9   +5.0
 </pre></div></div>
 </div>
 <p>The simply supported cylinders mode by mode, <span class="math notranslate nohighlight">\(m = 1\)</span>, with the three variants:</p>
@@ -1857,18 +1857,18 @@ external     CF      23     -4.3  -15.2   +3.7        -0.2   -7.6   +3.9        
 <div class="highlight"><pre>
     internal                                                 external
  n           test  D_y/D = 1      uniform        roots                test  D_y/D = 1      uniform        roots
- 4         233.0  233.2( +0.1)  233.6( +0.2)  233.9( +0.4)
- 5         175.0  165.2( -5.6)  166.5( -4.9)  166.9( -4.6)          231.0  228.5( -1.1)  229.4( -0.7)  229.7( -0.6)
- 6         142.0  139.7( -1.6)  142.9( +0.6)  143.5( +1.0)          199.0  195.8( -1.6)  197.9( -0.5)  198.4( -0.3)
- 7         146.0  142.4( -2.4)  148.1( +1.5)  149.0( +2.1)          189.0  186.2( -1.5)  190.4( +0.7)  191.1( +1.1)
- 8         169.0  161.8( -4.3)  170.3( +0.8)  171.5( +1.5)          199.0  192.9( -3.1)  199.7( +0.4)  200.8( +0.9)
- 9         203.0  190.4( -6.2)  202.0( -0.5)  203.8( +0.4)          219.0  211.1( -3.6)  221.1( +1.0)  222.8( +1.7)
-10         243.0  224.9( -7.4)  240.0( -1.3)  242.4( -0.3)          252.0  237.7( -5.7)  251.2( -0.3)  253.6( +0.6)
-11         290.0  264.0( -9.0)  282.7( -2.5)  286.0( -1.4)          290.0  270.7( -6.6)  288.1( -0.7)  291.4( +0.5)
-12         333.0  307.0( -7.8)  329.7( -1.0)  334.2( +0.4)          336.0  309.0( -8.0)  330.4( -1.7)  335.0( -0.3)
-13         392.0  353.6( -9.8)  380.8( -2.9)  386.7( -1.4)          382.0  351.7( -7.9)  377.5( -1.2)  383.7( +0.5)
-14         450.0  403.8(-10.3)  435.7( -3.2)  443.4( -1.5)          440.0  398.5( -9.4)  429.0( -2.5)  437.1( -0.6)
-15         502.0  457.5( -8.9)  494.3( -1.5)  504.3( +0.5)          500.0  449.0(-10.2)  484.5( -3.1)  495.0( -1.0)
+ 4         233.0  233.5( +0.2)  233.9( +0.4)  234.2( +0.5)
+ 5         175.0  165.0( -5.7)  166.3( -5.0)  166.7( -4.7)          231.0  229.9( -0.5)  230.8( -0.1)  231.2( +0.1)
+ 6         142.0  139.6( -1.7)  142.7( +0.5)  143.3( +0.9)          199.0  197.0( -1.0)  199.1( +0.1)  199.6( +0.3)
+ 7         146.0  142.6( -2.3)  148.4( +1.6)  149.2( +2.2)          189.0  187.3( -0.9)  191.6( +1.4)  192.3( +1.7)
+ 8         169.0  162.3( -4.0)  171.0( +1.2)  172.2( +1.9)          199.0  194.0( -2.5)  201.0( +1.0)  202.1( +1.6)
+ 9         203.0  191.3( -5.7)  203.2( +0.1)  204.9( +0.9)          219.0  212.4( -3.0)  222.6( +1.7)  224.3( +2.4)
+10         243.0  226.3( -6.9)  241.6( -0.6)  244.0( +0.4)          252.0  239.4( -5.0)  253.1( +0.4)  255.4( +1.4)
+11         290.0  265.9( -8.3)  284.9( -1.8)  288.1( -0.7)          290.0  272.8( -5.9)  290.4( +0.1)  293.6( +1.3)
+12         333.0  309.4( -7.1)  332.5( -0.2)  336.8( +1.1)          336.0  311.5( -7.3)  333.2( -0.8)  337.7( +0.5)
+13         392.0  356.6( -9.0)  384.1( -2.0)  389.9( -0.5)          382.0  354.7( -7.1)  380.9( -0.3)  386.9( +1.3)
+14         450.0  407.4( -9.5)  439.6( -2.3)  447.2( -0.6)          440.0  402.0( -8.6)  432.9( -1.6)  440.9( +0.2)
+15         502.0  461.6( -8.0)  499.0( -0.6)  508.7( +1.3)          500.0  453.1( -9.4)  489.1( -2.2)  499.4( -0.1)
 </pre></div></div>
 </div>
 </section>
@@ -1899,10 +1899,10 @@ external     CF      23     -4.3  -15.2   +3.7        -0.2   -7.6   +3.9        
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-internal  h = 0.0256 in: change mean -2.10 %, range -4.00 to -0.59 %
-internal  h = 0.0276 in: change mean +2.14 %, range +0.57 to +4.06 %
-external  h = 0.0246 in: change mean -2.01 %, range -4.00 to -0.17 %
-external  h = 0.0266 in: change mean +2.07 %, range +0.17 to +4.07 %
+internal  h = 0.0256 in: change mean -2.13 %, range -4.04 to -0.60 %
+internal  h = 0.0276 in: change mean +2.17 %, range +0.58 to +4.09 %
+external  h = 0.0246 in: change mean -2.03 %, range -4.04 to -0.17 %
+external  h = 0.0266 in: change mean +2.09 %, range +0.17 to +4.11 %
 </pre></div></div>
 </div>
 </section>
@@ -2032,47 +2032,47 @@ unstiffened:  m   n   test   [1] (Hz)  D_y/D = 1         [1] vs test
       3  12  513.5  513.8+-2     512.9  -0.2%*   +0.1%
       3  14  604.0  601.7+-2     602.9  +0.2%*   -0.4%
 internal:  m   n   test   [1] (Hz)  D_y/D = 1         uniform           roots             [1] vs test
-      1   4  233.0  238.9+-2     233.2  -2.4%    233.6  -2.2%    233.9  -2.1%    +2.5%
-      1   5  175.0  165.6+-2     165.2  -0.2%*   166.5  +0.5%*   166.9  +0.8%*   -5.4%
-      1   6  142.0  137.6+-2     139.7  +1.6%    142.9  +3.8%    143.5  +4.3%    -3.1%
-      1   7  146.0  140.6+-2     142.4  +1.3%*   148.1  +5.4%    149.0  +6.0%    -3.7%
-      1   8  169.0  162.9+-2     161.8  -0.7%*   170.3  +4.6%    171.5  +5.3%    -3.6%
-      1   9  203.0  192.8+-2     190.4  -1.3%    202.0  +4.8%    203.8  +5.7%    -5.0%
-      1  10  243.0  230.1+-2     224.9  -2.3%    240.0  +4.3%    242.4  +5.3%    -5.3%
-      1  11  290.0  272.5+-2     264.0  -3.1%    282.7  +3.7%    286.0  +5.0%    -6.0%
-      1  12  333.0  324.4+-2     307.0  -5.4%    329.7  +1.6%    334.2  +3.0%    -2.6%
-      1  13  392.0  373.5+-2     353.6  -5.3%    380.8  +1.9%    386.7  +3.5%    -4.7%
-      1  14  450.0  428.0+-2     403.8  -5.6%    435.7  +1.8%    443.4  +3.6%    -4.9%
-      1  15  502.0  487.9+-2     457.5  -6.2%    494.3  +1.3%    504.3  +3.4%    -2.8%
-      2   8  319.0  311.4+-2     317.6  +2.0%    322.7  +3.6%    325.3  +4.5%    -2.4%
-      2   9  333.0  322.5+-2     326.5  +1.2%    334.2  +3.6%    337.6  +4.7%    -3.2%
-      2  10  366.0  348.7+-2     350.6  +0.5%*   361.3  +3.6%    365.7  +4.9%    -4.7%
-      2  11  399.0  384.1+-2     384.1  -0.0%*   398.2  +3.7%    403.8  +5.1%    -3.7%
-      2  12  443.0  428.3+-2     423.8  -1.0%    441.7  +3.1%    448.9  +4.8%    -3.3%
-      2  13  482.0  475.9+-2     468.3  -1.6%    490.2  +3.0%    499.5  +5.0%    -1.3%
-      2  14  555.5  529.6+-2     516.6  -2.5%    543.1  +2.5%    554.8  +4.8%    -4.7%
-      3   8  603.5  579.7+-2     583.6  +0.7%    587.4  +1.3%    591.0  +1.9%    -3.9%
-      3  11  622.0  604.5+-2     604.6  +0.0%*   615.5  +1.8%    622.6  +3.0%    -2.8%
-      3  12  664.0  640.3+-2     638.5  -0.3%*   652.6  +1.9%    661.5  +3.3%    -3.6%
-      3  14  761.0  734.4+-2     724.0  -1.4%    745.6  +1.5%    759.6  +3.4%    -3.5%
+      1   4  233.0  238.9+-2     233.5  -2.3%    233.9  -2.1%    234.2  -2.0%    +2.5%
+      1   5  175.0  165.6+-2     165.0  -0.4%*   166.3  +0.4%*   166.7  +0.7%*   -5.4%
+      1   6  142.0  137.6+-2     139.6  +1.4%*   142.7  +3.7%    143.3  +4.2%    -3.1%
+      1   7  146.0  140.6+-2     142.6  +1.4%*   148.4  +5.5%    149.2  +6.1%    -3.7%
+      1   8  169.0  162.9+-2     162.3  -0.4%*   171.0  +5.0%    172.2  +5.7%    -3.6%
+      1   9  203.0  192.8+-2     191.3  -0.8%*   203.2  +5.4%    204.9  +6.3%    -5.0%
+      1  10  243.0  230.1+-2     226.3  -1.6%    241.6  +5.0%    244.0  +6.0%    -5.3%
+      1  11  290.0  272.5+-2     265.9  -2.4%    284.9  +4.5%    288.1  +5.7%    -6.0%
+      1  12  333.0  324.4+-2     309.4  -4.6%    332.5  +2.5%    336.8  +3.8%    -2.6%
+      1  13  392.0  373.5+-2     356.6  -4.5%    384.1  +2.8%    389.9  +4.4%    -4.7%
+      1  14  450.0  428.0+-2     407.4  -4.8%    439.6  +2.7%    447.2  +4.5%    -4.9%
+      1  15  502.0  487.9+-2     461.6  -5.4%    499.0  +2.3%    508.7  +4.3%    -2.8%
+      2   8  319.0  311.4+-2     317.2  +1.9%    322.4  +3.5%    324.9  +4.3%    -2.4%
+      2   9  333.0  322.5+-2     326.6  +1.3%    334.4  +3.7%    337.6  +4.7%    -3.2%
+      2  10  366.0  348.7+-2     351.2  +0.7%    362.1  +3.8%    366.2  +5.0%    -4.7%
+      2  11  399.0  384.1+-2     385.2  +0.3%*   399.5  +4.0%    404.9  +5.4%    -3.7%
+      2  12  443.0  428.3+-2     425.5  -0.7%    443.6  +3.6%    450.5  +5.2%    -3.3%
+      2  13  482.0  475.9+-2     470.5  -1.1%    492.8  +3.5%    501.6  +5.4%    -1.3%
+      2  14  555.5  529.6+-2     519.4  -1.9%    546.2  +3.1%    557.4  +5.3%    -4.7%
+      3   8  603.5  579.7+-2     583.7  +0.7%    587.5  +1.4%    590.9  +1.9%    -3.9%
+      3  11  622.0  604.5+-2     606.3  +0.3%*   617.2  +2.1%    623.8  +3.2%    -2.8%
+      3  12  664.0  640.3+-2     640.9  +0.1%*   655.0  +2.3%    663.3  +3.6%    -3.6%
+      3  14  761.0  734.4+-2     727.8  -0.9%    749.5  +2.1%    762.5  +3.8%    -3.5%
 external:  m   n   test   [1] (Hz)  D_y/D = 1         uniform           roots             [1] vs test
-      1   5  231.0  227.8+-2     228.5  +0.3%*   229.4  +0.7%*   229.7  +0.8%*   -1.4%
-      1   6  199.0  195.9+-2     195.8  -0.1%*   197.9  +1.0%    198.4  +1.3%    -1.6%
-      1   7  189.0  187.6+-2     186.2  -0.7%*   190.4  +1.5%    191.1  +1.9%    -0.7%
-      1   8  199.0  192.2+-2     192.9  +0.3%*   199.7  +3.9%    200.8  +4.5%    -3.4%
-      1   9  219.0  212.8+-2     211.1  -0.8%*   221.1  +3.9%    222.8  +4.7%    -2.8%
-      1  10  252.0  243.0+-2     237.7  -2.2%    251.2  +3.4%    253.6  +4.4%    -3.6%
-      1  11  290.0  281.0+-2     270.7  -3.7%    288.1  +2.5%    291.4  +3.7%    -3.1%
-      1  12  336.0  329.8+-2     309.0  -6.3%    330.4  +0.2%*   335.0  +1.6%    -1.8%
-      1  13  382.0  373.7+-2     351.7  -5.9%    377.5  +1.0%    383.7  +2.7%    -2.2%
-      1  14  440.0  423.0+-2     398.5  -5.8%    429.0  +1.4%    437.1  +3.3%    -3.9%
-      1  15  500.0  477.2+-2     449.0  -5.9%    484.5  +1.5%    495.0  +3.7%    -4.6%
-      2  10  473.5  470.8+-2     470.7  -0.0%*   478.5  +1.6%    482.2  +2.4%    -0.6%
-      2  11  489.0  482.1+-2     481.7  -0.1%*   492.6  +2.2%    497.6  +3.2%    -1.4%
-      2  12  509.5  505.8+-2     501.8  -0.8%    516.4  +2.1%    523.1  +3.4%    -0.7%
-      2  13  546.0  537.5+-2     529.6  -1.5%    548.3  +2.0%    557.2  +3.7%    -1.6%
-      2  14  590.0  577.4+-2     564.0  -2.3%    587.3  +1.7%    598.9  +3.7%    -2.1%
-      2  15  630.0  619.7+-2     604.0  -2.5%    632.3  +2.0%    647.1  +4.4%    -1.6%
+      1   5  231.0  227.8+-2     229.9  +0.9%    230.8  +1.3%    231.2  +1.5%    -1.4%
+      1   6  199.0  195.9+-2     197.0  +0.6%*   199.1  +1.7%    199.6  +1.9%    -1.6%
+      1   7  189.0  187.6+-2     187.3  -0.1%*   191.6  +2.1%    192.3  +2.5%    -0.7%
+      1   8  199.0  192.2+-2     194.0  +1.0%*   201.0  +4.6%    202.1  +5.2%    -3.4%
+      1   9  219.0  212.8+-2     212.4  -0.2%*   222.6  +4.6%    224.3  +5.4%    -2.8%
+      1  10  252.0  243.0+-2     239.4  -1.5%    253.1  +4.2%    255.4  +5.1%    -3.6%
+      1  11  290.0  281.0+-2     272.8  -2.9%    290.4  +3.3%    293.6  +4.5%    -3.1%
+      1  12  336.0  329.8+-2     311.5  -5.6%    333.2  +1.0%    337.7  +2.4%    -1.8%
+      1  13  382.0  373.7+-2     354.7  -5.1%    380.9  +1.9%    386.9  +3.5%    -2.2%
+      1  14  440.0  423.0+-2     402.0  -5.0%    432.9  +2.3%    440.9  +4.2%    -3.9%
+      1  15  500.0  477.2+-2     453.1  -5.0%    489.1  +2.5%    499.4  +4.6%    -4.6%
+      2  10  473.5  470.8+-2     474.3  +0.8%    482.2  +2.4%    485.7  +3.2%    -0.6%
+      2  11  489.0  482.1+-2     485.2  +0.6%    496.2  +2.9%    500.9  +3.9%    -1.4%
+      2  12  509.5  505.8+-2     505.3  -0.1%*   520.0  +2.8%    526.4  +4.1%    -0.7%
+      2  13  546.0  537.5+-2     533.3  -0.8%    552.2  +2.7%    560.7  +4.3%    -1.6%
+      2  14  590.0  577.4+-2     567.9  -1.6%    591.4  +2.4%    602.5  +4.4%    -2.1%
+      2  15  630.0  619.7+-2     608.3  -1.8%    636.9  +2.8%    651.1  +5.1%    -1.6%
 
 End conditions FF, Figure 9 of [1]
 unstiffened:  m   n   test   [1] (Hz)  D_y/D = 1         [1] vs test
@@ -2114,72 +2114,72 @@ unstiffened:  m   n   test   [1] (Hz)  D_y/D = 1         [1] vs test
       3  13  501.0  511.9+-2     510.7  -0.2%*   +2.2%
       3  14  564.0  574.2+-2     573.7  -0.1%*   +1.8%
 internal:  m   n   test   [1] (Hz)  D_y/D = 1         uniform           roots             [1] vs test
-      0   2    6.1    6.0+-2       5.2 -13.5%*     5.7  -5.4%*     5.7  -5.4%*   -1.6%
-      0   3   16.1   16.8+-2      14.7 -12.8%     16.0  -4.6%*    16.0  -4.6%*   +4.3%
-      0   4   30.4   30.9+-2      28.1  -9.2%     30.7  -0.7%*    30.7  -0.6%*   +1.6%
-      0   5   51.1   49.1+-2      45.3  -7.7%     49.6  +1.0%*    49.7  +1.1%*   -3.9%
-      0   6   74.0   72.5+-2      66.4  -8.4%     72.6  +0.2%*    72.8  +0.4%*   -2.0%
-      0   7  102.0   98.5+-2      91.3  -7.3%     99.9  +1.4%*   100.2  +1.7%*   -3.4%
-      0   8  132.0  127.9+-2     120.0  -6.2%    131.2  +2.6%    131.8  +3.0%    -3.1%
-      0   9  170.0  163.2+-2     152.4  -6.6%    166.6  +2.1%    167.6  +2.7%    -4.0%
-      0  10  210.0  204.4+-2     188.5  -7.8%    206.1  +0.8%*   207.5  +1.5%    -2.7%
-      0  11  255.0  248.0+-2     228.3  -7.9%    249.6  +0.6%*   251.7  +1.5%    -2.7%
-      0  12  302.0  296.2+-2     271.7  -8.3%    297.0  +0.3%*   300.0  +1.3%    -1.9%
-      0  13  351.0  340.3+-2     318.6  -6.4%    348.4  +2.4%    352.6  +3.6%    -3.0%
-      0  14  410.0  393.0+-2     369.1  -6.1%    403.5  +2.7%    409.2  +4.1%    -4.1%
-      1   2   15.8   16.1+-2      15.6  -3.0%*    15.8  -1.6%*    15.9  -0.9%*   +1.9%
-      1   3   31.4   31.7+-2      32.1  +1.4%*    32.9  +3.7%*    33.1  +4.5%*   +1.0%
-      1   4   50.4   49.2+-2      49.9  +1.5%*    51.6  +4.9%     52.0  +5.6%    -2.4%
-      1   5   70.3   69.5+-2      70.0  +0.8%*    73.0  +5.1%     73.5  +5.8%    -1.1%
-      1   6   95.8   92.3+-2      93.0  +0.7%*    97.7  +5.8%     98.4  +6.6%    -3.7%
-      1   7  124.0  120.3+-2     119.0  -1.1%*   125.8  +4.6%    126.8  +5.4%    -3.0%
-      1   8  158.0  150.0+-2     148.3  -1.1%*   157.7  +5.1%    159.0  +6.0%    -5.1%
-      1   9  195.0  184.1+-2     181.1  -1.6%    193.4  +5.1%    195.2  +6.0%    -5.6%
-      1  10  234.0  221.8+-2     217.5  -2.0%    233.0  +5.1%    235.5  +6.2%    -5.2%
-      1  11  280.0  265.2+-2     257.4  -2.9%    276.6  +4.3%    279.9  +5.6%    -5.3%
-      1  12  330.0  312.4+-2     300.8  -3.7%    324.1  +3.7%    328.5  +5.2%    -5.3%
-      1  13  382.0  359.7+-2     347.8  -3.3%    375.4  +4.4%    381.2  +6.0%    -5.8%
-      2   6  273.0  255.0+-2     255.5  +0.2%*   257.8  +1.1%    259.8  +1.9%    -6.6%
-      2   7  245.0  235.6+-2     235.3  -0.1%*   239.6  +1.7%    242.4  +2.9%    -3.8%
-      2   8  252.0  246.2+-2     244.0  -0.9%    250.8  +1.9%    254.5  +3.4%    -2.3%
-      2   9  276.0  275.0+-2     268.7  -2.3%    278.3  +1.2%    282.9  +2.9%    -0.4%
-      2  10  312.0  311.1+-2     302.2  -2.8%    314.9  +1.2%    320.6  +3.1%    -0.3%
-      2  11  358.0  359.1+-2     341.4  -4.9%    357.5  -0.5%*   364.5  +1.5%    +0.3%
-      2  12  405.0  405.9+-2     384.7  -5.2%    404.6  -0.3%*   413.3  +1.8%    +0.2%
-      2  13  455.0  451.8+-2     431.7  -4.5%    455.7  +0.9%    466.4  +3.2%    -0.7%
+      0   2    6.1    6.0+-2       5.3 -12.4%*     5.7  -4.3%*     5.7  -4.2%*   -1.6%
+      0   3   16.1   16.8+-2      14.8 -11.7%*    16.2  -3.5%*    16.2  -3.4%*   +4.3%
+      0   4   30.4   30.9+-2      28.4  -8.1%     31.1  +0.5%*    31.1  +0.6%*   +1.6%
+      0   5   51.1   49.1+-2      45.9  -6.6%     50.2  +2.2%*    50.2  +2.3%*   -3.9%
+      0   6   74.0   72.5+-2      67.2  -7.3%     73.5  +1.4%*    73.7  +1.6%*   -2.0%
+      0   7  102.0   98.5+-2      92.4  -6.2%    101.1  +2.6%    101.4  +2.9%    -3.4%
+      0   8  132.0  127.9+-2     121.4  -5.1%    132.8  +3.8%    133.3  +4.2%    -3.1%
+      0   9  170.0  163.2+-2     154.2  -5.5%    168.6  +3.3%    169.5  +3.9%    -4.0%
+      0  10  210.0  204.4+-2     190.8  -6.7%    208.5  +2.0%    210.0  +2.7%    -2.7%
+      0  11  255.0  248.0+-2     231.0  -6.9%    252.5  +1.8%    254.6  +2.7%    -2.7%
+      0  12  302.0  296.2+-2     274.9  -7.2%    300.5  +1.5%    303.5  +2.5%    -1.9%
+      0  13  351.0  340.3+-2     322.4  -5.3%    352.5  +3.6%    356.6  +4.8%    -3.0%
+      0  14  410.0  393.0+-2     373.4  -5.0%    408.3  +3.9%    413.9  +5.3%    -4.1%
+      1   2   15.8   16.1+-2      15.5  -3.6%*    15.7  -2.2%*    15.8  -1.6%*   +1.9%
+      1   3   31.4   31.7+-2      32.0  +0.9%*    32.8  +3.3%*    33.0  +4.0%*   +1.0%
+      1   4   50.4   49.2+-2      49.8  +1.3%*    51.5  +4.7%     51.9  +5.4%    -2.4%
+      1   5   70.3   69.5+-2      70.0  +0.8%*    73.1  +5.2%     73.6  +5.9%    -1.1%
+      1   6   95.8   92.3+-2      93.2  +0.9%*    97.9  +6.1%     98.7  +6.9%    -3.7%
+      1   7  124.0  120.3+-2     119.4  -0.7%*   126.4  +5.1%    127.3  +5.9%    -3.0%
+      1   8  158.0  150.0+-2     149.0  -0.6%*   158.6  +5.7%    159.9  +6.6%    -5.1%
+      1   9  195.0  184.1+-2     182.2  -1.0%*   194.7  +5.7%    196.4  +6.7%    -5.6%
+      1  10  234.0  221.8+-2     218.9  -1.3%    234.8  +5.8%    237.2  +6.9%    -5.2%
+      1  11  280.0  265.2+-2     259.3  -2.2%    278.8  +5.1%    282.1  +6.4%    -5.3%
+      1  12  330.0  312.4+-2     303.3  -2.9%    326.8  +4.6%    331.2  +6.0%    -5.3%
+      1  13  382.0  359.7+-2     350.8  -2.5%    378.7  +5.3%    384.4  +6.9%    -5.8%
+      2   6  273.0  255.0+-2     254.7  -0.1%*   257.0  +0.8%    258.9  +1.5%    -6.6%
+      2   7  245.0  235.6+-2     234.6  -0.4%*   239.0  +1.4%    241.7  +2.6%    -3.8%
+      2   8  252.0  246.2+-2     243.7  -1.0%    250.6  +1.8%    254.1  +3.2%    -2.3%
+      2   9  276.0  275.0+-2     268.8  -2.3%    278.5  +1.3%    283.0  +2.9%    -0.4%
+      2  10  312.0  311.1+-2     302.8  -2.7%    315.6  +1.5%    321.1  +3.2%    -0.3%
+      2  11  358.0  359.1+-2     342.4  -4.7%    358.6  -0.1%*   365.4  +1.8%    +0.3%
+      2  12  405.0  405.9+-2     386.2  -4.9%    406.3  +0.1%*   414.7  +2.2%    +0.2%
+      2  13  455.0  451.8+-2     433.6  -4.0%    457.9  +1.4%    468.3  +3.6%    -0.7%
 external:  m   n   test   [1] (Hz)  D_y/D = 1         uniform           roots             [1] vs test
-      0   2    5.9    6.0+-2       5.0 -16.8%*     5.5  -9.0%*     5.5  -9.0%*   +1.7%
-      0   3   15.7   16.8+-2      14.1 -15.9%     15.5  -8.0%*    15.5  -7.9%*   +7.0%
-      0   4   30.6   30.9+-2      27.1 -12.3%     29.6  -4.1%*    29.7  -4.0%*   +1.0%
-      0   5   50.1   49.1+-2      43.8 -10.8%     47.9  -2.4%*    48.0  -2.2%*   -2.0%
-      0   6   71.0   72.5+-2      64.2 -11.4%     70.2  -3.1%     70.4  -2.9%    +2.1%
-      0   7   98.0   98.5+-2      88.3 -10.4%     96.6  -1.9%*    96.9  -1.6%*   +0.5%
-      0   8  129.0  127.9+-2     116.0  -9.3%    126.9  -0.8%*   127.5  -0.3%*   -0.9%
-      0   9  165.0  161.7+-2     147.3  -8.9%    161.2  -0.3%*   162.1  +0.3%*   -2.0%
-      0  10  208.0  199.1+-2     182.2  -8.5%    199.4  +0.1%*   200.8  +0.9%*   -4.3%
-      0  11  249.0  241.2+-2     220.6  -8.5%    241.4  +0.1%*   243.6  +1.0%    -3.1%
-      0  12  295.0  287.7+-2     262.5  -8.7%    287.3  -0.1%*   290.4  +0.9%    -2.5%
-      0  13  348.0  338.1+-2     307.9  -8.9%    336.9  -0.4%*   341.2  +0.9%    -2.8%
-      0  14  403.0  391.2+-2     356.6  -8.8%    390.2  -0.3%*   396.1  +1.3%    -2.9%
-      1   2   15.2   16.1+-2      15.6  -2.9%*    15.8  -1.6%*    16.0  -0.9%*   +5.9%
-      1   3   31.1   31.7+-2      32.2  +1.5%*    32.9  +3.8%*    33.2  +4.6%*   +1.9%
-      1   4   49.4   49.2+-2      49.9  +1.3%*    51.5  +4.6%     51.9  +5.4%    -0.4%
-      1   5   69.7   69.5+-2      69.7  +0.3%*    72.5  +4.4%     73.1  +5.2%    -0.3%
-      1   6   94.0   92.3+-2      92.2  -0.1%*    96.7  +4.8%     97.5  +5.7%    -1.8%
-      1   7  122.0  120.3+-2     117.7  -2.2%    124.3  +3.3%    125.4  +4.2%    -1.4%
-      1   8  159.0  150.0+-2     146.3  -2.4%    155.4  +3.6%    156.9  +4.6%    -5.7%
-      1   9  189.0  184.1+-2     178.3  -3.2%    190.1  +3.3%    192.2  +4.4%    -2.6%
-      1  10  232.0  221.8+-2     213.5  -3.7%    228.6  +3.1%    231.3  +4.3%    -4.4%
-      1  11  273.0  263.2+-2     252.1  -4.2%    270.7  +2.9%    274.4  +4.3%    -3.6%
-      1  12  318.0  308.2+-2     294.1  -4.6%    316.6  +2.7%    321.4  +4.3%    -3.1%
-      1  14  430.0  403.0+-2     387.9  -3.7%    419.2  +4.0%    427.4  +6.1%    -6.3%
-      1  15  493.0  464.9+-2     439.7  -5.4%    475.9  +2.4%    486.4  +4.6%    -5.7%
-      2   8  320.0  328.9+-2     328.5  -0.1%*   333.5  +1.4%    336.6  +2.4%    +2.8%
-      2   9  330.0  339.6+-2     333.5  -1.8%    341.1  +0.4%*   345.3  +1.7%    +2.9%
-      2  10  352.0  360.0+-2     350.7  -2.6%    361.4  +0.4%*   367.0  +1.9%    +2.3%
-      2  11  388.0  388.8+-2     377.0  -3.0%    391.1  +0.6%    398.4  +2.5%    +0.2%
-      2  12  422.0  426.1+-2     410.2  -3.7%    428.2  +0.5%    437.4  +2.7%    +1.0%
-      2  13  470.0  469.6+-2     449.0  -4.4%    471.3  +0.4%*   482.8  +2.8%    -0.1%
+      0   2    5.9    6.0+-2       5.0 -15.8%*     5.5  -7.9%*     5.5  -7.9%*   +1.7%
+      0   3   15.7   16.8+-2      14.3 -14.9%     15.6  -6.9%*    15.7  -6.8%*   +7.0%
+      0   4   30.6   30.9+-2      27.4 -11.3%     30.0  -2.9%*    30.0  -2.8%*   +1.0%
+      0   5   50.1   49.1+-2      44.3  -9.7%     48.5  -1.2%*    48.6  -1.1%*   -2.0%
+      0   6   71.0   72.5+-2      65.0 -10.4%     71.1  -1.9%*    71.3  -1.7%*   +2.1%
+      0   7   98.0   98.5+-2      89.3  -9.3%     97.8  -0.8%*    98.1  -0.4%*   +0.5%
+      0   8  129.0  127.9+-2     117.4  -8.2%    128.4  +0.4%*   129.0  +0.9%*   -0.9%
+      0   9  165.0  161.7+-2     149.1  -7.8%    163.1  +0.9%*   164.0  +1.5%    -2.0%
+      0  10  208.0  199.1+-2     184.4  -7.4%    201.8  +1.3%    203.2  +2.1%    -4.3%
+      0  11  249.0  241.2+-2     223.3  -7.4%    244.3  +1.3%    246.4  +2.2%    -3.1%
+      0  12  295.0  287.7+-2     265.7  -7.7%    290.7  +1.0%    293.8  +2.1%    -2.5%
+      0  13  348.0  338.1+-2     311.5  -7.9%    340.9  +0.8%    345.2  +2.1%    -2.8%
+      0  14  403.0  391.2+-2     360.8  -7.8%    394.8  +0.9%    400.7  +2.4%    -2.9%
+      1   2   15.2   16.1+-2      15.5  -3.5%*    15.8  -2.2%*    15.9  -1.5%*   +5.9%
+      1   3   31.1   31.7+-2      32.0  +1.1%*    32.8  +3.4%*    33.0  +4.2%*   +1.9%
+      1   4   49.4   49.2+-2      49.8  +1.1%*    51.4  +4.4%     51.8  +5.2%    -0.4%
+      1   5   69.7   69.5+-2      69.7  +0.3%*    72.6  +4.5%     73.2  +5.3%    -0.3%
+      1   6   94.0   92.3+-2      92.4  +0.1%*    97.0  +5.1%     97.8  +5.9%    -1.8%
+      1   7  122.0  120.3+-2     118.1  -1.8%    124.8  +3.7%    125.9  +4.6%    -1.4%
+      1   8  159.0  150.0+-2     147.0  -2.0%    156.2  +4.1%    157.7  +5.1%    -5.7%
+      1   9  189.0  184.1+-2     179.3  -2.6%    191.4  +3.9%    193.4  +5.0%    -2.6%
+      1  10  232.0  221.8+-2     214.9  -3.1%    230.2  +3.8%    232.9  +5.0%    -4.4%
+      1  11  273.0  263.2+-2     254.0  -3.5%    272.9  +3.7%    276.5  +5.0%    -3.6%
+      1  12  318.0  308.2+-2     296.4  -3.8%    319.3  +3.6%    324.0  +5.1%    -3.1%
+      1  14  430.0  403.0+-2     391.3  -2.9%    423.1  +5.0%    431.1  +7.0%    -6.3%
+      1  15  493.0  464.9+-2     443.7  -4.6%    480.4  +3.3%    490.7  +5.6%    -5.7%
+      2   8  320.0  328.9+-2     330.3  +0.4%*   335.3  +1.9%    338.3  +2.8%    +2.8%
+      2   9  330.0  339.6+-2     335.1  -1.3%    342.8  +0.9%    346.9  +2.1%    +2.9%
+      2  10  352.0  360.0+-2     352.4  -2.1%    363.1  +0.9%    368.6  +2.4%    +2.3%
+      2  11  388.0  388.8+-2     378.8  -2.6%    393.1  +1.1%    400.1  +2.9%    +0.2%
+      2  12  422.0  426.1+-2     412.3  -3.2%    430.5  +1.0%    439.4  +3.1%    +1.0%
+      2  13  470.0  469.6+-2     451.5  -3.9%    474.0  +0.9%    485.1  +3.3%    -0.1%
 
 End conditions CC, Figure 10 of [1]
 unstiffened:  m   n   test   [1] (Hz)  D_y/D = 1         [1] vs test
@@ -2202,44 +2202,44 @@ unstiffened:  m   n   test   [1] (Hz)  D_y/D = 1         [1] vs test
       3  11  562.0  560.8+-2     552.4  -1.5%    -0.2%
       3  15  690.0  686.8+-2     688.2  +0.2%*   -0.5%
 internal:  m   n   test   [1] (Hz)  D_y/D = 1         uniform           roots             [1] vs test
-      1   4  356.0  356.5+-2     355.2  -0.4%*   355.6  -0.3%*   356.3  -0.1%*   +0.1%
-      1   5  275.0  268.4+-2     269.3  +0.3%*   270.2  +0.7%*   271.0  +1.0%    -2.4%
-      1   6  228.0  220.0+-2     220.8  +0.3%*   222.8  +1.3%    223.6  +1.7%    -3.5%
-      1   7  207.0  200.6+-2     201.5  +0.4%*   205.6  +2.5%    206.6  +3.0%    -3.1%
-      1   8  212.0  202.5+-2     204.6  +1.0%    211.5  +4.5%    212.8  +5.1%    -4.5%
-      1   9  231.0  222.6+-2     223.1  +0.2%*   233.3  +4.8%    235.0  +5.6%    -3.6%
-      1  10  262.0  255.7+-2     251.7  -1.6%    265.3  +3.8%    267.7  +4.7%    -2.4%
-      1  11  305.0  293.6+-2     287.0  -2.2%    304.5  +3.7%    307.7  +4.8%    -3.7%
-      1  12  356.0  342.2+-2     327.5  -4.3%    349.1  +2.0%    353.4  +3.3%    -3.9%
-      1  13  405.0  392.4+-2     372.4  -5.1%    398.4  +1.5%    404.0  +3.0%    -3.1%
-      1  14  457.0  445.9+-2     421.1  -5.6%    451.9  +1.3%    459.3  +3.0%    -2.4%
-      1  15  522.0  500.4+-2     473.5  -5.4%    509.3  +1.8%    519.0  +3.7%    -4.1%
-      2   7  449.0  442.9+-2     441.3  -0.4%*   443.7  +0.2%*   445.6  +0.6%    -1.4%
-      2   8  423.0  416.9+-2     417.1  +0.0%*   421.2  +1.0%    423.4  +1.5%    -1.4%
-      2   9  418.0  413.5+-2     416.2  +0.7%    422.5  +2.2%    425.3  +2.9%    -1.1%
-      2  10  435.0  427.4+-2     431.7  +1.0%    440.8  +3.1%    444.3  +4.0%    -1.7%
-      2  11  467.0  457.4+-2     458.4  +0.2%*   470.6  +2.9%    475.1  +3.9%    -2.1%
-      2  13  551.0  542.0+-2     533.0  -1.7%    552.6  +2.0%    560.3  +3.4%    -1.6%
-      2  14  603.0  591.5+-2     577.7  -2.3%    601.7  +1.7%    611.6  +3.4%    -1.9%
-      2  15  660.0  645.3+-2     626.3  -2.9%    655.2  +1.5%    667.8  +3.5%    -2.2%
-      3  12  760.0  772.2+-2     762.9  -1.2%    774.9  +0.3%    781.0  +1.1%    +1.6%
-      3  13  803.0  811.1+-2     798.1  -1.6%    813.3  +0.3%    821.2  +1.2%    +1.0%
-      3  14  846.0  856.1+-2     838.7  -2.0%    857.6  +0.2%*   867.6  +1.3%    +1.2%
+      1   4  356.0  356.5+-2     357.3  +0.2%*   357.7  +0.3%*   358.4  +0.5%*   +0.1%
+      1   5  275.0  268.4+-2     270.1  +0.6%*   271.0  +1.0%    271.8  +1.3%    -2.4%
+      1   6  228.0  220.0+-2     220.9  +0.4%*   223.1  +1.4%    223.8  +1.7%    -3.5%
+      1   7  207.0  200.6+-2     201.6  +0.5%*   205.8  +2.6%    206.8  +3.1%    -3.1%
+      1   8  212.0  202.5+-2     205.0  +1.2%    212.1  +4.7%    213.3  +5.3%    -4.5%
+      1   9  231.0  222.6+-2     224.0  +0.6%*   234.3  +5.3%    236.0  +6.0%    -3.6%
+      1  10  262.0  255.7+-2     253.0  -1.0%    266.9  +4.4%    269.2  +5.3%    -2.4%
+      1  11  305.0  293.6+-2     288.9  -1.6%    306.7  +4.4%    309.7  +5.5%    -3.7%
+      1  12  356.0  342.2+-2     330.0  -3.6%    351.9  +2.8%    356.0  +4.0%    -3.9%
+      1  13  405.0  392.4+-2     375.4  -4.3%    401.7  +2.4%    407.2  +3.8%    -3.1%
+      1  14  457.0  445.9+-2     424.7  -4.7%    455.9  +2.2%    463.1  +3.9%    -2.4%
+      1  15  522.0  500.4+-2     477.7  -4.5%    514.1  +2.7%    523.4  +4.6%    -4.1%
+      2   7  449.0  442.9+-2     441.7  -0.3%*   444.2  +0.3%*   445.9  +0.7%    -1.4%
+      2   8  423.0  416.9+-2     417.3  +0.1%*   421.4  +1.1%    423.5  +1.6%    -1.4%
+      2   9  418.0  413.5+-2     416.7  +0.8%    423.1  +2.3%    425.7  +2.9%    -1.1%
+      2  10  435.0  427.4+-2     432.7  +1.2%    441.8  +3.4%    445.1  +4.1%    -1.7%
+      2  11  467.0  457.4+-2     459.9  +0.5%    472.2  +3.2%    476.5  +4.2%    -2.1%
+      2  13  551.0  542.0+-2     535.6  -1.2%    555.6  +2.5%    562.8  +3.8%    -1.6%
+      2  14  603.0  591.5+-2     580.9  -1.8%    605.3  +2.3%    614.6  +3.9%    -1.9%
+      2  15  660.0  645.3+-2     630.2  -2.3%    659.5  +2.2%    671.4  +4.0%    -2.2%
+      3  12  760.0  772.2+-2     766.0  -0.8%    778.0  +0.8%    783.5  +1.5%    +1.6%
+      3  13  803.0  811.1+-2     801.9  -1.1%    817.2  +0.8%    824.2  +1.6%    +1.0%
+      3  14  846.0  856.1+-2     843.3  -1.5%    862.3  +0.7%    871.3  +1.8%    +1.2%
 external:  m   n   test   [1] (Hz)  D_y/D = 1         uniform           roots             [1] vs test
-      1   5  347.0  368.3+-2     364.7  -1.0%    365.3  -0.8%    365.9  -0.7%    +6.1%
-      1   6  313.0  322.0+-2     320.0  -0.6%    321.3  -0.2%*   321.9  -0.0%*   +2.9%
-      1   7  282.0  296.7+-2     295.3  -0.5%*   298.0  +0.4%*   298.7  +0.7%    +5.2%
-      1   8  272.0  288.7+-2     286.1  -0.9%    290.8  +0.7%    291.8  +1.1%    +6.1%
-      1   9  287.0  294.3+-2     289.4  -1.7%    296.9  +0.9%    298.3  +1.3%    +2.5%
-      1  10  305.0  310.6+-2     303.1  -2.4%    313.9  +1.1%    316.0  +1.7%    +1.8%
-      1  11  333.0  335.7+-2     325.5  -3.0%    340.2  +1.3%    343.1  +2.2%    +0.8%
-      1  12  370.0  368.1+-2     355.3  -3.5%    374.2  +1.7%    378.3  +2.8%    -0.5%
-      1  14  466.0  455.5+-2     432.6  -5.0%    461.0  +1.2%    468.6  +2.9%    -2.3%
-      1  15  525.0  506.1+-2     478.8  -5.4%    512.3  +1.2%    522.3  +3.2%    -3.6%
-      2  10  578.0  609.9+-2     594.8  -2.5%    601.2  -1.4%    603.9  -1.0%    +5.5%
-      2  12  605.0  631.6+-2     613.9  -2.8%    626.1  -0.9%    631.1  -0.1%*   +4.4%
-      2  13  630.0  654.5+-2     634.8  -3.0%    650.7  -0.6%    657.6  +0.5%    +3.9%
-      2  15  711.0  717.4+-2     695.7  -3.0%    720.6  +0.4%    732.6  +2.1%    +0.9%
+      1   5  347.0  368.3+-2     368.5  +0.0%*   369.1  +0.2%*   369.6  +0.4%*   +6.1%
+      1   6  313.0  322.0+-2     323.1  +0.3%*   324.5  +0.8%    325.1  +1.0%    +2.9%
+      1   7  282.0  296.7+-2     298.1  +0.5%*   300.8  +1.4%    301.5  +1.6%    +5.2%
+      1   8  272.0  288.7+-2     288.6  -0.0%*   293.5  +1.6%    294.4  +2.0%    +6.1%
+      1   9  287.0  294.3+-2     291.9  -0.8%    299.5  +1.8%    300.8  +2.2%    +2.5%
+      1  10  305.0  310.6+-2     305.7  -1.6%    316.7  +2.0%    318.6  +2.6%    +1.8%
+      1  11  333.0  335.7+-2     328.3  -2.2%    343.2  +2.2%    346.0  +3.1%    +0.8%
+      1  12  370.0  368.1+-2     358.3  -2.6%    377.5  +2.6%    381.5  +3.6%    -0.5%
+      1  14  466.0  455.5+-2     436.5  -4.2%    465.3  +2.1%    472.6  +3.8%    -2.3%
+      1  15  525.0  506.1+-2     483.2  -4.5%    517.2  +2.2%    526.9  +4.1%    -3.6%
+      2  10  578.0  609.9+-2     600.6  -1.5%    606.9  -0.5%    609.4  -0.1%*   +5.5%
+      2  12  605.0  631.6+-2     619.3  -1.9%    631.5  -0.0%*   636.2  +0.7%    +4.4%
+      2  13  630.0  654.5+-2     640.3  -2.2%    656.3  +0.3%*   662.6  +1.2%    +3.9%
+      2  15  711.0  717.4+-2     701.4  -2.2%    726.5  +1.3%    737.9  +2.9%    +0.9%
 
 End conditions CF, Figure 11 of [1]
 unstiffened:  m   n   test   [1] (Hz)  D_y/D = 1         [1] vs test
@@ -2271,104 +2271,104 @@ unstiffened:  m   n   test   [1] (Hz)  D_y/D = 1         [1] vs test
       3  14  558.0  565.1+-2     568.0  +0.5%    +1.3%
       3  15  633.0  635.5+-2     639.8  +0.7%    +0.4%
 internal:  m   n   test   [1] (Hz)  D_y/D = 1         uniform           roots             [1] vs test
-      1   3  147.0  145.5+-2     145.5  -0.0%*   145.6  +0.1%*   145.8  +0.2%*   -1.0%
-      1   4   99.0   92.2+-2      92.8  +0.6%*    93.7  +1.6%*    93.8  +1.8%*   -6.9%
-      1   5   81.5   77.6+-2      77.7  +0.1%*    80.2  +3.4%     80.5  +3.8%    -4.8%
-      1   6   91.5   86.3+-2      85.6  -0.9%*    90.5  +4.9%     90.9  +5.3%    -5.7%
-      1   7  113.0  107.7+-2     105.5  -2.1%    113.0  +4.9%    113.5  +5.4%    -4.7%
-      1   8  143.0  136.9+-2     132.0  -3.6%    142.3  +4.0%    143.1  +4.6%    -4.3%
-      1   9  177.0  169.5+-2     163.4  -3.6%    176.8  +4.3%    178.0  +5.0%    -4.2%
-      1  10  217.0  204.3+-2     199.0  -2.6%    215.7  +5.6%    217.5  +6.4%    -5.9%
-      1  11  267.0  250.8+-2     238.4  -4.9%    258.9  +3.2%    261.4  +4.2%    -6.1%
-      1  12  312.0  304.8+-2     281.6  -7.6%    306.1  +0.4%*   309.6  +1.6%    -2.3%
-      1  13  363.0  354.7+-2     328.3  -7.4%    357.3  +0.7%    362.0  +2.1%    -2.3%
-      1  14  425.0  408.0+-2     378.7  -7.2%    412.3  +1.1%    418.6  +2.6%    -4.0%
-      1  15  486.0  467.1+-2     432.4  -7.4%    471.1  +0.9%    479.4  +2.6%    -3.9%
-      2   4  390.0  425.0+-2     387.8  -8.8%    388.1  -8.7%    389.0  -8.5%    +9.0%
-      2   5  303.0  286.3+-2     286.3  -0.0%*   287.2  +0.3%*   288.2  +0.7%*   -5.5%
-      2   6  247.0  232.0+-2     234.0  +0.9%    236.2  +1.8%    237.6  +2.4%    -6.1%
-      2   7  225.0  214.9+-2     217.6  +1.2%    221.8  +3.2%    223.8  +4.1%    -4.5%
-      2   8  233.0  225.0+-2     225.5  +0.2%*   232.3  +3.2%    234.8  +4.4%    -3.4%
-      2   9  257.0  247.3+-2     248.0  +0.3%*   257.7  +4.2%    260.9  +5.5%    -3.8%
-      2  10  292.5  280.2+-2     279.3  -0.3%*   292.2  +4.3%    296.2  +5.7%    -4.2%
-      2  11  331.0  320.7+-2     316.5  -1.3%    332.9  +3.8%    338.0  +5.4%    -3.1%
-      2  12  384.0  363.9+-2     358.2  -1.6%    378.6  +4.0%    385.0  +5.8%    -5.2%
-      2  13  438.0  414.5+-2     403.9  -2.6%    428.5  +3.4%    436.6  +5.3%    -5.4%
-      2  14  494.0  468.2+-2     453.2  -3.2%    482.4  +3.0%    492.5  +5.2%    -5.2%
-      2  15  535.0  523.7+-2     505.9  -3.4%    540.1  +3.1%    552.8  +5.5%    -2.1%
-      3   6  544.0  515.2+-2     515.0  -0.0%*   516.6  +0.3%*   519.0  +0.7%    -5.3%
-      3   9  434.0  425.9+-2     425.2  -0.2%*   432.4  +1.5%    437.6  +2.8%    -1.9%
-      3  10  456.0  446.3+-2     444.5  -0.4%*   454.5  +1.8%    461.1  +3.3%    -2.1%
-      3  11  491.0  480.0+-2     475.1  -1.0%    488.2  +1.7%    496.3  +3.4%    -2.2%
-      3  12  524.0  523.6+-2     513.0  -2.0%    529.6  +1.1%    539.6  +3.0%    -0.1%
-      3  13  584.0  569.1+-2     556.0  -2.3%    576.5  +1.3%    588.7  +3.4%    -2.6%
-      3  14  627.0  620.8+-2     603.1  -2.9%    627.8  +1.1%    642.8  +3.5%    -1.0%
+      1   3  147.0  145.5+-2     145.8  +0.2%*   145.9  +0.3%*   146.1  +0.4%*   -1.0%
+      1   4   99.0   92.2+-2      92.8  +0.6%*    93.7  +1.6%*    93.9  +1.8%*   -6.9%
+      1   5   81.5   77.6+-2      77.8  +0.2%*    80.4  +3.6%     80.7  +4.0%    -4.8%
+      1   6   91.5   86.3+-2      86.0  -0.4%*    91.0  +5.4%     91.4  +5.9%    -5.7%
+      1   7  113.0  107.7+-2     106.2  -1.4%*   113.9  +5.7%    114.4  +6.2%    -4.7%
+      1   8  143.0  136.9+-2     133.2  -2.7%    143.6  +4.9%    144.4  +5.5%    -4.3%
+      1   9  177.0  169.5+-2     164.9  -2.7%    178.5  +5.3%    179.7  +6.0%    -4.2%
+      1  10  217.0  204.3+-2     200.9  -1.6%    217.9  +6.7%    219.6  +7.5%    -5.9%
+      1  11  267.0  250.8+-2     240.9  -4.0%    261.6  +4.3%    264.0  +5.3%    -6.1%
+      1  12  312.0  304.8+-2     284.5  -6.7%    309.4  +1.5%    312.8  +2.6%    -2.3%
+      1  13  363.0  354.7+-2     331.9  -6.4%    361.2  +1.8%    365.8  +3.1%    -2.3%
+      1  14  425.0  408.0+-2     382.7  -6.2%    416.8  +2.2%    423.0  +3.7%    -4.0%
+      1  15  486.0  467.1+-2     437.1  -6.4%    476.3  +2.0%    484.4  +3.7%    -3.9%
+      2   4  390.0  425.0+-2     389.3  -8.4%    389.7  -8.3%    390.5  -8.1%    +9.0%
+      2   5  303.0  286.3+-2     286.6  +0.1%*   287.5  +0.4%*   288.5  +0.8%    -5.5%
+      2   6  247.0  232.0+-2     233.8  +0.8%*   236.0  +1.7%    237.4  +2.3%    -6.1%
+      2   7  225.0  214.9+-2     217.3  +1.1%    221.6  +3.1%    223.5  +4.0%    -4.5%
+      2   8  233.0  225.0+-2     225.5  +0.2%*   232.4  +3.3%    234.9  +4.4%    -3.4%
+      2   9  257.0  247.3+-2     248.4  +0.4%*   258.3  +4.4%    261.4  +5.7%    -3.8%
+      2  10  292.5  280.2+-2     280.2  -0.0%*   293.3  +4.7%    297.1  +6.0%    -4.2%
+      2  11  331.0  320.7+-2     317.8  -0.9%    334.5  +4.3%    339.4  +5.8%    -3.1%
+      2  12  384.0  363.9+-2     360.1  -1.1%    380.7  +4.6%    386.9  +6.3%    -5.2%
+      2  13  438.0  414.5+-2     406.3  -2.0%    431.3  +4.0%    439.1  +5.9%    -5.4%
+      2  14  494.0  468.2+-2     456.2  -2.6%    485.8  +3.8%    495.6  +5.9%    -5.2%
+      2  15  535.0  523.7+-2     509.5  -2.7%    544.2  +3.9%    556.5  +6.3%    -2.1%
+      3   6  544.0  515.2+-2     515.7  +0.1%*   517.3  +0.4%    519.6  +0.8%    -5.3%
+      3   9  434.0  425.9+-2     425.4  -0.1%*   432.6  +1.6%    437.6  +2.8%    -1.9%
+      3  10  456.0  446.3+-2     445.3  -0.2%*   455.3  +2.0%    461.5  +3.4%    -2.1%
+      3  11  491.0  480.0+-2     476.4  -0.7%    489.6  +2.0%    497.3  +3.6%    -2.2%
+      3  12  524.0  523.6+-2     514.9  -1.7%    531.6  +1.5%    541.0  +3.3%    -0.1%
+      3  13  584.0  569.1+-2     558.5  -1.9%    579.1  +1.8%    590.7  +3.8%    -2.6%
+      3  14  627.0  620.8+-2     606.1  -2.4%    631.1  +1.7%    645.3  +3.9%    -1.0%
 external:  m   n   test   [1] (Hz)  D_y/D = 1         uniform           roots             [1] vs test
-      1   2  277.0  286.2+-2     283.8  -0.9%    283.8  -0.8%    284.0  -0.8%    +3.3%
-      1   3  163.5  170.2+-2     167.7  -1.5%    167.9  -1.4%    168.0  -1.3%    +4.1%
-      1   4  112.0  114.1+-2     115.4  +1.2%*   116.1  +1.7%*   116.2  +1.9%    +1.9%
-      1   5   95.5   97.9+-2      96.2  -1.7%*    98.2  +0.3%*    98.4  +0.5%*   +2.5%
-      1   6  100.0   99.7+-2      97.7  -2.0%    101.8  +2.1%    102.2  +2.5%    -0.3%
-      1   7  121.0  115.0+-2     112.3  -2.4%    119.0  +3.5%    119.6  +4.0%    -5.0%
-      1   8  147.0  139.8+-2     135.1  -3.3%    144.7  +3.5%    145.6  +4.1%    -4.9%
-      1   9  181.0  169.5+-2     163.7  -3.4%    176.4  +4.1%    177.7  +4.8%    -6.4%
-      1  10  219.5  204.3+-2     196.9  -3.6%    213.0  +4.2%    214.8  +5.1%    -6.9%
-      1  11  259.0  251.3+-2     234.2  -6.8%    253.9  +1.0%    256.5  +2.1%    -3.0%
-      1  12  316.0  295.3+-2     275.3  -6.8%    299.0  +1.2%    302.6  +2.5%    -6.6%
-      1  13  360.0  345.0+-2     319.9  -7.3%    348.0  +0.9%    352.9  +2.3%    -4.2%
-      1  14  418.0  397.6+-2     368.1  -7.4%    400.8  +0.8%    407.4  +2.5%    -4.9%
-      1  15  495.0  451.6+-2     419.7  -7.1%    457.3  +1.3%    466.0  +3.2%    -8.8%
-      2   4  473.0  487.1+-2     482.0  -1.0%    482.4  -1.0%    483.1  -0.8%    +3.0%
-      2   5  377.0  393.4+-2     390.8  -0.7%    391.5  -0.5%*   392.3  -0.3%*   +4.4%
-      2   6  340.0  339.5+-2     338.1  -0.4%*   339.6  +0.0%*   340.7  +0.3%*   -0.1%
-      2   7  309.0  310.5+-2     311.3  +0.3%*   314.2  +1.2%    315.7  +1.7%    +0.5%
-      2   8  299.5  304.4+-2     303.3  -0.4%*   308.2  +1.3%    310.4  +2.0%    +1.6%
-      2  10  329.0  331.6+-2     326.3  -1.6%    337.1  +1.6%    341.1  +2.9%    +0.8%
-      2  11  365.0  358.1+-2     351.7  -1.8%    366.0  +2.2%    371.3  +3.7%    -1.9%
-      2  13  444.0  434.5+-2     421.7  -2.9%    444.4  +2.3%    453.1  +4.3%    -2.1%
-      2  15  544.0  528.4+-2     511.5  -3.2%    543.8  +2.9%    557.5  +5.5%    -2.9%
+      1   2  277.0  286.2+-2     285.7  -0.2%*   285.7  -0.2%*   285.9  -0.1%*   +3.3%
+      1   3  163.5  170.2+-2     168.6  -0.9%*   168.7  -0.9%*   168.9  -0.8%*   +4.1%
+      1   4  112.0  114.1+-2     116.0  +1.6%*   116.6  +2.2%    116.8  +2.4%    +1.9%
+      1   5   95.5   97.9+-2      96.7  -1.2%*    98.7  +0.9%*    99.0  +1.1%*   +2.5%
+      1   6  100.0   99.7+-2      98.3  -1.4%*   102.5  +2.8%    102.9  +3.2%    -0.3%
+      1   7  121.0  115.0+-2     113.1  -1.6%*   120.0  +4.3%    120.5  +4.8%    -5.0%
+      1   8  147.0  139.8+-2     136.3  -2.5%    146.0  +4.4%    146.9  +5.0%    -4.9%
+      1   9  181.0  169.5+-2     165.3  -2.5%    178.1  +5.1%    179.3  +5.8%    -6.4%
+      1  10  219.5  204.3+-2     198.9  -2.7%    215.1  +5.3%    216.9  +6.2%    -6.9%
+      1  11  259.0  251.3+-2     236.6  -5.9%    256.6  +2.1%    259.1  +3.1%    -3.0%
+      1  12  316.0  295.3+-2     278.1  -5.8%    302.2  +2.3%    305.7  +3.5%    -6.6%
+      1  13  360.0  345.0+-2     323.4  -6.3%    351.8  +2.0%    356.6  +3.4%    -4.2%
+      1  14  418.0  397.6+-2     372.1  -6.4%    405.2  +1.9%    411.7  +3.6%    -4.9%
+      1  15  495.0  451.6+-2     424.3  -6.0%    462.4  +2.4%    471.0  +4.3%    -8.8%
+      2   4  473.0  487.1+-2     486.5  -0.1%*   486.9  -0.1%*   487.6  +0.1%*   +3.0%
+      2   5  377.0  393.4+-2     394.2  +0.2%*   394.9  +0.4%*   395.7  +0.6%    +4.4%
+      2   6  340.0  339.5+-2     340.9  +0.4%*   342.4  +0.8%    343.4  +1.1%    -0.1%
+      2   7  309.0  310.5+-2     313.6  +1.0%    316.6  +2.0%    318.0  +2.4%    +0.5%
+      2   8  299.5  304.4+-2     305.4  +0.3%*   310.4  +2.0%    312.4  +2.6%    +1.6%
+      2  10  329.0  331.6+-2     328.4  -1.0%    339.2  +2.3%    343.1  +3.5%    +0.8%
+      2  11  365.0  358.1+-2     353.9  -1.2%    368.4  +2.9%    373.5  +4.3%    -1.9%
+      2  13  444.0  434.5+-2     424.6  -2.3%    447.5  +3.0%    455.9  +4.9%    -2.1%
+      2  15  544.0  528.4+-2     515.3  -2.5%    548.0  +3.7%    561.4  +6.2%    -2.9%
 
 (FE - [1])/[1] and ([1] - test)/test at the measured modes
 ends cylinder     comparison    modes    mean    min    max  within precision
 SS   unstiffened  D_y/D = 1       19    -0.1   -2.0   +0.9   13
 SS   unstiffened  [1] vs test     19    +0.7   -3.5   +3.8
-SS   internal     D_y/D = 1       23    -1.4   -6.2   +2.0   7
-SS   internal     uniform         23    +2.7   -2.2   +5.4   1
-SS   internal     roots           23    +3.9   -2.1   +6.0   1
+SS   internal     D_y/D = 1       23    -1.0   -5.4   +1.9   8
+SS   internal     uniform         23    +3.1   -2.1   +5.5   1
+SS   internal     roots           23    +4.2   -2.0   +6.3   1
 SS   internal     [1] vs test     23    -3.6   -6.0   +2.5
-SS   external     D_y/D = 1       17    -2.2   -6.3   +0.3   7
-SS   external     uniform         17    +1.9   +0.2   +3.9   2
-SS   external     roots           17    +3.1   +0.8   +4.7   1
+SS   external     D_y/D = 1       17    -1.5   -5.6   +1.0   5
+SS   external     uniform         17    +2.7   +1.0   +4.6   0
+SS   external     roots           17    +3.9   +1.5   +5.4   0
 SS   external     [1] vs test     17    -2.2   -4.6   -0.6
 FF   unstiffened  D_y/D = 1       37    -0.8   -4.7   +1.6   22
 FF   unstiffened  [1] vs test     37    +2.5   -4.3   +7.0
-FF   internal     D_y/D = 1       33    -4.3  -13.5   +1.5   10
-FF   internal     uniform         33    +1.8   -5.4   +5.8   13
-FF   internal     roots           33    +2.8   -5.4   +6.6   8
+FF   internal     D_y/D = 1       33    -3.8  -12.4   +1.3   12
+FF   internal     uniform         33    +2.5   -4.3   +6.1   9
+FF   internal     roots           33    +3.4   -4.2   +6.9   7
 FF   internal     [1] vs test     33    -2.4   -6.6   +4.3
-FF   external     D_y/D = 1       32    -5.8  -16.8   +1.5   7
-FF   external     uniform         32    +0.5   -9.0   +4.8   17
-FF   external     roots           32    +1.5   -9.0   +6.1   10
+FF   external     D_y/D = 1       32    -5.1  -15.8   +1.1   7
+FF   external     uniform         32    +1.2   -7.9   +5.1   10
+FF   external     roots           32    +2.2   -7.9   +7.0   9
 FF   external     [1] vs test     32    -0.8   -6.3   +7.0
 CC   unstiffened  D_y/D = 1       18    -1.2   -5.6   +0.7   7
 CC   unstiffened  [1] vs test     18    +4.0   -0.5  +11.6
-CC   internal     D_y/D = 1       23    -1.4   -5.6   +1.0   8
-CC   internal     uniform         23    +1.9   -0.3   +4.8   4
-CC   internal     roots           23    +2.8   -0.1   +5.6   1
+CC   internal     D_y/D = 1       23    -1.0   -4.7   +1.2   7
+CC   internal     uniform         23    +2.3   +0.3   +5.3   2
+CC   internal     roots           23    +3.3   +0.5   +6.0   1
 CC   internal     [1] vs test     23    -2.0   -4.5   +1.6
-CC   external     D_y/D = 1       14    -2.5   -5.4   -0.5   1
-CC   external     uniform         14    +0.4   -1.4   +1.7   2
-CC   external     roots           14    +1.2   -1.0   +3.2   2
+CC   external     D_y/D = 1       14    -1.6   -4.5   +0.5   4
+CC   external     uniform         14    +1.3   -0.5   +2.6   3
+CC   external     roots           14    +2.1   -0.1   +4.1   2
 CC   external     [1] vs test     14    +2.4   -3.6   +6.1
 CF   unstiffened  D_y/D = 1       27    -0.6   -2.3   +0.8   14
 CF   unstiffened  [1] vs test     27    +3.1   +0.4  +10.4
-CF   internal     D_y/D = 1       32    -2.3   -8.8   +1.2   11
-CF   internal     uniform         32    +2.2   -8.7   +5.6   5
-CF   internal     roots           32    +3.4   -8.5   +6.4   3
+CF   internal     D_y/D = 1       32    -1.9   -8.4   +1.1   13
+CF   internal     uniform         32    +2.7   -8.3   +6.7   3
+CF   internal     roots           32    +3.8   -8.1   +7.5   2
 CF   internal     [1] vs test     32    -3.5   -6.9   +9.0
-CF   external     D_y/D = 1       23    -2.8   -7.4   +1.2   5
-CF   external     uniform         23    +1.4   -1.4   +4.2   4
-CF   external     roots           23    +2.3   -1.3   +5.5   3
+CF   external     D_y/D = 1       23    -2.0   -6.4   +1.6   10
+CF   external     uniform         23    +2.2   -0.9   +5.3   5
+CF   external     roots           23    +3.1   -0.8   +6.2   4
 CF   external     [1] vs test     23    -1.6   -8.8   +4.4
 </pre></div></div>
 </div>
@@ -2488,24 +2488,24 @@ minima of the model:</p>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
 ends  family   test min IS / ES (Hz)   FE min IS / ES (Hz)   ES/IS - 1: [1]   test    FE
-SS    all      142.0 (1, 6) / 189.0 (1, 7)  139.7 (1, 6) / 186.2 (1, 7)     34 %   33.1 %   33.3 %
-FF    m = 2    245.0 (2, 7) / 320.0 (2, 8)  235.3 (2, 7) / 328.5 (2, 8)     35 %   30.6 %   39.6 %
-CC    all      207.0 (1, 7) / 272.0 (1, 8)  201.5 (1, 7) / 286.1 (1, 8)     39 %   31.4 %   42.0 %
-CF    all       81.5 (1, 5) /  95.5 (1, 5)   77.7 (1, 5) /  96.2 (1, 5)     21 %   17.2 %   23.9 %
+SS    all      142.0 (1, 6) / 189.0 (1, 7)  139.6 (1, 6) / 187.3 (1, 7)     34 %   33.1 %   34.2 %
+FF    m = 2    245.0 (2, 7) / 320.0 (2, 8)  234.6 (2, 7) / 330.3 (2, 8)     35 %   30.6 %   40.8 %
+CC    all      207.0 (1, 7) / 272.0 (1, 8)  201.6 (1, 7) / 288.6 (1, 8)     39 %   31.4 %   43.2 %
+CF    all       81.5 (1, 5) /  95.5 (1, 5)   77.8 (1, 5) /  96.7 (1, 5)     21 %   17.2 %   24.4 %
 
 ends cylinder     test (Hz)         D_y/D = 1           uniform             roots
 SS   unstiffened   166.0 (1,  7)     166.2 (1,  7)
-SS   internal      142.0 (1,  6)     139.7 (1,  6)       142.9 (1,  6)       143.5 (1,  6)
-SS   external      189.0 (1,  7)     186.2 (1,  7)       190.4 (1,  7)       191.1 (1,  7)
+SS   internal      142.0 (1,  6)     139.6 (1,  6)       142.7 (1,  6)       143.3 (1,  6)
+SS   external      189.0 (1,  7)     187.3 (1,  7)       191.6 (1,  7)       192.3 (1,  7)
 FF   unstiffened     7.2 (0,  2)       7.2 (0,  2)
-FF   internal        6.1 (0,  2)       5.2 (0,  2)         5.7 (0,  2)         5.7 (0,  2)
+FF   internal        6.1 (0,  2)       5.3 (0,  2)         5.7 (0,  2)         5.7 (0,  2)
 FF   external        5.9 (0,  2)       5.0 (0,  2)         5.5 (0,  2)         5.5 (0,  2)
 CC   unstiffened   227.0 (1,  8)     235.6 (1,  8)
-CC   internal      207.0 (1,  7)     201.5 (1,  7)       205.6 (1,  7)       206.6 (1,  7)
-CC   external      272.0 (1,  8)     286.1 (1,  8)       290.8 (1,  8)       291.8 (1,  8)
+CC   internal      207.0 (1,  7)     201.6 (1,  7)       205.8 (1,  7)       206.8 (1,  7)
+CC   external      272.0 (1,  8)     288.6 (1,  8)       293.5 (1,  8)       294.4 (1,  8)
 CF   unstiffened    90.0 (1,  5)      92.3 (1,  5)
-CF   internal       81.5 (1,  5)      77.7 (1,  5)        80.2 (1,  5)        80.5 (1,  5)
-CF   external       95.5 (1,  5)      96.2 (1,  5)        98.2 (1,  5)        98.4 (1,  5)
+CF   internal       81.5 (1,  5)      77.8 (1,  5)        80.4 (1,  5)        80.7 (1,  5)
+CF   external       95.5 (1,  5)      96.7 (1,  5)        98.7 (1,  5)        99.0 (1,  5)
 </pre></div></div>
 </div>
 </section>
@@ -2606,77 +2606,77 @@ shell too, which makes the frequencies at small <span class="math notranslate no
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-434 s
+365 s
 D_y/D = 1  (49, 8, 6) -&gt; (97, 12, 8): largest change 0.09 % at (3, 11)
 uniform    (49, 8, 6) -&gt; (97, 12, 8): largest change 0.09 % at (3, 11)
-roots      (97, 12, 8) -&gt; (97, 24, 8): largest change 0.06 % at (3,  1)
+roots      (97, 12, 8) -&gt; (97, 24, 8): largest change 0.05 % at (3,  1)
 as [2]     (49, 8, 6) -&gt; (97, 12, 8): largest change 0.09 % at (3, 11)
 
  m   n | discrete averaged [2] | D_y/D = 1       | uniform         | roots           | as [2]          (diff from discrete)
- 1   1 |   1398.0   1398.0    |  1117.8  -20.0% |  1119.6  -19.9% |  1123.1  -19.7% |  1231.1  -11.9% |
- 1   2 |    736.5    736.3    |   666.0   -9.6% |   666.3   -9.5% |   667.1   -9.4% |   698.0   -5.2% |
- 1   3 |    445.3    445.1    |   424.2   -4.7% |   424.3   -4.7% |   424.7   -4.6% |   435.0   -2.3% |
- 1   4 |    304.0    303.9    |   296.3   -2.5% |   296.6   -2.4% |   296.9   -2.3% |   301.0   -1.0% |
- 1   5 |    231.8    231.8    |   228.5   -1.4% |   229.4   -1.1% |   229.7   -0.9% |   231.6   -0.1% |
- 1   6 |    197.7    197.9    |   195.8   -1.0% |   197.9   +0.1% |   198.4   +0.4% |   199.3   +0.8% |
- 1   7 |    188.2    188.6    |   186.2   -1.1% |   190.4   +1.2% |   191.1   +1.5% |   191.3   +1.7% |
- 1   8 |    196.0    196.7    |   192.9   -1.6% |   199.7   +1.9% |   200.8   +2.5% |   200.5   +2.3% |
- 1   9 |    216.1    217.0    |   211.1   -2.3% |   221.1   +2.3% |   222.8   +3.1% |   221.7   +2.6% |
- 1  10 |    245.2    246.3    |   237.7   -3.1% |   251.2   +2.5% |   253.6   +3.4% |   251.8   +2.7% |
- 1  11 |    281.2    282.5    |   270.7   -3.7% |   288.1   +2.4% |   291.4   +3.6% |   288.6   +2.6% |
- 1  12 |    322.8    324.2(x) |   309.0   -4.3% |   330.4   +2.4% |   335.0   +3.8% |   330.9   +2.5% |
- 1  13 |    369.3    370.9    |   351.7   -4.8% |   377.5   +2.2% |   383.7   +3.9% |   378.1   +2.4% |
- 1  14 |    420.2    421.9    |   398.5   -5.2% |   429.0   +2.1% |   437.1   +4.0% |   429.5   +2.2% |
- 1  15 |    475.2    477.1    |   449.0   -5.5% |   484.5   +2.0% |   495.0   +4.2% |   485.0   +2.1% |
- 2   1 |   1950.0   1952.0    |  1814.2   -7.0% |  1822.0   -6.6% |  1839.7   -5.7% |  1867.9   -4.2% |
- 2   2 |   1428.0   1429.0    |  1346.2   -5.7% |  1349.0   -5.5% |  1355.4   -5.1% |  1382.4   -3.2% |
- 2   3 |   1059.0   1059.0    |  1020.0   -3.7% |  1021.1   -3.6% |  1023.8   -3.3% |  1039.2   -1.9% |
- 2   4 |    824.1    823.9    |   805.3   -2.3% |   805.9   -2.2% |   807.4   -2.0% |   815.8   -1.0% |
- 2   5 |    674.8    674.6    |   665.2   -1.4% |   665.8   -1.3% |   667.0   -1.2% |   671.6   -0.5% |
- 2   6 |    579.6    579.5    |   574.5   -0.9% |   575.6   -0.7% |   576.9   -0.5% |   579.2   -0.1% |
- 2   7 |    520.3    520.4    |   517.8   -0.5% |   519.8   -0.1% |   521.3   +0.2% |   522.2   +0.4% |
- 2   8 |    486.2    486.7    |   485.4   -0.2% |   488.7   +0.5% |   490.7   +0.9% |   490.5   +0.9% |
- 2   9 |    471.1    472.0    |   471.0   -0.0% |   476.3   +1.1% |   479.0   +1.7% |   477.7   +1.4% |
- 2  10 |    470.8    472.1    |   470.7   -0.0% |   478.5   +1.6% |   482.2   +2.4% |   479.7   +1.9% |
- 2  11 |    482.5    484.2    |   481.7   -0.2% |   492.6   +2.1% |   497.6   +3.1% |   493.5   +2.3% |
- 2  12 |    504.2    506.3    |   501.8   -0.5% |   516.4   +2.4% |   523.1   +3.8% |   517.2   +2.6% |
- 2  13 |    534.5    536.9    |   529.6   -0.9% |   548.3   +2.6% |   557.2   +4.3% |   549.1   +2.7% |
- 2  14 |    572.1    574.9    |   564.0   -1.4% |   587.3   +2.7% |   598.9   +4.7% |   588.0   +2.8% |
- 2  15 |    616.2    619.4    |   604.0   -2.0% |   632.3   +2.6% |   647.1   +5.0% |   632.9   +2.7% |
- 3   1 |   2127.0   2128.0    |  2048.2   -3.7% |  2058.8   -3.2% |  2083.9   -2.0% |  2071.8   -2.6% |
- 3   2 |   1810.0   1810.0    |  1747.9   -3.4% |  1753.4   -3.1% |  1766.4   -2.4% |  1771.7   -2.1% |
- 3   3 |   1514.0   1514.0    |  1474.8   -2.6% |  1477.5   -2.4% |  1484.0   -2.0% |  1492.5   -1.4% |
- 3   4 |   1291.0   1290.0    |  1266.5   -1.9% |  1268.0   -1.8% |  1271.6   -1.5% |  1278.6   -1.0% |
- 3   5 |   1132.0   1132.0    |  1115.9   -1.4% |  1117.1   -1.3% |  1119.6   -1.1% |  1124.4   -0.7% |
- 3   6 |   1022.0   1021.0    |  1009.5   -1.2% |  1010.8   -1.1% |  1013.1   -0.9% |  1016.0   -0.6% |
- 3   7 |    945.5    945.1    |   935.8   -1.0% |   937.7   -0.8% |   940.1   -0.6% |   941.5   -0.4% |
- 3   8 |    894.7    894.6    |   886.5   -0.9% |   889.2   -0.6% |   892.0   -0.3% |   892.1   -0.3% |
- 3   9 |    862.9    863.2    |   855.6   -0.8% |   859.6   -0.4% |   863.1   +0.0% |   861.9   -0.1% |
- 3  10 |    846.1    846.8    |   839.2   -0.8% |   844.9   -0.1% |   849.4   +0.4% |   846.8   +0.1% |
- 3  11 |    841.4    842.6    |   834.4   -0.8% |   842.3   +0.1% |   848.2   +0.8% |   843.9   +0.3% |
- 3  12 |    846.9    848.6    |   839.3   -0.9% |   849.9   +0.4% |   857.5   +1.3% |   851.2   +0.5% |
- 3  13 |    861.3    863.6    |   852.4   -1.0% |   866.3   +0.6% |   876.1   +1.7% |   867.4   +0.7% |
- 3  14 |    883.6    886.5    |   872.6   -1.2% |   890.2   +0.7% |   902.9   +2.2% |   891.2   +0.9% |
- 3  15 |    913.2    916.6    |   899.2   -1.5% |   921.0   +0.9% |   937.2   +2.6% |   921.9   +1.0% |
+ 1   1 |   1398.0   1398.0    |  1130.6  -19.1% |  1132.4  -19.0% |  1135.9  -18.7% |  1248.4  -10.7% |
+ 1   2 |    736.5    736.3    |   672.3   -8.7% |   672.7   -8.7% |   673.5   -8.6% |   705.5   -4.2% |
+ 1   3 |    445.3    445.1    |   427.5   -4.0% |   427.6   -4.0% |   428.0   -3.9% |   438.6   -1.5% |
+ 1   4 |    304.0    303.9    |   298.3   -1.9% |   298.6   -1.8% |   298.9   -1.7% |   303.1   -0.3% |
+ 1   5 |    231.8    231.8    |   229.9   -0.8% |   230.8   -0.4% |   231.2   -0.3% |   233.1   +0.6% |
+ 1   6 |    197.7    197.9    |   197.0   -0.4% |   199.1   +0.7% |   199.6   +1.0% |   200.5   +1.4% |
+ 1   7 |    188.2    188.6    |   187.3   -0.5% |   191.6   +1.8% |   192.3   +2.2% |   192.5   +2.3% |
+ 1   8 |    196.0    196.7    |   194.0   -1.0% |   201.0   +2.6% |   202.1   +3.1% |   201.8   +3.0% |
+ 1   9 |    216.1    217.0    |   212.4   -1.7% |   222.6   +3.0% |   224.3   +3.8% |   223.3   +3.3% |
+ 1  10 |    245.2    246.3    |   239.4   -2.4% |   253.1   +3.2% |   255.4   +4.2% |   253.7   +3.5% |
+ 1  11 |    281.2    282.5    |   272.8   -3.0% |   290.4   +3.3% |   293.6   +4.4% |   290.9   +3.5% |
+ 1  12 |    322.8    324.2(x) |   311.5   -3.5% |   333.2   +3.2% |   337.7   +4.6% |   333.7   +3.4% |
+ 1  13 |    369.3    370.9    |   354.7   -4.0% |   380.9   +3.1% |   386.9   +4.8% |   381.4   +3.3% |
+ 1  14 |    420.2    421.9    |   402.0   -4.3% |   432.9   +3.0% |   440.9   +4.9% |   433.5   +3.2% |
+ 1  15 |    475.2    477.1    |   453.1   -4.6% |   489.1   +2.9% |   499.4   +5.1% |   489.6   +3.0% |
+ 2   1 |   1950.0   1952.0    |  1836.9   -5.8% |  1844.6   -5.4% |  1861.9   -4.5% |  1892.2   -3.0% |
+ 2   2 |   1428.0   1429.0    |  1362.9   -4.6% |  1365.6   -4.4% |  1371.9   -3.9% |  1400.4   -1.9% |
+ 2   3 |   1059.0   1059.0    |  1032.1   -2.5% |  1033.1   -2.4% |  1035.7   -2.2% |  1052.0   -0.7% |
+ 2   4 |    824.1    823.9    |   814.3   -1.2% |   814.8   -1.1% |   816.3   -0.9% |   825.1   +0.1% |
+ 2   5 |    674.8    674.6    |   672.1   -0.4% |   672.7   -0.3% |   673.9   -0.1% |   678.7   +0.6% |
+ 2   6 |    579.6    579.5    |   580.2   +0.1% |   581.3   +0.3% |   582.5   +0.5% |   585.0   +0.9% |
+ 2   7 |    520.3    520.4    |   522.7   +0.5% |   524.6   +0.8% |   526.0   +1.1% |   527.2   +1.3% |
+ 2   8 |    486.2    486.7    |   489.6   +0.7% |   493.0   +1.4% |   494.8   +1.8% |   494.8   +1.8% |
+ 2   9 |    471.1    472.0    |   474.9   +0.8% |   480.2   +1.9% |   482.7   +2.5% |   481.6   +2.2% |
+ 2  10 |    470.8    472.1    |   474.3   +0.8% |   482.2   +2.4% |   485.7   +3.2% |   483.4   +2.7% |
+ 2  11 |    482.5    484.2    |   485.2   +0.6% |   496.2   +2.8% |   500.9   +3.8% |   497.2   +3.0% |
+ 2  12 |    504.2    506.3    |   505.3   +0.2% |   520.0   +3.1% |   526.4   +4.4% |   520.9   +3.3% |
+ 2  13 |    534.5    536.9    |   533.3   -0.2% |   552.2   +3.3% |   560.7   +4.9% |   552.9   +3.5% |
+ 2  14 |    572.1    574.9    |   567.9   -0.7% |   591.4   +3.4% |   602.5   +5.3% |   592.2   +3.5% |
+ 2  15 |    616.2    619.4    |   608.3   -1.3% |   636.9   +3.4% |   651.1   +5.7% |   637.6   +3.5% |
+ 3   1 |   2127.0   2128.0    |  2072.8   -2.5% |  2083.1   -2.1% |  2107.5   -0.9% |  2096.5   -1.4% |
+ 3   2 |   1810.0   1810.0    |  1769.4   -2.2% |  1774.7   -1.9% |  1787.4   -1.2% |  1793.8   -0.9% |
+ 3   3 |   1514.0   1514.0    |  1493.1   -1.4% |  1495.7   -1.2% |  1502.0   -0.8% |  1511.3   -0.2% |
+ 3   4 |   1291.0   1290.0    |  1282.1   -0.7% |  1283.5   -0.6% |  1287.0   -0.3% |  1294.5   +0.3% |
+ 3   5 |   1132.0   1132.0    |  1129.5   -0.2% |  1130.6   -0.1% |  1133.0   +0.1% |  1138.2   +0.5% |
+ 3   6 |   1022.0   1021.0    |  1021.5   -0.0% |  1022.8   +0.1% |  1024.9   +0.3% |  1028.2   +0.6% |
+ 3   7 |    945.5    945.1    |   946.6   +0.1% |   948.4   +0.3% |   950.6   +0.5% |   952.3   +0.7% |
+ 3   8 |    894.7    894.6    |   896.3   +0.2% |   899.0   +0.5% |   901.6   +0.8% |   902.0   +0.8% |
+ 3   9 |    862.9    863.2    |   864.7   +0.2% |   868.7   +0.7% |   871.9   +1.0% |   871.1   +0.9% |
+ 3  10 |    846.1    846.8    |   847.8   +0.2% |   853.4   +0.9% |   857.5   +1.3% |   855.4   +1.1% |
+ 3  11 |    841.4    842.6    |   842.6   +0.1% |   850.5   +1.1% |   855.8   +1.7% |   852.1   +1.3% |
+ 3  12 |    846.9    848.6    |   847.2   +0.0% |   857.8   +1.3% |   864.7   +2.1% |   859.1   +1.4% |
+ 3  13 |    861.3    863.6    |   860.1   -0.1% |   874.0   +1.5% |   883.0   +2.5% |   875.1   +1.6% |
+ 3  14 |    883.6    886.5    |   880.4   -0.4% |   897.9   +1.6% |   909.7   +3.0% |   899.0   +1.7% |
+ 3  15 |    913.2    916.6    |   907.0   -0.7% |   928.8   +1.7% |   944.0   +3.4% |   929.7   +1.8% |
 (x): printed 424.2, taken as a printing error for 324.2
 
 variant     column     n        values   mean    min    max
-D_y/D = 1   discrete   all n      45    -2.7  -20.0   -0.0
-D_y/D = 1   averaged   all n      45    -2.9  -20.0   -0.2
-uniform     discrete   all n      45    -0.8  -19.9   +2.7
-uniform     averaged   all n      45    -1.0  -19.9   +2.2
-roots       discrete   all n      45    +0.0  -19.7   +5.0
-roots       averaged   all n      45    -0.2  -19.7   +4.5
-as [2]      discrete   all n      45    +0.1  -11.9   +2.8
-as [2]      averaged   all n      45    -0.1  -11.9   +2.3
-D_y/D = 1   discrete   n &gt;= 4     36    -1.7   -5.5   -0.0
-D_y/D = 1   averaged   n &gt;= 4     36    -1.9   -5.9   -0.2
-uniform     discrete   n &gt;= 4     36    +0.6   -2.4   +2.7
-uniform     averaged   n &gt;= 4     36    +0.4   -2.4   +2.2
-roots       discrete   n &gt;= 4     36    +1.5   -2.3   +5.0
-roots       averaged   n &gt;= 4     36    +1.3   -2.3   +4.5
-as [2]      discrete   n &gt;= 4     36    +1.0   -1.0   +2.8
-as [2]      averaged   n &gt;= 4     36    +0.8   -1.0   +2.3
+D_y/D = 1   discrete   all n      45    -1.8  -19.1   +0.8
+D_y/D = 1   averaged   all n      45    -2.0  -19.1   +0.6
+uniform     discrete   all n      45    +0.1  -19.0   +3.4
+uniform     averaged   all n      45    -0.0  -19.0   +2.9
+roots       discrete   all n      45    +0.9  -18.7   +5.7
+roots       averaged   all n      45    +0.7  -18.7   +5.1
+as [2]      discrete   all n      45    +1.0  -10.7   +3.5
+as [2]      averaged   all n      45    +0.8  -10.7   +3.0
+D_y/D = 1   discrete   n &gt;= 4     36    -0.8   -4.6   +0.8
+D_y/D = 1   averaged   n &gt;= 4     36    -1.0   -5.0   +0.6
+uniform     discrete   n &gt;= 4     36    +1.5   -1.8   +3.4
+uniform     averaged   n &gt;= 4     36    +1.3   -1.8   +2.9
+roots       discrete   n &gt;= 4     36    +2.3   -1.7   +5.7
+roots       averaged   n &gt;= 4     36    +2.1   -1.7   +5.1
+as [2]      discrete   n &gt;= 4     36    +1.9   -0.3   +3.5
+as [2]      averaged   n &gt;= 4     36    +1.7   -0.3   +3.0
 </pre></div></div>
 </div>
 <section id="The-results-of-the-model-in-a-file">
@@ -2816,27 +2816,28 @@ written
 <p><strong>Unstiffened cylinder.</strong> The model reproduces the measured frequencies of the unstiffened cylinder within a few per cent for the four end conditions (mean differences +0.6 % to +2.7 %), which validates the material data, the identification of <span class="math notranslate nohighlight">\((m, n)\)</span> and the idealized end conditions. It also agrees with the analysis of [1] (Figures 8(a) to 11(a)): on average within −1.2 % to −0.1 %, and within the reading precision for 13 of 19 (SS), 22 of 37 (FF), 7 of 18 (CC) and 14 of 27 (CF) measured
 modes. The model is stiffer than the tests for CC and CF ends at small <span class="math notranslate nohighlight">\(n\)</span> (up to about 8 %), and so is the analysis of [1], by up to 11.6 % for CC ends: [1] (report page 19) attributes its differences of “almost 10 percent” to “the in-plane shear contradiction inherent in the analysis” (beam functions, report page 15) and, “to a lesser extent, to some external loading (due to the potting of the ends)”. The model has no such contradiction; the potted ends are less rigid than a perfect
 clamp.</p>
-<p><strong>Stiffened cylinders, stringers joined along a line (:math:`D_y/D = 1`).</strong> The model is below the tests by 3.4 % to 6.7 % on average (except the externally stiffened cylinder with CC ends, −0.1 %), and the difference grows with <span class="math notranslate nohighlight">\(n\)</span>, to about −10 % for <span class="math notranslate nohighlight">\(m = 1\)</span>, <span class="math notranslate nohighlight">\(n = 15\)</span>, and −15 % for the FF modes with <span class="math notranslate nohighlight">\(m = 0\)</span>, <span class="math notranslate nohighlight">\(n = 2\)</span>. These are the modes that bend the skin around the circumference. The mesh is not the cause: the measured modes change by less than 1 % between the
-two finest meshes.</p>
-<p><strong>The circumferential bending stiffness at the roots.</strong> Appendix A of [1] is recomputed above from Table I and its printed factors are correct (1.1952 and 1.1966 against 1.195 and 1.197). With them the mean differences from the tests fall to −1.4 % to +2.8 % (uniform) and −0.3 % to +3.6 % (roots), in all eight cases, and the SS modes with <span class="math notranslate nohighlight">\(m = 1\)</span> to −4.9 % to +1.5 % (uniform) and −4.6 % to +2.1 % (roots). The factor raises the SS mode <span class="math notranslate nohighlight">\(m = 1\)</span>, <span class="math notranslate nohighlight">\(n = 15\)</span> by 8 % (457.5 to 494.3 Hz
-IS, 449.0 to 484.5 Hz ES), close to the 9 % that [1] (report page 17) finds with its analysis. Its value is an estimate: the strain-energy argument is “limited to the case of pure bending” with “the neutral surface occurring at the midheight”, and “the choice of <span class="math notranslate nohighlight">\(h(y)\)</span> is somewhat arbitrary” (report page 23); for the same geometry, (A7) and (A8) give 1.29 (rigid roots) and 1.11 (no fillets), so that the fillets, which the plate stringer of the model does not have, carry most of the
-correction. Smeared over the skin or concentrated at the roots, the same compliance per bay does not give the same frequencies: the roots variant is 0.1 % to 2.2 % above the uniform one for the SS modes with <span class="math notranslate nohighlight">\(m = 1\)</span> (e.g. 495.0 against 484.5 Hz, ES, <span class="math notranslate nohighlight">\(n = 15\)</span>), since these modes do not bend the skin under a uniform moment. The two variants bracket the tests about equally well (SS: −1.0 % and +0.2 % IS, −0.3 % and +0.9 % ES); the uniform one is the assumption of [1] and [2].</p>
-<p><strong>Against the analysis of [1].</strong> With <span class="math notranslate nohighlight">\(D_y/D = 1\)</span> the model is below the curves of [1] (mean −1.4 % to −5.8 %), with the uniform <span class="math notranslate nohighlight">\(D_y/D\)</span> above them (+0.4 % to +2.7 %, at most +5.8 %), and the curves of [1] are themselves below the tests for the stiffened cylinders (mean −0.8 % to −3.6 %, except CC ES, +2.4 %). The model with the same <span class="math notranslate nohighlight">\(D_y/D\)</span> as [1] is therefore closer to the tests than the analysis of [1] for these cylinders. Sources of the difference between the two analyses,
-from the numbers above and the text of [1]:</p>
+<p><strong>Stiffened cylinders, stringers joined along a line (:math:`D_y/D = 1`).</strong> The model is below the tests by 3.0 % to 6.1 % on average (except the externally stiffened cylinder with CC ends, +0.8 %), and the difference grows with <span class="math notranslate nohighlight">\(n\)</span>, to −8.0 % (IS) and −9.4 % (ES) for the SS modes with <span class="math notranslate nohighlight">\(m = 1\)</span>, <span class="math notranslate nohighlight">\(n =
+15\)</span>, and about −14 % for the FF modes with <span class="math notranslate nohighlight">\(m = 0\)</span>, <span class="math notranslate nohighlight">\(n = 2\)</span>. These are the modes that bend the skin around the circumference. The mesh is not the cause: the measured modes change by less than 1 % between the two finest meshes.</p>
+<p><strong>The circumferential bending stiffness at the roots.</strong> Appendix A of [1] is recomputed above from Table I and its printed factors are correct (1.1952 and 1.1966 against 1.195 and 1.197). With them the mean differences from the tests fall to −0.9 % to +3.7 % (uniform) and +0.2 % to +4.5 % (roots), in all eight cases, and the SS modes with <span class="math notranslate nohighlight">\(m = 1\)</span> to −5.0 % to +1.7 % (uniform) and −4.7 % to +2.4 % (roots). The factor raises the SS mode <span class="math notranslate nohighlight">\(m = 1\)</span>, <span class="math notranslate nohighlight">\(n = 15\)</span> by 8 % (461.6 to 499.0 Hz
+IS, 453.1 to 489.1 Hz ES), close to the 9 % that [1] (report page 17) finds with its analysis. Its value is an estimate: the strain-energy argument is “limited to the case of pure bending” with “the neutral surface occurring at the midheight”, and “the choice of <span class="math notranslate nohighlight">\(h(y)\)</span> is somewhat arbitrary” (report page 23); for the same geometry, (A7) and (A8) give 1.29 (rigid roots) and 1.11 (no fillets), so that the fillets, which the plate stringer of the model does not have, carry most of the
+correction. Smeared over the skin or concentrated at the roots, the same compliance per bay does not give the same frequencies: the roots variant is 0.1 % to 2.1 % above the uniform one for the SS modes with <span class="math notranslate nohighlight">\(m = 1\)</span> (e.g. 499.4 against 489.1 Hz, ES, <span class="math notranslate nohighlight">\(n = 15\)</span>), since these modes do not bend the skin under a uniform moment. The two variants bracket the SS tests of the IS cylinder (−0.6 % and +0.5 %) and are both above those of the ES cylinder (+0.4 % and +1.6 %); the uniform one is the
+assumption of [1] and [2].</p>
+<p><strong>Against the analysis of [1].</strong> With <span class="math notranslate nohighlight">\(D_y/D = 1\)</span> the model is below the curves of [1] (mean −1.0 % to −5.1 %), with the uniform <span class="math notranslate nohighlight">\(D_y/D\)</span> above them (+1.2 % to +3.1 %, at most +6.7 %), and the curves of [1] are themselves below the tests for the stiffened cylinders (mean −0.8 % to −3.6 %, except CC ES, +2.4 %). The model with the same <span class="math notranslate nohighlight">\(D_y/D\)</span> as [1] is therefore closer to the tests than the analysis of [1] for these cylinders, except CC ES (mean +3.7 % against +2.4 %). Sources
+of the difference between the two analyses, from the numbers above and the text of [1]:</p>
 <ul class="simple">
 <li><p>smeared against discrete stringers: small for 60 stringers, since the two analyses of [2] differ by “less than 1%” (Table 2 of [2]);</p></li>
-<li><p>the torsional stiffness of the stringer: <span class="math notranslate nohighlight">\(G b_s^3 H_s/3 = 366.5\)</span> lbf in<span class="math notranslate nohighlight">\(^2\)</span> for the plate of the model against <span class="math notranslate nohighlight">\((GJ)_s = 269.8\)</span> lbf in<span class="math notranslate nohighlight">\(^2\)</span> of [2] (Saint-Venant value of the rectangle, reproduced above within 0.3 %), 36 % more, which raises the model;</p></li>
+<li><p>the torsional stiffness of the stringer: <span class="math notranslate nohighlight">\(G b_s^3 H_s/3 = 350.3\)</span> lbf in<span class="math notranslate nohighlight">\(^2\)</span> for the plate of the model against <span class="math notranslate nohighlight">\((GJ)_s = 269.8\)</span> lbf in<span class="math notranslate nohighlight">\(^2\)</span> of [2] (Saint-Venant value of the rectangle, reproduced above within 0.3 %), 30 % more, which raises the model;</p></li>
 <li><p>the coupling term <span class="math notranslate nohighlight">\(D_1/D = 0.346\)</span> of [1] (report page 17), not raised in the variants of the model, which would raise [1], not the model;</p></li>
 <li><p>the kinematics, Novozhilov’s in [1] (report page 11), Sanders-type in the model, and the beam functions along <span class="math notranslate nohighlight">\(x\)</span> of [1] for ends other than SS, with the in-plane shear contradiction at clamped ends (report page 15);</p></li>
-<li><p>the section of the stringer: the plate omits the fillets and overlaps the skin over <span class="math notranslate nohighlight">\(h/2\)</span>, its area is 1.2 % (IS) and 1.4 % (ES) below <span class="math notranslate nohighlight">\(A_s\)</span> and its polar moment about the middle surface 0.7 % below <span class="math notranslate nohighlight">\(J_{e_s}\)</span> of Table I.</p></li>
+<li><p>the section of the stringer: the plate omits the fillets, its area is 5.7 % below <span class="math notranslate nohighlight">\(A_s\)</span>, its centroid 0.151 in from the middle surface against 0.144 in, and its polar moment about the middle surface 0.9 % (IS) and 0.8 % (ES) below <span class="math notranslate nohighlight">\(J_{e_s}\)</span> of Table I.</p></li>
 </ul>
-<p><strong>Against the discrete analysis of [2].</strong> For <span class="math notranslate nohighlight">\(n \ge 4\)</span> the uniform variant is +0.6 % (−2.4 % to +2.7 %) from the discrete column of Table 2 of [2] and +0.4 % (−2.4 % to +2.2 %) from the averaged one. For <span class="math notranslate nohighlight">\(n \le 3\)</span> the model is below [2], down to −19.9 % for <span class="math notranslate nohighlight">\(m = 1\)</span>, <span class="math notranslate nohighlight">\(n = 1\)</span>. With the assumptions of [2] (uniform <span class="math notranslate nohighlight">\(D_y/D\)</span>, no in-surface inertia of the skin) the model rises to −11.9 % (<span class="math notranslate nohighlight">\(m = 1\)</span>, <span class="math notranslate nohighlight">\(n = 1\)</span>), −5.2 % (<span class="math notranslate nohighlight">\(n = 2\)</span>) and −2.3 % (<span class="math notranslate nohighlight">\(n = 3\)</span>),
-and +1.0 % (−1.0 % to +2.8 %) for <span class="math notranslate nohighlight">\(n \ge 4\)</span>: the neglect of the in-surface inertia explains most of the difference at small <span class="math notranslate nohighlight">\(n\)</span>, as [2] (page 522) expects. The rest at <span class="math notranslate nohighlight">\(n = 1\)</span> is not explained by the skin alone; [2] neglects “the in-surface inertias”, which may include those of the stringers, kept in the model. For the two printed values discussed above: the model gives 424.3 Hz (uniform) and 435.0 Hz (assumptions of [2]) at <span class="math notranslate nohighlight">\(m = 1\)</span>, <span class="math notranslate nohighlight">\(n = 3\)</span>, 2.3 % below 445.3, in
-line with its neighbours (<span class="math notranslate nohighlight">\(n = 2\)</span>: −5.2 %, <span class="math notranslate nohighlight">\(n = 4\)</span>: −1.0 %), which supports the reading 445.3; at <span class="math notranslate nohighlight">\(m = 1\)</span>, <span class="math notranslate nohighlight">\(n = 12\)</span> it gives 330.4 Hz (uniform) and 330.9 Hz (assumptions of [2]), the latter 2.5 % above the discrete 322.8 and 2.1 % above 324.2, the value compared for the printed averaged “424.2”, which as printed would contradict the statement of [2] that its two analyses differ by less than 1 %.</p>
-<p><strong>End conditions and specimens.</strong> With <span class="math notranslate nohighlight">\(D_y/D\)</span> the largest remaining differences are the FF modes with <span class="math notranslate nohighlight">\(m = 0\)</span> and small <span class="math notranslate nohighlight">\(n\)</span> (below the tests, within the ±2 Hz reading precision of the curves of [1] for <span class="math notranslate nohighlight">\(n \le 5\)</span>) and the CC ends of the externally stiffened cylinder, above the tests (+2.8 % mean, uniform; the lowest mode, <span class="math notranslate nohighlight">\((1, 8)\)</span>, 290.8 Hz against 272.0 Hz). [1] (report page 20) finds the closer agreement for the internally stiffened cylinder with CC ends “not
-readily explainable, although the externally stiffened shell may have been subjected to more external loading”; its measured ES/IS ratio of the minimum CC frequencies, 31.4 %, is below that of the model, 42.0 %, and of its own value, 39 %. For SS ends, the rings with sharp tips did not restrain the normal displacement of the shell between the stringers on the stiffened side (report page 7), while the model restrains it along the whole edge. Other sources not modelled: the two longitudinal seams
+<p><strong>Against the discrete analysis of [2].</strong> For <span class="math notranslate nohighlight">\(n \ge 4\)</span> the uniform variant is +1.5 % (−1.8 % to +3.4 %) from the discrete column of Table 2 of [2] and +1.3 % (−1.8 % to +2.9 %) from the averaged one. For <span class="math notranslate nohighlight">\(n \le 3\)</span> the model is below [2], down to −19.0 % for <span class="math notranslate nohighlight">\(m = 1\)</span>, <span class="math notranslate nohighlight">\(n = 1\)</span>. With the assumptions of [2] (uniform <span class="math notranslate nohighlight">\(D_y/D\)</span>, no in-surface inertia of the skin) the model rises to −10.7 % (<span class="math notranslate nohighlight">\(m = 1\)</span>, <span class="math notranslate nohighlight">\(n = 1\)</span>), −4.2 % (<span class="math notranslate nohighlight">\(n = 2\)</span>) and −1.5 % (<span class="math notranslate nohighlight">\(n = 3\)</span>),
+and +1.9 % (−0.3 % to +3.5 %) for <span class="math notranslate nohighlight">\(n \ge 4\)</span>: the neglect of the in-surface inertia explains most of the difference at small <span class="math notranslate nohighlight">\(n\)</span>, as [2] (page 522) expects. The rest at <span class="math notranslate nohighlight">\(n = 1\)</span> is not explained by the skin alone; [2] neglects “the in-surface inertias”, which may include those of the stringers, kept in the model. For the two printed values discussed above: the model gives 427.6 Hz (uniform) and 438.6 Hz (assumptions of [2]) at <span class="math notranslate nohighlight">\(m = 1\)</span>, <span class="math notranslate nohighlight">\(n = 3\)</span>, 1.5 % below 445.3, in
+line with its neighbours (<span class="math notranslate nohighlight">\(n = 2\)</span>: −4.2 %, <span class="math notranslate nohighlight">\(n = 4\)</span>: −0.3 %), which supports the reading 445.3; at <span class="math notranslate nohighlight">\(m = 1\)</span>, <span class="math notranslate nohighlight">\(n = 12\)</span> it gives 333.2 Hz (uniform) and 333.7 Hz (assumptions of [2]), the latter 3.4 % above the discrete 322.8 and 2.9 % above 324.2, the value compared for the printed averaged “424.2”, which as printed would contradict the statement of [2] that its two analyses differ by less than 1 %.</p>
+<p><strong>End conditions and specimens.</strong> With <span class="math notranslate nohighlight">\(D_y/D\)</span> the largest remaining differences are the FF modes with <span class="math notranslate nohighlight">\(m = 0\)</span> and small <span class="math notranslate nohighlight">\(n\)</span> (below the tests, within the ±2 Hz reading precision of the curves of [1] for <span class="math notranslate nohighlight">\(n \le 5\)</span>) and the CC ends of the externally stiffened cylinder, above the tests (+3.7 % mean, uniform; the lowest mode, <span class="math notranslate nohighlight">\((1, 8)\)</span>, 293.5 Hz against 272.0 Hz). [1] (report page 20) finds the closer agreement for the internally stiffened cylinder with CC ends “not
+readily explainable, although the externally stiffened shell may have been subjected to more external loading”; its measured ES/IS ratio of the minimum CC frequencies, 31.4 %, is below that of the model, 43.2 %, and of its own value, 39 %. For SS ends, the rings with sharp tips did not restrain the normal displacement of the shell between the stringers on the stiffened side (report page 7), while the model restrains it along the whole edge. Other sources not modelled: the two longitudinal seams
 of each cylinder (report page 6), and the scatter of the skin thickness, of which Table I gives only the averages: a change of <span class="math notranslate nohighlight">\(\pm 0.0010\)</span> in, the difference between the two stiffened skins, changes the SS frequencies by about ±2 % on average and up to ±4 %.</p>
-<p><strong>Eccentricity.</strong> The external stringers raise the minimum frequencies above those of the internal stringers in the model as in the tests. For SS ends the ratio of the minima agrees with the tests and with the 34 % of [1]; for FF (<span class="math notranslate nohighlight">\(m = 2\)</span>), CC and CF ends the model gives larger ratios than the measured minima: closer to the values quoted by [1] for CC and CF ends, about as far above the 35 % of [1] for FF (<span class="math notranslate nohighlight">\(m = 2\)</span>) as the measured minima are below it.</p>
+<p><strong>Eccentricity.</strong> The external stringers raise the minimum frequencies above those of the internal stringers in the model as in the tests. For SS ends the ratio of the minima agrees with the tests and with the 34 % of [1]; for FF (<span class="math notranslate nohighlight">\(m = 2\)</span>), CC and CF ends the model gives larger ratios than the measured minima: closer to the values quoted by [1] for CC and CF ends; for FF (<span class="math notranslate nohighlight">\(m = 2\)</span>) 40.8 %, 5.8 points above the 35 % of [1], while the measured minima, 30.6 %, are 4.4 points below it.</p>
 </section>
 <section id="The-panels-implementation-of-this-case">
 <h2>The panels implementation of this case<a class="headerlink" href="#The-panels-implementation-of-this-case" title="Link to this heading">#</a></h2>
@@ -2852,33 +2853,33 @@ of each cylinder (report page 6), and the scatter of the skin thickness, of whic
 <tbody>
 <tr class="row-even"><td><p>SS</p></td>
 <td><p>+0.6 % (+0.6 %)</p></td>
-<td><p>−4.9 / −1.0 % (−4.9 / −1.0 %)</p></td>
-<td><p>−4.0 / +0.1 % (−4.3 / −0.3 %)</p></td>
+<td><p>−4.9 / −1.0 % (−4.5 / −0.6 %)</p></td>
+<td><p>−4.0 / +0.1 % (−3.7 / +0.4 %)</p></td>
 </tr>
 <tr class="row-odd"><td><p>FF</p></td>
 <td><p>+1.6 % (+1.7 %)</p></td>
-<td><p>−6.1 / 0.0 % (−6.7 / −0.7 %)</p></td>
-<td><p>−5.9 / +0.3 % (−6.6 / −0.4 %)</p></td>
+<td><p>−6.1 / 0.0 % (−6.1 / −0.1 %)</p></td>
+<td><p>−5.9 / +0.3 % (−5.9 / +0.3 %)</p></td>
 </tr>
 <tr class="row-even"><td><p>CC</p></td>
 <td><p>+2.8 % (+2.7 %)</p></td>
-<td><p>−2.8 / +0.5 % (−3.4 / −0.2 %)</p></td>
-<td><p>+1.2 / +4.1 % (−0.1 / +2.8 %)</p></td>
+<td><p>−2.8 / +0.5 % (−3.0 / +0.3 %)</p></td>
+<td><p>+1.2 / +4.1 % (+0.8 / +3.7 %)</p></td>
 </tr>
 <tr class="row-odd"><td><p>CF</p></td>
 <td><p>+2.6 % (+2.5 %)</p></td>
-<td><p>−5.2 / −0.8 % (−5.7 / −1.4 %)</p></td>
-<td><p>−3.3 / +0.8 % (−4.3 / −0.2 %)</p></td>
+<td><p>−5.2 / −0.8 % (−5.3 / −0.9 %)</p></td>
+<td><p>−3.3 / +0.8 % (−3.5 / +0.6 %)</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>The blades of panels start at the skin surface (width equal to the stringer height of Table I of [1], the geometry of the source), the stringer plates here at the middle surface of the skin (width <span class="math notranslate nohighlight">\(h/2 +\)</span> height, overlapping the skin over <span class="math notranslate nohighlight">\(h/2\)</span>); the panels blade has its centroid farther from the middle surface (0.151 in against 0.144 in). The mean differences agree within 0.4 percentage points for SS and within 1.3 percentage points in every case, the largest for the clamped-clamped
-ES shell; apart from SS IS, equal, panels gives the higher frequencies. The lowest frequencies: simply supported IS 139.1 Hz and ES 186.8 Hz in panels against 139.7 Hz and 186.2 Hz here, clamped-clamped ES 290.0 Hz against 286.1 Hz (+1.4 %), clamped-free IS 77.8 Hz against 77.7 Hz. Against the discrete analysis of Egle and Sewall (Table 2, <span class="math notranslate nohighlight">\(n \ge 4\)</span>) panels gives −1.1 % (<span class="math notranslate nohighlight">\(D_y/D = 1\)</span>) and +1.3 % (Appendix A), against −1.7 % and +0.6 % here; at <span class="math notranslate nohighlight">\((m, n) = (1, 3)\)</span> the full panels
-model is 4.0 % below 445.3. panels recomputes Appendix A as here (<span class="math notranslate nohighlight">\(D_y/D\)</span> = 1.1952 IS, 1.1966 ES), and its digitised “Present paper” curve of Fig. 8(b) reads 329.8 Hz at <span class="math notranslate nohighlight">\((1, 12)\)</span>, which supports taking the printed averaged “424.2” of Table 2 as a printing error for 324.2, as both notebooks do. The variant with <span class="math notranslate nohighlight">\(D_y/D\)</span> only at the stringer roots is run only here. Both notebooks run the variant without in-surface inertia of the skin with <span class="math notranslate nohighlight">\(D_y/D\)</span> = 1.197 (“as [2]” here):
-panels gives 438.6 Hz at <span class="math notranslate nohighlight">\((m, n) = (1, 3)\)</span> against 435.0 Hz here (Table 2: 445.3 Hz), +1.7 % (−0.3 to +3.2 %) from the discrete analysis for <span class="math notranslate nohighlight">\(n \ge 4\)</span> against +1.0 % (−1.0 to +2.8 %) here, and −10.7 % at <span class="math notranslate nohighlight">\((1, 1)\)</span> against −11.9 % here.</p>
-<p>panels also models the simply supported IS shell with its stringers as <code class="docutils literal notranslate"><span class="pre">BladeStiff2D</span></code> stiffeners of a <code class="docutils literal notranslate"><span class="pre">StiffPanelBay</span></code> (a sector of <span class="math notranslate nohighlight">\(\pi/6\)</span> between symmetry planes, the skin one Ritz domain, each blade a plate connected by penalties, <span class="math notranslate nohighlight">\(D_y/D = 1\)</span>): 139.98 Hz for the mode <span class="math notranslate nohighlight">\((1, 6)\)</span>, +0.2 % from the 139.7 Hz here (its flanges, as the stringer plates here, start at the middle surface of the skin), +0.65 % from the 139.07 Hz of its <code class="docutils literal notranslate"><span class="pre">MultiDomain</span></code> model (blades from the skin
-surface) and −1.4 % from the measured mean, 142.0 Hz (137.0 and 147.0 Hz). Its flanges are also held circumferentially at the ends; with that displacement free it gives 137.95 Hz.</p>
+<p>In both libraries the blades start at the skin surface, with the width (panels) or height (here) equal to the stringer height of Table I of [1], the geometry of the source, and without the fillets: the same section, with its centroid 0.151 in from the middle surface of the skin. The mean differences agree within 0.4 percentage points in every case: panels gives frequencies lower by 0.3 to 0.4 points for the SS stiffened shells, equal within 0.1 point for FF, and higher by 0.1 to 0.4 points for
+CC and CF, the largest for the clamped-clamped ES shell. The lowest frequencies: simply supported IS 139.1 Hz and ES 186.8 Hz in panels against 139.6 Hz and 187.3 Hz here, clamped-clamped ES 290.0 Hz against 288.6 Hz (+0.5 %), clamped-free IS 77.8 Hz in both. Against the discrete analysis of Egle and Sewall (Table 2, <span class="math notranslate nohighlight">\(n \ge 4\)</span>) panels gives −1.1 % (<span class="math notranslate nohighlight">\(D_y/D = 1\)</span>) and +1.3 % (Appendix A), against −0.8 % and +1.5 % here; at <span class="math notranslate nohighlight">\((m, n) = (1, 3)\)</span> the full panels model is 4.0 % below
+445.3, as the model here. panels recomputes Appendix A as here (<span class="math notranslate nohighlight">\(D_y/D\)</span> = 1.1952 IS, 1.1966 ES), and its digitised “Present paper” curve of Fig. 8(b) reads 329.8 Hz at <span class="math notranslate nohighlight">\((1, 12)\)</span>, which supports taking the printed averaged “424.2” of Table 2 as a printing error for 324.2, as both notebooks do. The variant with <span class="math notranslate nohighlight">\(D_y/D\)</span> only at the stringer roots is run only here. Both notebooks run the variant without in-surface inertia of the skin with <span class="math notranslate nohighlight">\(D_y/D\)</span> = 1.197 (“as [2]” here): both
+give 438.6 Hz at <span class="math notranslate nohighlight">\((m, n) = (1, 3)\)</span> (Table 2: 445.3 Hz) and −10.7 % at <span class="math notranslate nohighlight">\((1, 1)\)</span>; panels is +1.7 % (−0.3 to +3.2 %) from the discrete analysis for <span class="math notranslate nohighlight">\(n \ge 4\)</span>, against +1.9 % (−0.3 to +3.5 %) here.</p>
+<p>panels also models the simply supported IS shell with its stringers as <code class="docutils literal notranslate"><span class="pre">BladeStiff2D</span></code> stiffeners of a <code class="docutils literal notranslate"><span class="pre">StiffPanelBay</span></code> (a sector of <span class="math notranslate nohighlight">\(\pi/6\)</span> between symmetry planes, the skin one Ritz domain, each blade a plate connected by penalties, <span class="math notranslate nohighlight">\(D_y/D = 1\)</span>): 139.78 Hz for the mode <span class="math notranslate nohighlight">\((1, 6)\)</span>, +0.2 % from the 139.56 Hz here, +0.51 % from the 139.07 Hz of its <code class="docutils literal notranslate"><span class="pre">MultiDomain</span></code> model (in all three the blades start at the skin surface) and −1.6 % from the measured mean, 142.0 Hz (137.0 and
+147.0 Hz). Its flanges are also held circumferentially at the ends; with that displacement free it gives 137.84 Hz.</p>
 </section>
 </section>
 
