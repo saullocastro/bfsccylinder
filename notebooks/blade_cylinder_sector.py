@@ -6,8 +6,8 @@ spaced, is modelled by one stringer pitch, the sector `0 \le \theta \le
 \phi/2`. The skin is meshed with the BFSC cylinder element of Sanders-type
 kinematics, :class:`bfsccylinder.sanders.BFSCCylinderSanders`, and the
 stringer with the BFSC plate element :class:`bfscplate2d.BFSCPlate2D`, in
-the plane `(x, r)` of the stringer, from the middle surface of the skin to
-the tip. Without stringer, ``bs=None``, the sector is a sector of an
+the plane `(x, r)` of the stringer, from the skin surface on the side of
+the stringer to the tip. Without stringer, ``bs=None``, the sector is a sector of an
 unstiffened cylinder. The stringer root is tied to the skin and the
 sector is solved with cyclic symmetry, one circumferential harmonic `n` at
 a time (:meth:`BladeCylinderSector.Z`).
@@ -16,19 +16,39 @@ Notes
 -----
 **Ties.** The plate of the stringer has the local coordinates `X = x` and `Y = r -
 R`, and its displacements `U`, `V` and `W` are along `x`, along the outward
-radius and along the circumference. Along its root, `Y = 0`, its nodes are
-tied to the skin nodes of the line `\theta = \phi/2`:
+radius and along the circumference. Its root is on the skin surface,
+`Y = e`, `e = h/2` for an external and `e = -h/2` for an internal
+stringer. The skin nodes of the line `\theta = \phi/2` carry the
+displacements of the skin surface through the normal of the Kirchhoff-Love
+kinematics, a rigid offset `e`, and the root nodes of the stringer are
+tied to them:
 
 .. math::
 
-    U = u, \quad V = w, \quad W = v, \quad W_{,Y} = -w_{,y} + \frac{v}{R}
+    U = u - e w_{,x}, \quad V = w, \quad W = v + e \beta_y, \quad
+    W_{,Y} = \beta_y, \quad \beta_y = -w_{,y} + \frac{v}{R}
 
-with the derivatives of these relations along `x`, the rotation about `x`
-being that of the Sanders-type kinematics, as in the module
+with the derivatives along `x` of the last three, the rotation `\beta_y`
+about `x` being that of the Sanders-type kinematics, as in the module
 ``stiffened_cylinder.py`` of the notebooks of this repository. With
 ``kinematics='donnell'`` the skin is meshed with the element of
-Donnell-type kinematics, :class:`bfsccylinder.BFSCCylinder`, and the tie of
-the rotation is that of the Donnell-type kinematics, `W_{,Y} = -w_{,y}`.
+Donnell-type kinematics, :class:`bfsccylinder.BFSCCylinder`, and the
+rotation is that of the Donnell-type kinematics, `\beta_y = -w_{,y}`.
+
+The derivative of the first relation, `U_{,X} = u_{,x} - e w_{,xx}`,
+cannot be tied at the nodes: `w_{,xx}` is not a degree of freedom and is
+discontinuous between the elements. `U_{,X}` of the root nodes stays free,
+and the first relation holds along the whole root through the penalty
+energy of :func:`root_penalty` added to the linear stiffness matrix,
+
+.. math::
+
+    \frac{k}{2} \int_0^L \left(U - u + e w_{,x}\right)^2 dx, \quad k =
+    \alpha \frac{E b_s}{l_x^2}
+
+with `l_x` the element length along `x` and `\alpha` = ``penalty``; the
+critical loads change by less than 1e-5 between `\alpha = 10^3` and
+`10^5`.
 
 **Cyclic symmetry.** The structure is invariant under a rotation by `\phi` about its axis, and
 the degrees of freedom of the elements, in the axial, circumferential and
@@ -97,8 +117,8 @@ class BladeCylinderSector:
         Number of skin elements across the sector, even.
     bs, Hs : float or None
         Thickness of the stringer plate (the width of the blade) and its
-        height from the middle surface of the skin to the tip. ``None``
-        for a sector without stringer.
+        height from the skin surface to the tip. ``None`` for a sector
+        without stringer.
     side : str
         ``'external'`` or ``'internal'``.
     nh : int
@@ -121,12 +141,15 @@ class BladeCylinderSector:
         Factor of the twisting stiffness `D_{66}` of the stringer plate, 1
         for the isotropic plate, 0 to remove the twisting stiffness `4
         D_{66} H_s = G H_s b_s^3/3` of the stringer.
+    penalty : float
+        Factor `\alpha` of the penalty stiffness of the tie of the axial
+        displacement of the stringer root (:func:`root_penalty`).
     """
 
     def __init__(self, R, L, h, E, nu, rho, nstringers, nx, nbay=4,
                  bs=None, Hs=None, side='external', nh=4, nint=4,
                  Dy_factor=1., skin_inplane_inertia=True,
-                 kinematics='sanders', str_D66_factor=1.):
+                 kinematics='sanders', str_D66_factor=1., penalty=1.e4):
         assert nbay % 2 == 0
         assert kinematics in ('sanders', 'donnell')
         self.kinematics = kinematics
@@ -153,7 +176,10 @@ class BladeCylinderSector:
         self.j_stringer = nbay//2
         if self.stiffened:
             sign = 1. if side == 'external' else -1.
-            self.Y = sign*np.linspace(0, Hs, nh + 1)
+            #: offset of the root, on the skin surface
+            self.e = sign*h/2
+            self.Y = self.e + sign*np.linspace(0, Hs, nh + 1)
+            self.penalty = penalty
             self.str_nodes = num_nodes + np.arange(nx*(nh + 1)).reshape(
                 nx, nh + 1)
             num_nodes += self.str_nodes.size
@@ -239,18 +265,16 @@ class BladeCylinderSector:
             for i in range(self.nx):
                 c = DOF*skin[i, self.j_stringer]
                 b = DOF*self.str_nodes[i, 0]
-                dependent[b + U] = [(c + U, 1.)]
-                dependent[b + U_X] = [(c + U_X, 1.)]
+                e = self.e
+                Rinv = 1/R if self.kinematics == 'sanders' else 0.
+                # U_X free, see root_penalty
+                dependent[b + U] = [(c + U, 1.), (c + W_X, -e)]
                 dependent[b + V] = [(c + W, 1.)]
                 dependent[b + V_X] = [(c + W_X, 1.)]
-                dependent[b + W] = [(c + V, 1.)]
-                dependent[b + W_X] = [(c + V_X, 1.)]
-                if self.kinematics == 'sanders':
-                    dependent[b + W_Y] = [(c + W_Y, -1.), (c + V, 1/R)]
-                    dependent[b + W_XY] = [(c + W_XY, -1.), (c + V_X, 1/R)]
-                else:
-                    dependent[b + W_Y] = [(c + W_Y, -1.)]
-                    dependent[b + W_XY] = [(c + W_XY, -1.)]
+                dependent[b + W] = [(c + V, 1. + e*Rinv), (c + W_Y, -e)]
+                dependent[b + W_X] = [(c + V_X, 1. + e*Rinv), (c + W_XY, -e)]
+                dependent[b + W_Y] = [(c + W_Y, -1.), (c + V, Rinv)]
+                dependent[b + W_XY] = [(c + W_XY, -1.), (c + V_X, Rinv)]
         if free_axial and n == 0:
             c0 = DOF*skin[0, 0]
             dependent[c0 + U] = [(DOF*skin[0, j] + U, -1.)
@@ -343,9 +367,15 @@ class BladeCylinderSector:
         return coo_matrix((v, (r, c)), shape=(self.N, self.N)).tocsr()
 
     def KC0(self):
-        """Linear stiffness matrix, computed once"""
+        """Linear stiffness matrix, with the penalty of the tie of the
+        stringer root (:func:`root_penalty`), computed once"""
         if not hasattr(self, '_KC0'):
             self._KC0 = self._KC0_assemble()
+            if self.stiffened:
+                k = self.penalty*self.E*self.bs/(self.L/(self.nx - 1))**2
+                self._KC0 = self._KC0 + root_penalty(
+                    self.N, self.skin_nodes[:, self.j_stringer],
+                    self.str_nodes[:, 0], self.xlin, self.e, k)
         return self._KC0
 
     def M(self):
@@ -532,6 +562,66 @@ class BladeCylinderSector:
                                 for k in range(self.nstringers)]
                                + [[2*pi]])
         return theta, np.real(np.hstack(parts))
+
+
+def root_penalty(N, skin_line, root, xlin, e, k, nint=4):
+    r"""Penalty stiffness matrix of the tie `U = u - e w_{,x}` of the axial
+    displacement along the root of a plate standing on the skin
+
+    Parameters
+    ----------
+    N : int
+        Number of degrees of freedom of the model.
+    skin_line, root : array of int
+        Skin nodes under the root and root nodes of the plate, along `x`.
+    xlin : array
+        Axial positions of these nodes.
+    e : float
+        Offset of the root from the middle surface of the skin, along the
+        outward normal.
+    k : float
+        Penalty stiffness per unit length and per unit squared displacement.
+    nint : int
+        Number of Gauss-Legendre points per element.
+
+    Returns
+    -------
+    scipy.sparse.csr_matrix
+        The matrix, shape ``(N, N)``.
+
+    Notes
+    -----
+    The matrix of the energy `\frac{k}{2} \int (U - u + e w_{,x})^2 dx`.
+    Along a line of nodes the BFSC elements interpolate `U`, `u` and `w`
+    with the cubic Hermite polynomials of their values and `x`-derivatives
+    at the nodes, so that the integrand is a polynomial of degree 6 in `x`,
+    integrated exactly with ``nint = 4`` points.
+
+    """
+    pts, wts = np.polynomial.legendre.leggauss(nint)
+    rows, cols, vals = [], [], []
+    for i in range(len(xlin) - 1):
+        lx = xlin[i + 1] - xlin[i]
+        b1, b2 = DOF*root[i], DOF*root[i + 1]
+        c1, c2 = DOF*skin_line[i], DOF*skin_line[i + 1]
+        dofs = np.array([b1 + U, b1 + U_X, b2 + U, b2 + U_X,
+                         c1 + U, c1 + U_X, c2 + U, c2 + U_X,
+                         c1 + W, c1 + W_X, c2 + W, c2 + W_X])
+        Ke = np.zeros((12, 12))
+        for xi, wt in zip(pts, wts):
+            s = (xi + 1)/2
+            Nh = np.array([1 - 3*s**2 + 2*s**3, lx*(s - 2*s**2 + s**3),
+                           3*s**2 - 2*s**3, lx*(-s**2 + s**3)])
+            dNh = np.array([(-6*s + 6*s**2)/lx, 1 - 4*s + 3*s**2,
+                            (6*s - 6*s**2)/lx, -2*s + 3*s**2])
+            g = np.concatenate([Nh, -Nh, e*dNh])
+            Ke += k*wt*lx/2*np.outer(g, g)
+        rows.append(np.repeat(dofs, 12))
+        cols.append(np.tile(dofs, 12))
+        vals.append(Ke.ravel())
+    return coo_matrix((np.concatenate(vals),
+                       (np.concatenate(rows), np.concatenate(cols))),
+                      shape=(N, N)).tocsr()
 
 
 def normalize_phase(u):

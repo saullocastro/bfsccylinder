@@ -4,11 +4,12 @@ The cylinder Z18 of Castro et al. (2014), Table 4, ``R = 250`` mm, ``L =
 510`` mm, ten plies of 0.125 mm, with the material of Geier and Singh
 (1997). `u`, `v` and `w` are constrained at the nodes of both ends, and the
 end `x = L` is compressed by a prescribed axial displacement. The linear
-static solution gives the geometric stiffness matrix of ``update_KG``, the
-lowest load multiplier is computed with ``lobpcg``, and the critical load,
-the load multiplier times the sum of the reaction forces at `x = L`, is
-checked within 2 % against -228459.04645094523 N, a result of the element of
-the ``bfsccylinder`` namespace stored in the test.
+static solution, with a direct solver, gives the geometric stiffness matrix
+of ``update_KG``, the lowest load multiplier is computed with ``lobpcg``
+(tolerance 1e-8), and the critical load, the load multiplier times the sum
+of the reaction forces at `x = L`, is checked within 1e-6 against
+-228471.4179756886 N, a result of the element of the ``bfsccylinder``
+namespace stored in the test.
 
 Notes
 -----
@@ -20,6 +21,10 @@ of [1]_, `u` being prescribed at `x = L`. For comparison, Table 6 of [1]_
 gives for Z18, with the classical laminated plate theory, 226.44 kN for the
 conditions SS2 (`v = w = 0`) and 228.22 kN for CC2 (`v = w = w_{,x} = 0`),
 and the test result 212.6 kN of Geier et al.
+
+The tolerance 1e-6 separates this value from that of the same model with
+the Sanders-type element, -228470.66022023273 N
+(``test_sanders_linear_buckling.py``), 3.3e-6 apart.
 
 References
 ----------
@@ -39,7 +44,7 @@ sys.path.append(r'..')
 import numpy as np
 from numpy import isclose, pi
 from scipy.sparse import coo_matrix, diags
-from scipy.sparse.linalg import eigsh, cg, lobpcg, LinearOperator, spilu
+from scipy.sparse.linalg import eigsh, lobpcg, LinearOperator, spilu, spsolve
 from composites import laminated_plate
 
 from bfsccylinder import (BFSCCylinder, update_KC0, update_KG, DOF, DOUBLE, INT,
@@ -159,8 +164,7 @@ def test_linear_buckling(plot=False):
 
     # solving
     PREC = 1/Kuu.diagonal().max()
-    uu, info = cg(PREC*Kuu, PREC*fu)
-    assert info == 0
+    uu = spsolve(PREC*Kuu.tocsc(), PREC*fu)
 
     print('static analysis OK')
     u[bu] = uu
@@ -223,7 +227,7 @@ def test_linear_buckling(plot=False):
         X = np.random.default_rng(0).random((Nu, num_eigvals)) - 0.5
         X /= np.linalg.norm(X, axis=0)
         #NOTE default tolerance is too large
-        tol = 1e-5
+        tol = 1e-8
         eigvals, eigvecsu, hist = lobpcg(A=PREC*Kuu, B=-PREC*KGuu, X=X, M=Ainv, largest=False,
                 maxiter=maxiter, retResidualNormsHistory=True, tol=tol)
         assert len(hist) <= maxiter, 'did not converge'
@@ -252,7 +256,7 @@ def test_linear_buckling(plot=False):
     Pcr = (load_mult[0]*f[0::DOF][checkTopEdge]).sum()
     print('Pcr =', Pcr)
 
-    assert isclose(Pcr, -228459.04645094523, rtol=0.02)
+    assert isclose(Pcr, -228471.4179756886, rtol=1e-6)
 
     mode = 0
     mode_shape = np.zeros(N, dtype=float)
