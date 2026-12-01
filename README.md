@@ -37,7 +37,7 @@ tutorials model the stringers of stiffened cylinders with
 Citing this library
 ===================
 
-Saullo G. P. Castro (2026). Implementation of the BFSC cylinder finite element (Version 0.7.5). https://github.com/saullocastro/bfsccylinder.
+Saullo G. P. Castro (2026). Implementation of the BFSC cylinder finite element (Version 0.7.6). https://github.com/saullocastro/bfsccylinder.
 
 
 Documentation
@@ -51,7 +51,7 @@ History
 
 See [CHANGELOG.md](CHANGELOG.md) for the details of each version.
 
-* version 0.7.5 (2026-11-30)
+* version 0.7.6 (2026-12-01)
     - The stringers of the notebook modules start at the skin surface, tied
       to the skin through the offset of the normal, as in the panels
       implementations; the notebooks of Card and Jones, Peterson,

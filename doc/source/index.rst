@@ -130,7 +130,7 @@ License
 Citing this library
 -------------------
 
-Saullo G. P. Castro (2026). Implementation of the BFSC cylinder finite element (Version 0.7.5). https://github.com/saullocastro/bfsccylinder.
+Saullo G. P. Castro (2026). Implementation of the BFSC cylinder finite element (Version 0.7.6). https://github.com/saullocastro/bfsccylinder.
 
 In BibTeX:
 
@@ -140,7 +140,7 @@ In BibTeX:
       author  = {Castro, Saullo G. P.},
       title   = {Implementation of the BFSC cylinder finite element},
       year    = {2026},
-      version = {0.7.5},
+      version = {0.7.6},
       url     = {https://github.com/saullocastro/bfsccylinder}
     }
 
