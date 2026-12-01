@@ -2,7 +2,7 @@
 
 The dates of the released versions are those of their tagged commits.
 
-## 0.7.5 (2026-11-30)
+## 0.7.6 (2026-12-01)
 
 ### Tutorials
 
@@ -183,6 +183,8 @@ The dates of the released versions are those of their tagged commits.
 
 ### Documentation
 
+- The mentions of pyfe3d are renamed to structfea, the new name of its
+  package and repository.
 - The documentation is deployed to the `gh-pages` branch from the release
   tags only, as in panels: the manual run of `auto_doc.yml`, which deployed
   from any branch, is removed. Pull requests still build it.
@@ -282,7 +284,7 @@ The dates of the released versions are those of their tagged commits.
   its shape functions are renamed from `N` to `S`.
 - The shape functions are written `\boldsymbol{S}^u`, `\boldsymbol{S}^v`,
   `\boldsymbol{S}^w` and their derivatives, e.g. `\boldsymbol{S}^w_{,x}`,
-  as in pyfe3d, instead of `[S_u]`, `[S_{w,x}]`, ...; the names of the code
+  as in structfea, instead of `[S_u]`, `[S_{w,x}]`, ...; the names of the code
   are unchanged.
 - Notation of the book in the math of the docstrings, the user guide, the
   test docstrings, the tutorial module and the markdown of the tutorials:
